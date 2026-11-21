@@ -12,6 +12,14 @@
   --tf-ink: #313939; /* Schriftfarbe */
   --tf-ink-muted: #5c6464; /* sekundärer Text, 6:1 auf Weiß */
 
+  /* Abgeleitete Töne (keine CI-Farben, nur für Zustände) */
+  --tf-pink-deep: #c80067; /* Hover/Gedrückt auf Pink-Flächen und Pink-Text auf Weiß (5,8:1) */
+  --tf-pink-tint: #fde6f6; /* Hover-Fläche für Chips */
+  --tf-ink-deep: #1f2525; /* Hover für Flächen in Schriftfarbe */
+
+  /* Lesebreite für Fließtext: 65–75 Zeichen pro Zeile */
+  --measure: 68ch;
+
   /* Auf Pink nur weiße Schrift; auf Rosa, Lila, Helllila und Orange nur --tf-ink. */
 
   --font-display: "TAN Ashford", "Playfair Display", Georgia, serif;
@@ -71,6 +79,14 @@ h6 { font-size: 1.06em; line-height: 1.87; }
 
 p {
   line-height: 1.86;
+}
+
+/* Fließtext: kein einzelnes Wort allein in der letzten Zeile (Chrome, Safari) */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
 }
 
 ul,
@@ -533,9 +549,9 @@ p {
 }
 
 .fg-field input:focus {
-  outline: none;
+  outline: 2px solid var(--tf-pink);
+  outline-offset: 2px;
   border-color: var(--tf-pink);
-  box-shadow: 0 0 0 4px rgba(229, 0, 118, 0.18);
 }
 
 .fg-chips {
@@ -575,7 +591,7 @@ p {
 }
 
 .fg-chips label:hover span {
-  background: #fde6f6;
+  background: var(--tf-pink-tint);
 }
 
 .fg-chips input:checked + span {
@@ -629,7 +645,7 @@ p {
 .fg-button:hover,
 .fg-button:focus-visible {
   color: #fff;
-  background: #c80067;
+  background: var(--tf-pink-deep);
   transform: translateY(-2px);
   box-shadow: 0 12px 24px -10px rgba(229, 0, 118, 0.6);
 }
@@ -667,7 +683,7 @@ p {
 }
 
 .fg-about-copy p {
-  max-width: 38em;
+  max-width: var(--measure);
   line-height: 1.65;
 }
 
@@ -732,14 +748,22 @@ p {
   padding: 20px 16px;
   color: var(--tf-ink);
   border-radius: 16px;
-  transition: background-color 0.25s ease, padding 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.25s ease;
+}
+
+.fg-offer > * {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .fg-offer:hover,
 .fg-offer:focus-visible {
   background: var(--row);
   color: var(--tf-ink);
-  padding-left: 28px;
+}
+
+.fg-offer:hover > :not(.fg-offer-arrow),
+.fg-offer:focus-visible > :not(.fg-offer-arrow) {
+  transform: translateX(12px);
 }
 
 .fg-offer--pink:hover,
@@ -805,7 +829,7 @@ p {
   font-family: var(--font-text);
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
   line-height: 1.65;
-  max-width: 46em;
+  max-width: var(--measure);
 }
 
 /* Abschluss */
@@ -867,7 +891,7 @@ p {
 .fg-button--light:hover,
 .fg-button--light:focus-visible {
   background: #fff;
-  color: #b30060;
+  color: var(--tf-pink-deep);
   box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.35);
 }
 
@@ -1030,9 +1054,9 @@ p {
     grid-template-columns: 56px minmax(0, 1fr) 24px;
   }
 
-  .fg-offer:hover,
-  .fg-offer:focus-visible {
-    padding-left: 12px;
+  .fg-offer:hover > :not(.fg-offer-arrow),
+  .fg-offer:focus-visible > :not(.fg-offer-arrow) {
+    transform: translateX(6px);
   }
 
   .fg-offer-img {
@@ -1048,6 +1072,7 @@ p {
 
   .fg-button,
   .fg-offer,
+  .fg-offer > *,
   .fg-offer-arrow {
     transition: none;
   }
@@ -1247,7 +1272,7 @@ p {
 }
 
 .fg-pt-intro {
-  max-width: 38em;
+  max-width: var(--measure);
   line-height: 1.65;
   margin: 0 0 2rem;
 }
@@ -1345,7 +1370,7 @@ p {
 }
 
 .fg-package-intro p {
-  max-width: 38em;
+  max-width: var(--measure);
   line-height: 1.65;
 }
 
@@ -1469,7 +1494,7 @@ p {
 
 /* Personal Training – Review-Runde 1 */
 .fg-package-fit {
-  max-width: 38em;
+  max-width: var(--measure);
   line-height: 1.65;
   font-weight: 700;
   margin: -0.5rem 0 2rem;
@@ -1552,7 +1577,7 @@ p {
 
 /* TRE */
 .fg-important {
-  max-width: 38em;
+  max-width: var(--measure);
   line-height: 1.6;
   margin: 0;
   padding-top: 1.25rem;
@@ -1704,7 +1729,7 @@ p {
 }
 
 .fg-prose {
-  max-width: 44em;
+  max-width: var(--measure);
   font-size: 1.06rem;
   line-height: 1.75;
   color: var(--tf-ink);
@@ -1893,9 +1918,9 @@ p {
 }
 
 .fg-field textarea:focus {
-  outline: none;
+  outline: 2px solid var(--tf-pink);
+  outline-offset: 2px;
   border-color: var(--tf-pink);
-  box-shadow: 0 0 0 4px rgba(229, 0, 118, 0.18);
 }
 
 .fg-contact-card .fg-form-title {
@@ -2119,7 +2144,7 @@ p {
 }
 
 .fg-mt-pilates {
-  max-width: 40em;
+  max-width: var(--measure);
   margin: clamp(24px, 3vw, 36px) 0 0;
   font-size: 1.06rem;
   line-height: 1.75;
@@ -2360,7 +2385,7 @@ p {
 
 .fg-header-cta:hover,
 .fg-header-cta:focus-visible {
-  color: #b30060;
+  color: var(--tf-pink-deep);
   transform: translateY(-1px);
   box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.45);
 }
@@ -2679,7 +2704,7 @@ html.fg-menu-open body {
 .fg-totop:hover,
 .fg-totop:focus-visible {
   color: #fff;
-  background: #1f2525;
+  background: var(--tf-ink-deep);
 }
 
 .fg-totop:focus-visible {
@@ -2697,7 +2722,7 @@ html.fg-menu-open body {
 
 .fg-footer .fg-button--light:hover,
 .fg-footer .fg-button--light:focus-visible {
-  color: #b30060;
+  color: var(--tf-pink-deep);
 }
 
 .fg-footer-sub {
@@ -2831,7 +2856,7 @@ html.fg-menu-open body {
 .fg-button.is-sending {
   cursor: progress;
   pointer-events: none;
-  background: #c80067;
+  background: var(--tf-pink-deep);
 }
 
 .fg-button.is-sending::after {
