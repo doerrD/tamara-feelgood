@@ -120,7 +120,7 @@
     <h2 id="close-title" class="fg-display fg-close-title">Bereit für deine 15&nbsp;Minuten?</h2>
     <p class="fg-script">ich freu mich auf dich</p>
     <div class="fg-scale fg-scale--mini" aria-hidden="true">
-      {{ range seq 15 }}<i></i>{{ end }}
+      {{ range seq 15 }}<i style="--i: {{ . }}"></i>{{ end }}
     </div>
     <div class="fg-close-actions">
       <a class="fg-button fg-button--light" href="#kennenlernen">Zum Formular</a>

@@ -2633,3 +2633,165 @@ html.fg-menu-open body {
     scroll-behavior: smooth;
   }
 }
+
+/* ------------------------------------------------------------------
+   Motion – CI 2026
+   Ein Signature-Moment (Skala + Phasen im Hero), sein Echo im
+   Abschluss, dazu nur Rückmeldung und Zustandswechsel.
+   Ausgangszustand ist immer sichtbar; alles Räumliche nur bei
+   prefers-reduced-motion: no-preference.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: jede Phase erscheint, sobald ihre fünf Segmente zu wachsen beginnen */
+  .fg-phases li {
+    animation: fgPhase 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 425ms;
+  }
+
+  .fg-phases li:nth-child(2) {
+    animation-delay: 700ms;
+  }
+
+  .fg-phases li:nth-child(3) {
+    animation-delay: 975ms;
+  }
+
+  /* Abschluss: die Mini-Skala füllt sich einmal, wenn sie ins Bild kommt.
+     Nur wenn das Skript sie "scharf" geschaltet hat – ohne JS bleibt sie still. */
+  .fg-scale--mini.is-armed i {
+    transform: scaleY(0.3);
+    opacity: 0.35;
+  }
+
+  .fg-scale--mini.is-armed.is-in i {
+    animation: fgSegment 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+
+  /* Unterseiten: das Bogen-Porträt hebt sich beim Laden von unten ins Bild */
+  .fg-pt-hero-media img {
+    animation: fgArch 760ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+  }
+
+  /* Formular-Chips: kurze Druck-Rückmeldung */
+  .fg-chips span {
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  }
+
+  .fg-chips label:active span {
+    transform: scale(0.96);
+  }
+
+  /* Mobiles Menü: Fläche fällt vom Header herab, Links folgen als Liste */
+  .fg-menu:not([hidden]) {
+    animation: fgMenu 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .fg-menu:not([hidden]) .fg-menu-list li,
+  .fg-menu:not([hidden]) .fg-menu-actions {
+    animation: fgPhase 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(80ms + var(--n, 0) * 35ms);
+  }
+
+  .fg-menu-list li:nth-child(2) { --n: 1; }
+  .fg-menu-list li:nth-child(3) { --n: 2; }
+  .fg-menu-list li:nth-child(4) { --n: 3; }
+  .fg-menu-list li:nth-child(5) { --n: 4; }
+  .fg-menu-list li:nth-child(n + 6) { --n: 5; }
+  .fg-menu-actions { --n: 6; }
+}
+
+/* Stimmen-Pager: das aktive Segment füllt sich von links (Zustand, auch ohne Bewegung lesbar) */
+.fg-voices .owl-dots .owl-dot:after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--tf-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.fg-voices .owl-dots .owl-dot.active:after {
+  transform: scaleX(1);
+}
+
+.fg-voices .owl-dots .owl-dot.active:before {
+  background: rgba(49, 57, 57, 0.25);
+}
+
+.fg-voices .owl-dots .owl-dot.active:hover:before {
+  background: var(--tf-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fg-voices .owl-dots .owl-dot.active:after {
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Absenden: Button bestätigt, dass etwas passiert */
+.fg-button.is-sending {
+  cursor: progress;
+  pointer-events: none;
+  background: #c80067;
+}
+
+.fg-button.is-sending::after {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.6em;
+  vertical-align: -0.1em;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: fgSpin 700ms linear infinite;
+}
+
+@keyframes fgPhase {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fgArch {
+  from {
+    clip-path: inset(100% 0 0 0 round 999px 999px 28px 28px);
+    transform: scale(1.06);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px 999px 28px 28px);
+    transform: none;
+  }
+}
+
+@keyframes fgMenu {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes fgSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-button.is-sending::after {
+    animation-duration: 1.6s;
+  }
+}

@@ -5,6 +5,40 @@
 {{ $js := slice $plugins $global $functions $main | resources.Concat "js/bundle.js" }}
 <script src="{{ $js.Permalink }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.7.0/simple-lightbox.jquery.js" integrity="sha512-9jjfnijbP6XAEwXJ75lDqSg+lN2BYyDPaGzKL+85+8GubsJWqI6UvsYJ+rJ1615ixzqkHQxNZ3DFfilyAVUqAg==" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    // Abschluss-Skala: füllt sich einmal, wenn sie ins Bild kommt
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var mini = document.querySelector(".fg-scale--mini");
+    if (mini && !still && "IntersectionObserver" in window) {
+      mini.classList.add("is-armed");
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          mini.classList.add("is-in");
+          io.disconnect();
+        }
+      }, { threshold: 0.6 });
+      io.observe(mini);
+    }
+
+    // Kennenlern-Formular: Button zeigt, dass gesendet wird
+    document.querySelectorAll(".fg-form").forEach(function (form) {
+      var btn = form.querySelector(".fg-button");
+      if (!btn) return;
+      var label = btn.textContent;
+      form.addEventListener("submit", function () {
+        btn.classList.add("is-sending");
+        btn.textContent = "Wird gesendet";
+        btn.setAttribute("aria-disabled", "true");
+      });
+      window.addEventListener("pageshow", function () {
+        btn.classList.remove("is-sending");
+        btn.textContent = label;
+        btn.removeAttribute("aria-disabled");
+      });
+    });
+  })();
+</script>
 {{ if .Params.js }}
 <script src="{{ .Params.js }}"></script>
 {{ end }}
