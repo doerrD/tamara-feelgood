@@ -1,0 +1,85 @@
+{{- /*
+  Strukturierte Daten (JSON-LD) für Google.
+  - Startseite: Tamaras Angebot als ProfessionalService mit Tamara als Person.
+    Bewusst ohne Straßenadresse: Tamara arbeitet fast nur online, vor Ort nur im Studio Marchtrenk.
+  - /marchtrenk: jeder kommende Pilates-Termin als Event mit der Studio-Adresse (aus data/marchtrenk.yaml).
+    Vergangene Termine fallen beim nächsten Build heraus.
+  Nur Angaben, die auch auf der Seite stehen. Keine Bewertungen oder Zahlen erfinden (PRODUCT.md).
+*/ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $bizId := printf "%s#business" $home -}}
+{{- $personId := printf "%s#tamara" $home -}}
+
+{{- if .IsHome -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personId
+  "name" "Tamara Dörr"
+  "jobTitle" "Personal Trainerin & Coachin"
+  "url" (absURL "aboutme/")
+  "image" (absURL "images/About_me_1.webp")
+  "knowsAbout" (slice "Personal Training" "Pilates" "Ernährung" "TRE®" "Entspannung" "Stressmanagement")
+  "sameAs" (slice "https://www.instagram.com/feelgood_tamara/" "https://www.youtube.com/channel/UCL77j3R6NB3UWLmDX-4txhQ")
+-}}
+{{- $biz := dict
+  "@type" "ProfessionalService"
+  "@id" $bizId
+  "name" "#feelgood Tamara – Personal Training & Coaching"
+  "url" $home
+  "description" .Description
+  "image" (absURL "images/About_me_header_2.webp")
+  "logo" (absURL "img/logo_new.png")
+  "telephone" "+436502825968"
+  "email" "info@tamara-feelgood.at"
+  "address" (dict "@type" "PostalAddress" "addressLocality" "Marchtrenk" "addressRegion" "Oberösterreich" "addressCountry" "AT")
+  "areaServed" (dict "@type" "Country" "name" "Österreich")
+  "founder" (dict "@id" $personId)
+  "sameAs" (slice "https://www.instagram.com/feelgood_tamara/" "https://www.youtube.com/channel/UCL77j3R6NB3UWLmDX-4txhQ")
+-}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $biz $person) | jsonify | safeJS }}</script>
+{{- end -}}
+
+{{- if eq .Type "marchtrenk" -}}
+{{- $d := site.Data.marchtrenk -}}
+{{- $minutes := int (index (findRE `\d+` $d.duration) 0 | default "50") -}}
+{{- $price := "" -}}
+{{- range $d.prices }}{{ if eq .label "Einzeleinheit" }}{{ $price = replace (replaceRE `[^0-9,.]` "" .value) "," "." }}{{ end }}{{ end -}}
+{{- $place := dict
+  "@type" "Place"
+  "name" "Studio Marchtrenk (Marktplatzcenter)"
+  "address" (dict "@type" "PostalAddress" "streetAddress" "Linzer Straße 35, 1. OG" "postalCode" "4614" "addressLocality" "Marchtrenk" "addressRegion" "Oberösterreich" "addressCountry" "AT")
+-}}
+{{- $events := slice -}}
+{{- range $d.blocks -}}
+  {{- range .dates -}}
+    {{- $day := time.Format "2006-01-02" . -}}
+    {{- range $d.units -}}
+      {{- $hour := int (index (findRE `\d+` .time) 0) -}}
+      {{- $start := time.AsTime (printf "%sT%02d:00:00" $day $hour) "Europe/Vienna" -}}
+      {{- if $start.After now -}}
+        {{- $end := $start.Add (time.ParseDuration (printf "%dm" $minutes)) -}}
+        {{- $ev := dict
+          "@type" "Event"
+          "name" (printf "%s %s in Marchtrenk mit Tamara Dörr" .name .time)
+          "description" "Pilates-Einheit für Frauen im Studio Marchtrenk: Körpermitte, Beckenboden und Haltung stärken. Schnupperstunde kostenlos."
+          "startDate" ($start.Format "2006-01-02T15:04:05-07:00")
+          "endDate" ($end.Format "2006-01-02T15:04:05-07:00")
+          "eventStatus" "https://schema.org/EventScheduled"
+          "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+          "location" $place
+          "image" (absURL "images/marchtrenk_header.webp")
+          "organizer" (dict "@type" "Person" "name" "Tamara Dörr" "url" $home)
+          "performer" (dict "@type" "Person" "name" "Tamara Dörr")
+        -}}
+        {{- with $price -}}
+          {{- $ev = merge $ev (dict "offers" (dict "@type" "Offer" "price" . "priceCurrency" "EUR" "url" (absURL "marchtrenk/") "availability" "https://schema.org/InStock")) -}}
+        {{- end -}}
+        {{- $events = $events | append $ev -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $events }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end -}}
+{{- end -}}

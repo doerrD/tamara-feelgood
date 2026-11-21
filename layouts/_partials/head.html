@@ -109,6 +109,7 @@
   <meta property="og:image:height" content="{{ $og.Height }}" />
   {{ end }}
   <meta name="twitter:card" content="summary_large_image" />
+  {{ partial "schema.html" . }}
 
   {{ $css := resources.Get "css/custom.css" | resources.Copy "css/bundle.css" | minify | fingerprint }}
   {{ $brandFonts := resources.Get "css/brand-fonts.css" | resources.ExecuteAsTemplate "css/brand-fonts.css" . }}
