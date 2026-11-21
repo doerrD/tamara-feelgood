@@ -48,11 +48,7 @@
 <section class="fg-section fg-about" id="about-me" aria-labelledby="about-title">
   <div class="fg-wrap fg-about-grid">
     <div class="fg-about-media">
-      <img
-        src="{{ "images/About_me_1.webp" | relURL }}"
-        alt="Tamara Dörr in pinkem Shirt, in der Hocke, lächelt in die Kamera"
-        loading="lazy"
-      />
+      {{ partial "img.html" (dict "src" "/images/About_me_1.webp" "alt" "Tamara Dörr in pinkem Shirt, in der Hocke, lächelt in die Kamera" "widths" (slice 420 600 840 1200) "sizes" "(max-width: 1080px) 420px, 480px") }}
     </div>
     <div class="fg-about-copy">
       <h2 id="about-title" class="fg-h2">Hi, ich bin Tamara.</h2>
@@ -100,7 +96,7 @@
           href="{{ .Link | relURL }}"
           style="--row: {{ .BgColor | safeCSS }}"
         >
-          <img class="fg-offer-img" src="{{ .Image | relURL }}" alt="" loading="lazy" />
+          {{ partial "img.html" (dict "src" .Image "alt" "" "px" 96 "class" "fg-offer-img") }}
           <span class="fg-offer-title">{{ .Title }}</span>
           <span class="fg-offer-text">{{ .Text }}</span>
           <span class="fg-offer-arrow">{{ partial "icon-arrow.html" . }}</span>

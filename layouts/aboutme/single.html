@@ -10,11 +10,8 @@
       <a class="fg-button" href="#kennenlernen">Kennenlerngespräch anfragen</a>
     </div>
     <div class="fg-pt-hero-media">
-      <img
-        src="{{ .Params.imageUrl | relURL }}"
-        alt="{{ .Params.imageAlt }}"
-        style="object-position: {{ .Params.imagePosition | default "50% 30%" | safeCSS }}"
-      />
+      {{- /* sizes: Querformat-Bild füllt per object-fit: cover einen 4:5-Bogen (mobil 1:1), wird also ca. 1,9× so breit gerendert wie die Box */}}
+      {{ partial "img.html" (dict "src" .Params.imageUrl "alt" .Params.imageAlt "widths" (slice 480 720 960 1200 1500 1800) "sizes" "(max-width: 620px) 450px, (max-width: 900px) 540px, 900px" "style" (printf "object-position: %s" (.Params.imagePosition | default "50% 30%")) "priority" true) }}
     </div>
   </div>
 </section>

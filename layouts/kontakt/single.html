@@ -53,13 +53,7 @@
     </div>
 
     <div class="fg-form-card fg-contact-card" id="formular">
-      <img
-        class="fg-form-portrait"
-        src="{{ "images/About_me_header_2.webp" | relURL }}"
-        alt="Tamara Dörr"
-        width="132"
-        height="132"
-      />
+      {{ partial "img.html" (dict "src" "/images/About_me_header_2.webp" "alt" "Tamara Dörr" "px" 132 "class" "fg-form-portrait" "eager" true) }}
       <h2 class="fg-form-title">Schreib mir</h2>
       <form class="fg-form" method="post" name="registrierung" action="/danke/" netlify data-ajax-form>
         <fieldset class="fg-chips">
