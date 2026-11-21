@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-21T18:00:00Z",
+  "generatedAt": "2026-11-21T21:00:00Z",
   "title": "Design System: Tamara feelgood",
   "extensions": {
     "colorMeta": {
@@ -77,7 +77,8 @@
           "#aba6df",
           "#ceccf5",
           "#ededfc"
-        ]
+        ],
+        "purpose": "Client-voices field; page-head field of every subpage; package tone."
       },
       "orange": {
         "role": "tertiary",
@@ -107,7 +108,8 @@
           "#b5a5d0",
           "#d8c8f5",
           "#f1ebfd"
-        ]
+        ],
+        "purpose": "Full section field for alternating same-kind sections (packages, starting with Helllila); qualification pills."
       },
       "ink": {
         "role": "neutral",
@@ -137,7 +139,8 @@
           "#aaafaf",
           "#cfd1d1",
           "#eeefef"
-        ]
+        ],
+        "purpose": "Secondary text on white only; on Helllila and other fields use ink."
       },
       "white": {
         "role": "neutral",
@@ -158,15 +161,16 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display (TAN Ashford; active fallback Playfair Display)",
-        "purpose": "Hero headline and closing headline."
+        "purpose": "Hero headline, subpage head title, closing and contact headlines.",
+        "priceFigure": "The ruled price list sets its values in the display face: 1.6rem (head), clamp(1.7rem, 2.4vw, 2.1rem) (packages), 1.35rem head on mobile, line-height 1."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings."
+        "purpose": "Section headings, package titles."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Offer row titles, form card title."
+        "purpose": "Offer and guide row titles, form card title."
       },
       "quote": {
         "displayName": "Quote",
@@ -186,7 +190,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Form labels and chip legend; buttons at 1.08rem."
+        "purpose": "Form labels and chip legend; buttons at 1.08rem; price-list labels and small list titles at 1.05rem."
       }
     },
     "fonts": {
@@ -264,10 +268,57 @@
         "value": "820px"
       },
       {
+        "name": "stack-subpage",
+        "value": "900px"
+      },
+      {
         "name": "stack-hero",
         "value": "1080px"
       }
-    ]
+    ],
+    "tones": {
+      "mechanism": "Per-item classes set --tone / --tone-ink; consumed by colour key, check discs and guide-row hover fill.",
+      "pairs": [
+        {
+          "name": "lila",
+          "tone": "var(--tf-lila)",
+          "toneInk": "var(--tf-ink)"
+        },
+        {
+          "name": "rosa",
+          "tone": "var(--tf-rosa)",
+          "toneInk": "var(--tf-ink)"
+        },
+        {
+          "name": "orange",
+          "tone": "var(--tf-orange)",
+          "toneInk": "var(--tf-ink)"
+        },
+        {
+          "name": "pink",
+          "tone": "var(--tf-pink)",
+          "toneInk": "#fff"
+        }
+      ]
+    },
+    "coverage": {
+      "migrated": [
+        "layouts/home.html",
+        "layouts/personaltraining/single.html"
+      ],
+      "unmigrated": [
+        "fitnesswelt",
+        "workshops",
+        "tre",
+        "marchtrenk",
+        "kontakt",
+        "aboutme",
+        "impressum",
+        "privacy",
+        "agb",
+        "danke"
+      ]
+    }
   },
   "components": [
     {
@@ -295,10 +346,10 @@
       "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-link{color:var(--tf-ink);font:700 1.05rem var(--font-text);text-decoration:underline;text-decoration-color:var(--tf-pink);text-decoration-thickness:2px;text-underline-offset:6px;}.ds-link:hover{color:var(--tf-pink);}.ds-link:focus-visible{outline:2px solid var(--tf-pink);outline-offset:3px;}.ds-arrow{display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-left:.15em;transition:transform .25s cubic-bezier(0.16, 1, 0.3, 1);}.ds-link:hover .ds-arrow{transform:translateX(4px);}"
     },
     {
-      "name": "Topic Chips",
+      "name": "Choice Chips",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Multi-select checkbox chips with pink border; checked fills pink.",
+      "description": "Pill chips with pink border; checked fills pink. Checkbox for multiple choice (topics), radio for single choice (package); same visual.",
       "html": "<fieldset class=\"ds-chips\"><label><input type=\"checkbox\" checked><span>Kraft &amp; Training</span></label><label><input type=\"checkbox\"><span>Ernährung</span></label><label><input type=\"checkbox\"><span>Stress &amp; TRE®</span></label></fieldset>",
       "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-chips{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;}.ds-chips label{cursor:pointer;}.ds-chips input{position:absolute;opacity:0;pointer-events:none;}.ds-chips span{display:inline-block;padding:8px 15px;border:2px solid var(--tf-pink);border-radius:999px;font:400 .95rem var(--font-text);color:var(--tf-ink);background:#fff;transition:background-color .18s ease,color .18s ease;}.ds-chips label:hover span{background:#fde6f6;}.ds-chips input:checked+span{background:var(--tf-pink);color:#fff;}.ds-chips input:focus-visible+span{outline:2px solid var(--tf-ink);outline-offset:2px;}"
     },
@@ -322,7 +373,7 @@
       "name": "Enquiry Card",
       "kind": "card",
       "refersTo": "form-card",
-      "description": "The one white card: 28px radius, wine-tinted lift, round portrait overlapping the top edge.",
+      "description": "The one white card (shared partial, always on Rosa): 28px radius, wine-tinted lift, round portrait overlapping the top edge.",
       "html": "<div class=\"ds-rosa\"><div class=\"ds-card\"><div class=\"ds-portrait\"></div><h2 class=\"ds-card-title\">Lass uns kennenlernen</h2><p class=\"ds-card-text\">Name, Kontakt, Themen und ein pinker Button.</p></div></div>",
       "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-rosa{background:var(--tf-rosa);padding:64px 32px 32px;}.ds-card{position:relative;max-width:420px;background:#fff;border-radius:28px;padding:40px 36px 32px;box-shadow:0 24px 60px -24px rgba(122,0,63,.35);color:var(--tf-ink);}.ds-portrait{position:absolute;top:-44px;right:32px;width:132px;height:132px;box-sizing:border-box;border-radius:50%;border:6px solid #fff;background:var(--tf-lila);}.ds-card-title{font:400 2.2rem/1.05 var(--font-display);margin:0 0 22px;padding-right:120px;}.ds-card-text{font:400 1rem/1.5 var(--font-text);margin:0;}"
     },
@@ -341,15 +392,40 @@
       "description": "Ruled list row; fills with its CI colour on hover and indents.",
       "html": "<ul class=\"ds-offers\"><li><a class=\"ds-offer\" href=\"#\" style=\"--row:#BAB6EF\"><span class=\"ds-offer-img\"></span><span class=\"ds-offer-title\">Package Basic</span><span class=\"ds-offer-arrow\"><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a></li><li><a class=\"ds-offer ds-offer--pink\" href=\"#\" style=\"--row:#E50076\"><span class=\"ds-offer-img\"></span><span class=\"ds-offer-title\">Workshops</span><span class=\"ds-offer-arrow\"><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a></li></ul>",
       "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-offers{list-style:none;padding:0;margin:0;border-top:2px solid var(--tf-ink);}.ds-offers li{border-bottom:1px solid rgba(49,57,57,.25);}.ds-offer{display:grid;grid-template-columns:72px 1fr 32px;gap:20px;align-items:center;padding:16px;color:var(--tf-ink);text-decoration:none;border-radius:16px;transition:background-color .25s ease,padding .25s cubic-bezier(0.16, 1, 0.3, 1);}.ds-offer:hover,.ds-offer:focus-visible{background:var(--row);padding-left:28px;}.ds-offer--pink:hover,.ds-offer--pink:focus-visible{color:#fff;}.ds-offer-img{width:72px;height:72px;border-radius:50%;background:#ccc;box-shadow:0 0 0 4px #fff,0 0 0 8px var(--row);}.ds-offer-title{font:400 2rem/1.05 var(--font-display);}.ds-offer-arrow{font-size:1.8rem;display:flex;justify-self:end;transition:transform .25s cubic-bezier(0.16, 1, 0.3, 1);}.ds-arrow{width:1em;height:1em;}.ds-offer:hover .ds-offer-arrow{transform:translateX(6px);}"
+    },
+    {
+      "name": "Guide Row with Colour Key",
+      "kind": "custom",
+      "refersTo": "guide-row",
+      "description": "Offer-row variant indexing packages: 22x10 colour key (one scale segment), title, short text, from-price, arrow; hover fills with the tone.",
+      "html": "<ul class=\"ds-guides\"><li><a class=\"ds-guide ds-t-lila\" href=\"#\"><span class=\"ds-key\"></span><span class=\"ds-guide-title\">Package Basic</span><span class=\"ds-guide-text\">Für dich, wenn du Trainingserfahrung hast.</span><span class=\"ds-guide-price\">ab € 199</span><span class=\"ds-guide-arrow\"><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a></li><li><a class=\"ds-guide ds-t-pink\" href=\"#\"><span class=\"ds-key\"></span><span class=\"ds-guide-title\">Package Support mit ERPSE-Diagnostik</span><span class=\"ds-guide-text\">Mit Bodycheck und laufender Betreuung.</span><span class=\"ds-guide-price\">ab € 799</span><span class=\"ds-guide-arrow\"><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a></li></ul>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-t-lila{--tone:var(--tf-lila);--tone-ink:var(--tf-ink);}.ds-t-rosa{--tone:var(--tf-rosa);--tone-ink:var(--tf-ink);}.ds-t-orange{--tone:var(--tf-orange);--tone-ink:var(--tf-ink);}.ds-t-pink{--tone:var(--tf-pink);--tone-ink:#fff;}.ds-guides{list-style:none;padding:0;margin:0;border-top:2px solid var(--tf-ink);}.ds-guides li{border-bottom:1px solid rgba(49,57,57,.25);}.ds-guide{display:grid;grid-template-columns:22px minmax(0,5fr) minmax(0,6fr) auto 40px;gap:20px;align-items:center;padding:20px 16px;color:var(--tf-ink);text-decoration:none;border-radius:16px;font-family:var(--font-text);transition:background-color .25s ease,padding .25s cubic-bezier(0.16, 1, 0.3, 1);}.ds-guide:hover,.ds-guide:focus-visible{background:var(--tone);color:var(--tone-ink);padding-left:28px;}.ds-guide:focus-visible{outline:2px solid var(--tf-pink);outline-offset:3px;}.ds-key{display:inline-block;width:22px;height:10px;border-radius:3px;background:var(--tone);}.ds-guide:hover .ds-key,.ds-guide:focus-visible .ds-key{background:var(--tone-ink);}.ds-guide-title{font:400 1.8rem/1.05 var(--font-display);}.ds-guide-text{font-size:.95rem;line-height:1.5;}.ds-guide-price{font-weight:700;white-space:nowrap;}.ds-guide-arrow{font-size:1.6rem;display:flex;justify-self:end;transition:transform .25s cubic-bezier(0.16, 1, 0.3, 1);}.ds-arrow{width:1em;height:1em;}.ds-guide:hover .ds-guide-arrow{transform:translateX(6px);}"
+    },
+    {
+      "name": "Ruled Price List",
+      "kind": "custom",
+      "refersTo": "price-row",
+      "description": "2px ink top rule, hairline rows; label (+ optional note) left, value in the display face right. Base prices in the head and package prices; replaces price tiles.",
+      "html": "<dl class=\"ds-prices ds-t-rosa\"><div class=\"ds-prow\"><dt><span class=\"ds-key\"></span>3 Monate<small>Ratenzahlung möglich</small></dt><dd>€ 649,00</dd></div><div class=\"ds-prow\"><dt><span class=\"ds-key\"></span>6 Monate<small>Ratenzahlung möglich</small></dt><dd>€ 1.249,00</dd></div></dl>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-t-lila{--tone:var(--tf-lila);--tone-ink:var(--tf-ink);}.ds-t-rosa{--tone:var(--tf-rosa);--tone-ink:var(--tf-ink);}.ds-t-orange{--tone:var(--tf-orange);--tone-ink:var(--tf-ink);}.ds-t-pink{--tone:var(--tf-pink);--tone-ink:#fff;}.ds-prices{margin:0;max-width:520px;border-top:2px solid var(--tf-ink);color:var(--tf-ink);font-family:var(--font-text);}.ds-prow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid rgba(49,57,57,.3);}.ds-prow dt{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;font-weight:700;font-size:1.05rem;}.ds-prow dt small{flex-basis:100%;padding-left:32px;font-weight:400;font-size:.9rem;line-height:1.4;margin-top:2px;}.ds-prow dd{margin:0;font:400 clamp(1.7rem,2.4vw,2.1rem)/1 var(--font-display);white-space:nowrap;}.ds-key{display:inline-block;width:22px;height:10px;border-radius:3px;background:var(--tone);}"
+    },
+    {
+      "name": "Checklist on Helllila",
+      "kind": "custom",
+      "refersTo": "check-disc",
+      "description": "Package inclusions on a Helllila package field: ruled list with 26px check discs in the tone colour; notes in ink.",
+      "html": "<div class=\"ds-helllila ds-t-lila\"><h3 class=\"ds-ltitle\">Das ist dabei</h3><ul class=\"ds-checklist\"><li><svg class=\"ds-check\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>1x Anamnese</span></li><li><svg class=\"ds-check\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>1x virtuelles Erstgespräch (30–60 Min.)</span></li><li><svg class=\"ds-check\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Monatsplanung für 3 Monate</span></li></ul><ul class=\"ds-notes\"><li>Preise inkl. USt.</li></ul></div>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-t-lila{--tone:var(--tf-lila);--tone-ink:var(--tf-ink);}.ds-t-rosa{--tone:var(--tf-rosa);--tone-ink:var(--tf-ink);}.ds-t-orange{--tone:var(--tf-orange);--tone-ink:var(--tf-ink);}.ds-t-pink{--tone:var(--tf-pink);--tone-ink:#fff;}.ds-helllila{background:var(--tf-helllila);color:var(--tf-ink);padding:32px;font-family:var(--font-text);}.ds-ltitle{font:700 1.05rem var(--font-text);margin:0 0 1rem;}.ds-checklist{list-style:none;padding:0;margin:0;border-top:2px solid var(--tf-ink);}.ds-checklist li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(49,57,57,.2);line-height:1.5;}.ds-check{width:26px;height:26px;box-sizing:border-box;padding:4px;border-radius:50%;background:var(--tone);color:var(--tone-ink);}.ds-notes{list-style:none;padding:0;margin:1.25rem 0 0;font-size:.92rem;line-height:1.5;color:var(--tf-ink);}"
     }
   ],
   "narrative": {
     "northStar": "Fifteen Warm Minutes",
-    "overview": "The system is built around the CI 2026 palette laid down as full-bleed colour fields, one field per section: Rosa for the entry, white for reading, Lila for client voices, Pink for the closing call, Orange for the event band and the newsletter. Large, regular-weight Ashford headlines sit directly on those fields, each followed by a small lowercase script subline in Tamara's voice. Body copy is a friendly grotesk at comfortable reading lengths. Density is low: sections breathe on 80 to 160px of vertical padding, and each one carries a single idea.\n\nThe form language is soft and personal. Everything interactive is a pill, every photo of a person is a circle or an arch, and the one true container (the enquiry card) is white with a large 28px radius. The recurring ornament is the 15-segment scale: fifteen short rounded bars in three phase colours, standing for the free 15-minute first conversation. It fills in once on load in the hero, comes back as a still miniature in the closing section, and doubles as the carousel pager.\n\nDepth comes from colour fields first. Shadows appear only on the enquiry card and as a hover lift on buttons, always tinted toward the brand wine, never neutral grey.\n\nFonts: the licensed CI faces (TAN Ashford, Biro Script Plus) are wired through `data/brandfonts.yaml` and load automatically once their woff2 files are placed in `static/fonts/`. Until then Playfair Display stands in for Ashford and for the script; the display and script stacks list the CI face first. The text face is Hanken Grotesk from Google Fonts, used in place of HK Grotesk Pro by decision.",
+    "overview": "The system is built around the CI 2026 palette laid down as full-bleed colour fields, one field per section: Rosa for the entry, white for reading, Lila for client voices and for the head of every subpage, Helllila and white alternating under a run of same-kind content sections (the package sections), Pink for the closing call, Orange for the event band and the newsletter. Large, regular-weight Ashford headlines sit directly on those fields, each followed by a small lowercase script subline in Tamara's voice. Body copy is a friendly grotesk at comfortable reading lengths. Density is low: sections breathe on 80 to 160px of vertical padding, and each one carries a single idea.\n\nThe form language is soft and personal. Everything interactive is a pill, every photo of a person is a circle or an arch, and the one true container (the enquiry card) is white with a large 28px radius. Structured information (offers, prices, inclusions) is set as ruled lists, never as tiles or cards. The recurring ornament is the 15-segment scale: fifteen short rounded bars in three phase colours, standing for the free 15-minute first conversation. It fills in once on load in the hero, comes back as a still miniature in the closing section, and doubles as the carousel pager.\n\nDepth comes from colour fields first. Shadows appear only on the enquiry card and as a hover lift on buttons, always tinted toward the brand wine, never neutral grey.\n\nFonts: the licensed CI faces (TAN Ashford, Biro Script Plus) are wired through `data/brandfonts.yaml` and load automatically once their woff2 files are placed in `static/fonts/`. Until then Playfair Display stands in for Ashford and for the script; the display and script stacks list the CI face first. The text face is Hanken Grotesk from Google Fonts, used in place of HK Grotesk Pro by decision.\n\nCoverage: the system is live on the homepage (`layouts/home.html`) and the Personal Training page (`layouts/personaltraining/single.html`); both share the enquiry form partial. Still on the inherited theme and not yet migrated: fitnesswelt, workshops, tre, marchtrenk, kontakt, aboutme, and the legal and utility pages (impressum, privacy, agb, danke).",
     "keyCharacteristics": [
       "Full-bleed CI colour fields, one per section, flat, no gradients.",
       "Ashford display at weight 400 only, followed by a lowercase script subline.",
       "Pills for actions and choices, circles and arches for people, a 28px-radius white card for the form.",
+      "Ruled lists (2px ink top rule, hairline rows) for offers, prices and inclusions; the enquiry card stays the only card.",
       "The 15-segment scale as the system's signature ornament.",
       "Strict text-on-colour pairing: white text only on Pink, ink text on the light fields."
     ],
@@ -367,6 +443,11 @@
       {
         "name": "The Accent Stays Rare Rule",
         "body": "Orange appears as at most a thin band and one late section per page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Package Tone Rule",
+        "body": "An item that recurs across a page (a package) owns one CI colour, set per item as a tone pair: Lila, Rosa or Orange with ink, or Pink with white. The tone appears only as small marks (the colour key, check discs) and as the hover fill of its guide row. It never becomes the section field; the field follows the page rhythm (Helllila / white).",
         "section": "colors"
       },
       {
@@ -396,7 +477,10 @@
       "Do follow every display or headline with a short lowercase script subline when the section needs a personal aside.",
       "Do use pills (999px) for actions and choices, circles or the arch for people, and 28px for the one white card.",
       "Do reuse the 15-segment scale (5/5/5 phases) as the ornament for anything about the first conversation or for progress and paging.",
-      "Do use the inline SVG arrow (`icon-arrow.html`, currentColor, 1em) for directional links.",
+      "Do use the inline SVG arrow (`icon-arrow.html`, currentColor, 1em) for directional links and the inline SVG check (`icon-check.html`) for inclusions.",
+      "Do open subpages with a Lila head: title, script subline, lead, optional ruled base prices, button, arch photo.",
+      "Do give recurring items a tone pair (`--tone` / `--tone-ink`) and show it only through the colour key, check discs and row hover fill.",
+      "Do set prices as the ruled price list with the value in the display face.",
       "Do honour `prefers-reduced-motion`: the scale animation and button/row transitions switch off."
     ],
     "donts": [
@@ -406,6 +490,9 @@
       "Don't use the script face for headings, buttons or body copy.",
       "Don't uppercase buttons, chips or links in the new component language.",
       "Don't build offers as equal-sized image cards; they are a ruled list of rows.",
+      "Don't put prices in tiles, boxes or cards; the enquiry card stays the only card.",
+      "Don't use Muted Ink on Helllila or any coloured field; use Feelgood Ink.",
+      "Don't turn a package tone into a section field.",
       "Don't use more than a band plus one section of Orange on a page."
     ]
   }

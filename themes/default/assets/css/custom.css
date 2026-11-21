@@ -1189,3 +1189,330 @@ select {
 .fg-script {
   font-synthesis: none;
 }
+
+/* ================================================
+ * Personal Training
+ * ================================================ */
+.fg-tone-lila { --tone: var(--tf-lila); --tone-ink: var(--tf-ink); }
+.fg-tone-rosa { --tone: var(--tf-rosa); --tone-ink: var(--tf-ink); }
+.fg-tone-orange { --tone: var(--tf-orange); --tone-ink: var(--tf-ink); }
+.fg-tone-pink { --tone: var(--tf-pink); --tone-ink: #fff; }
+
+.fg-pt-hero {
+  padding: calc(var(--fg-nav) + clamp(48px, 6vw, 88px)) 0 clamp(64px, 8vw, 112px);
+}
+
+.fg-pt-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(40px, 6vw, 104px);
+  align-items: center;
+}
+
+.fg-pt-sub {
+  color: var(--tf-ink);
+  margin-top: 0.6rem;
+}
+
+.fg-pt-intro {
+  max-width: 38em;
+  line-height: 1.65;
+  margin: 0 0 2rem;
+}
+
+.fg-basics {
+  margin: 0 0 2rem;
+  max-width: 560px;
+  border-top: 2px solid var(--tf-ink);
+}
+
+.fg-basics-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(49, 57, 57, 0.3);
+}
+
+.fg-basics dt {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.fg-basics dt span {
+  font-weight: 400;
+  color: var(--tf-ink);
+  margin-left: 6px;
+}
+
+.fg-basics dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fg-pt-hero-media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 999px 999px 28px 28px;
+}
+
+/* Wegweiser */
+.fg-guide-row {
+  grid-template-columns: 22px minmax(0, 5fr) minmax(0, 6fr) auto 48px;
+}
+
+.fg-guide-row:hover .fg-key,
+.fg-guide-row:focus-visible .fg-key {
+  background: var(--tone-ink);
+}
+
+/* Farbschlüssel je Paket: ein Skalen-Segment, kein Radio-Look */
+.fg-key {
+  display: inline-block;
+  width: 22px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+
+.fg-guide-price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fg-guide-row:hover,
+.fg-guide-row:focus-visible {
+  background: var(--tone);
+  color: var(--tone-ink);
+}
+
+/* Paket-Abschnitte */
+.fg-package {
+  scroll-margin-top: var(--fg-nav);
+}
+
+.fg-package--tint {
+  background: var(--tf-helllila);
+}
+
+.fg-package-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(40px, 6vw, 104px);
+  align-items: start;
+}
+
+.fg-package-intro {
+  margin: 1.5rem 0 2rem;
+}
+
+.fg-package-intro p {
+  max-width: 38em;
+  line-height: 1.65;
+}
+
+.fg-package-list-title {
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.fg-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 2px solid var(--tf-ink);
+}
+
+.fg-checklist li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(49, 57, 57, 0.2);
+  line-height: 1.5;
+}
+
+.fg-check {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--tone-ink);
+}
+
+.fg-package-notes {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--tf-ink-muted);
+}
+
+.fg-package-notes li + li {
+  margin-top: 4px;
+}
+
+/* Kontakt am Seitenende */
+.fg-pt-contact-title {
+  font-size: clamp(2.6rem, 6vw, 5.25rem);
+}
+
+.fg-pt-contact {
+  scroll-margin-top: var(--fg-nav);
+}
+
+@media (max-width: 1080px) {
+  .fg-guide-row {
+    grid-template-columns: 22px minmax(0, 1fr) 32px;
+    gap: 4px 16px;
+  }
+
+  .fg-guide-row .fg-key {
+    grid-row: span 3;
+    align-self: center;
+  }
+
+  .fg-guide-row .fg-offer-text,
+  .fg-guide-price {
+    grid-column: 2;
+  }
+
+  .fg-guide-row .fg-offer-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .fg-pt-hero-grid,
+  .fg-package-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fg-pt-hero-media {
+    order: -1;
+  }
+
+  .fg-pt-hero-media img {
+    max-width: 360px;
+    aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 620px) {
+  .fg-pt-hero-media {
+    order: 0;
+  }
+
+  .fg-basics dt span {
+    display: block;
+    margin: 2px 0 0;
+  }
+
+  .fg-pt-hero .fg-display {
+    font-size: clamp(2.6rem, 12vw, 3.4rem);
+  }
+
+  .fg-pt-hero-media img {
+    max-width: 240px;
+  }
+
+  .fg-basics dd {
+    font-size: 1.35rem;
+  }
+
+}
+
+/* Personal Training – Review-Runde 1 */
+.fg-package-fit {
+  max-width: 38em;
+  line-height: 1.65;
+  font-weight: 700;
+  margin: -0.5rem 0 2rem;
+}
+
+.fg-package-prices {
+  max-width: 520px;
+}
+
+.fg-package-prices dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.fg-package-prices dt small {
+  flex-basis: 100%;
+  padding-left: 32px;
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.fg-package-prices dd {
+  font-size: clamp(1.7rem, 2.4vw, 2.1rem);
+}
+
+.fg-package--tint .fg-package-notes {
+  color: var(--tf-ink);
+}
+
+.fg-package .fg-h2,
+.fg-guide-row .fg-offer-title {
+  text-wrap: balance;
+}
+
+@media (max-width: 620px) {
+  /* Foto direkt unter Titel und Subline */
+  .fg-pt-hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .fg-pt-hero-copy {
+    display: contents;
+  }
+
+  .fg-pt-hero-copy > * {
+    order: 4;
+  }
+
+  .fg-pt-hero-copy > .fg-display {
+    order: 1;
+  }
+
+  .fg-pt-hero-copy > .fg-pt-sub {
+    order: 2;
+  }
+
+  .fg-pt-hero-media {
+    order: 3;
+    margin: 28px 0 8px;
+  }
+
+  .fg-pt-hero-media img {
+    display: block;
+    max-width: 300px;
+    margin: 0 auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .fg-pt-hero-copy > .fg-button {
+    align-self: flex-start;
+  }
+}

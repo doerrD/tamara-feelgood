@@ -41,55 +41,7 @@
       </ol>
     </div>
 
-    <div class="fg-form-card">
-      <img
-        class="fg-form-portrait"
-        src="{{ .Site.BaseURL }}images/About_me_header_2.webp"
-        alt="Tamara Dörr"
-        width="132"
-        height="132"
-      />
-      <h2 class="fg-form-title">Lass uns kennenlernen</h2>
-      <form
-        class="fg-form"
-        name="kennenlernen"
-        method="POST"
-        action="/danke/"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-      >
-        <input type="hidden" name="form-name" value="kennenlernen" />
-        <p class="fg-hidden"><label>Nicht ausfüllen: <input name="bot-field" /></label></p>
-
-        <label class="fg-field">
-          <span>Dein Name</span>
-          <input type="text" name="Name" autocomplete="name" required />
-        </label>
-        <label class="fg-field">
-          <span>E-Mail oder Telefonnummer</span>
-          <input type="text" name="Kontakt" autocomplete="email" required />
-        </label>
-
-        <fieldset class="fg-chips">
-          <legend>Worum geht’s dir? <small>(optional)</small></legend>
-          <label><input type="checkbox" name="Thema" value="Kraft & Training" /><span>Kraft &amp; Training</span></label>
-          <label><input type="checkbox" name="Thema" value="Ernährung" /><span>Ernährung</span></label>
-          <label><input type="checkbox" name="Thema" value="Stress & TRE" /><span>Stress &amp; TRE®</span></label>
-          <label><input type="checkbox" name="Thema" value="Pilates Marchtrenk" /><span>Pilates</span></label>
-          <label><input type="checkbox" name="Thema" value="Weiß ich noch nicht" /><span>Weiß ich noch nicht</span></label>
-        </fieldset>
-
-        <label class="fg-consent">
-          <input type="checkbox" name="Datenschutz" value="akzeptiert" required />
-          <span>Ich habe die <a href="{{ .Site.BaseURL }}privacy">Datenschutzerklärung</a> gelesen und bin einverstanden, dass du mich kontaktierst.</span>
-        </label>
-
-        <button type="submit" class="fg-button">Kennenlerngespräch anfragen</button>
-        <p class="fg-form-alt">
-          Lieber direkt? <a href="https://wa.me/436502825968" target="_blank" rel="noopener">Schreib mir auf WhatsApp</a>
-        </p>
-      </form>
-    </div>
+    {{ partial "kennenlernen-form.html" (dict "ctx" . "name" "kennenlernen") }}
   </div>
 </section>
 
