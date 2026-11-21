@@ -186,6 +186,17 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.field}"
     padding: "14px 16px"
+  units-row:
+    textColor: "{colors.ink}"
+    padding: "18px 0"
+  date-row:
+    textColor: "{colors.ink}"
+    padding: "12px 0"
+  next-date-pill:
+    backgroundColor: "{colors.pink}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.pill}"
+    padding: "4px 12px"
 ---
 
 # Design System: Tamara feelgood
@@ -202,7 +213,7 @@ Depth comes from colour fields first. Shadows appear only on the enquiry card an
 
 Fonts: the licensed CI faces (TAN Ashford, Biro Script Plus) are wired through `data/brandfonts.yaml` and load automatically once their woff2 files are placed in `static/fonts/`. Until then Playfair Display stands in for Ashford and for the script; the display and script stacks list the CI face first. The text face is Hanken Grotesk from Google Fonts, used in place of HK Grotesk Pro by decision.
 
-Coverage: the system is live on the homepage (`layouts/home.html`), the Personal Training page (`layouts/personaltraining/single.html`), the TRE page (`layouts/tre/single.html`), the About me page (`layouts/aboutme/single.html`), the contact page (`layouts/kontakt/single.html`) and the reading pages: Impressum (`layouts/impressum/single.html`), Datenschutz (`layouts/privacy/single.html`), and AGB and /danke/ through `layouts/default/single.html`. The first four share the enquiry form partial, home and TRE share the voices partial, and the reading pages share the slim page head partial (`page-head.html`). Still on the inherited theme and not yet migrated: fitnesswelt (`image-header-md`), workshops (`image-header`) and marchtrenk.
+Coverage: the system is live on the homepage (`layouts/home.html`), the Personal Training page (`layouts/personaltraining/single.html`), the TRE page (`layouts/tre/single.html`), the About me page (`layouts/aboutme/single.html`), the contact page (`layouts/kontakt/single.html`), the Marchtrenk Pilates page (`layouts/marchtrenk/single.html`, content in `data/marchtrenk.yaml`) and the reading pages: Impressum (`layouts/impressum/single.html`), Datenschutz (`layouts/privacy/single.html`), and AGB and /danke/ through `layouts/default/single.html`. Home, Personal Training, TRE, About me and Marchtrenk share the enquiry form partial, home and TRE share the voices partial, and the reading pages share the slim page head partial (`page-head.html`). Still on the inherited theme and not yet migrated: fitnesswelt (`image-header-md`) and workshops (`image-header`); both are on hold and may be dropped.
 
 **Key Characteristics:**
 - Full-bleed CI colour fields, one per section, flat, no gradients.
@@ -264,6 +275,8 @@ A warm, saturated pink-and-violet palette with an orange accent, carried on flat
 - **Fact text** (400, 1.08rem, 1.55): the rows of the fun-facts list; short standalone statements read a touch larger than Body.
 - **Story mark** (display face, 400, clamp(1.6rem, 2.4vw, 2.1rem), 1.1, Pink): the year or word set in the margin of the story rail.
 - **Price figure** (display face, 400, 1.6rem in the head, clamp(1.7rem, 2.4vw, 2.1rem) in package lists, 1.35rem in the head on mobile, line-height 1, no wrap): the value column of the ruled price list.
+- **Unit time** (display face, 400, clamp(2.6rem, 5vw, 4rem), line-height 1, lining figures): the class times in the units list, with the unit name beside it in the display face at clamp(1.5rem, 2.4vw, 2rem) and the weekday below it in body grotesk at 0.95rem.
+- **Date row** (body, 1.08rem, lining and tabular figures): the course-date list; the next date in 700. Dates are written short in German, weekday and month abbreviated ("Mo, 23. Nov"), formatted in the template.
 - **Label** (700, 0.95rem): form labels and the chip legend; buttons use the same weight at 1.08rem. Price-list labels and small list titles ("Das ist dabei", or an intro sentence standing as list title) run 700 at 1.05rem, line-height 1.4; the "from" price in guide rows is 700 at body size; the package "fit" line is body text in 700; the contact head question ("Du bist hier richtig, wenn…") is 700 at 1.15rem.
 
 ### Named Rules
@@ -273,7 +286,7 @@ A warm, saturated pink-and-violet palette with an orange accent, carried on flat
 
 **The Plain Metadata Rule.** Metadata (a "Stand: …" date, a version) is never set in script. It sits in the page meta line: Ink, 700, lining figures.
 
-**The Lining Figures Rule.** Numbers that do structural work (legal section counters, metadata dates) use lining figures (`font-variant-numeric: lining-nums`), so the display fallback's old-style figures never wobble on the line.
+**The Lining Figures Rule.** Numbers that do structural work (legal section counters, metadata dates, class times, course dates, progress counts) use lining figures (`font-variant-numeric: lining-nums`), so the display fallback's old-style figures never wobble on the line.
 
 **The Sentence Case Rule.** Buttons, chips, links and labels in the new component language are sentence case (the Brevo button is forced to `text-transform: none` to match).
 
@@ -286,6 +299,8 @@ Single-column flow of full-bleed sections; content sits in a centred container (
 Grids are asymmetric two-column splits: hero copy against a 360 to 480px form column, about at 5:7 (portrait : copy), newsletter at 5:6. Offers are a full-width ruled list, not cards: each row is image, title, text, arrow (96px / 5fr / 6fr / 48px).
 
 Subpages open with a Lila head instead of a full-image header: top padding is the nav height plus clamp(48px, 6vw, 88px), bottom clamp(64px, 8vw, 112px), copy and arch photo split 7:5. Package sections split 6:5 (text, fit line, price list and button | inclusion checklist and notes). Guide rows use the offer-row grid with a key in place of the image: 22px / 5fr / 6fr / auto (price) / 48px. An info section uses the same 6:5 split (text and note | list title and checklist). A page with only one price list sets it as a single column (max 680px) instead of a split. A long fact list without intro text runs full width in two columns (column gap clamp(32px, 5vw, 72px), 32 to 48px below the heading); the fun-facts list uses the same two-column grid. Long-form story text runs as a rail: a 180px mark column and a reading column of max 40em, gap clamp(24px, 4vw, 56px).
+
+A course-dates section stacks its blocks (clamp(40px, 5vw, 64px) apart); each block splits 6:5 (date list | progress side, gap clamp(32px, 6vw, 104px), the side padded 2.2rem from the top to sit level with the list rule). At 820px a block drops to one column with the side above the list. A page without packages still alternates white and Helllila between its head and its Rosa close; Marchtrenk runs Lila head, white, Helllila, white, Helllila, Rosa.
 
 Reading pages (legal, thanks) open with the slim page head instead: Lila, top padding the nav height plus clamp(40px, 5vw, 72px), bottom clamp(40px, 5vw, 64px), title and optional subline and meta line only, no photo and no grid. The white prose section below starts at clamp(56px, 7vw, 96px). The prose column runs at max 44em; the wide variant (max 64em) carries the two-column Impressum, whose columns (gap clamp(32px, 5vw, 72px)) sit under a 2px ink rule.
 
@@ -337,7 +352,7 @@ Ink, 700, underlined with a 2px Pink underline at 6px offset, followed by the in
 - **Shadow Strategy:** card lift (see Elevation).
 - **Border:** none.
 - **Internal Padding:** 40px 36px 32px (32px 22px 26px on mobile).
-- The enquiry card is the only card in the system; offers, prices and inclusions are lists, not cards. It is one shared partial (`kennenlernen-form.html`), always on Rosa; a page passes its form name and, optionally, a package list that swaps the topic chips for package chips. The contact page carries the same card inline for the legacy Netlify form "registrierung", whose field names, IDs and values are frozen for the existing Ajax script and hash preselection; it adds a two-up name row and a textarea, and keeps the title clear of the portrait (120px right padding).
+- The enquiry card is the only card in the system; offers, prices and inclusions are lists, not cards. It is one shared partial (`kennenlernen-form.html`), always on Rosa; a page passes its form name and, optionally, a package list that swaps the topic chips for package chips, a legend for that choice, a card title and a button text (defaults: "Welches Paket interessiert dich?", "Lass uns kennenlernen", "Kennenlerngespräch anfragen"). Marchtrenk uses them for a trial-lesson card with the class times as radio chips. Card titles hyphenate automatically so a long title never overflows beside the portrait. The contact page carries the same card inline for the legacy Netlify form "registrierung", whose field names, IDs and values are frozen for the existing Ajax script and hash preselection; it adds a two-up name row and a textarea, and keeps the title clear of the portrait (120px right padding).
 
 ### Inputs / Fields
 - **Style:** 52px tall, white, 2px ink border, 12px radius, 16px horizontal padding, 1rem grotesk. Labels sit above in Label style.
@@ -352,7 +367,7 @@ Ink, 700, underlined with a 2px Pink underline at 6px offset, followed by the in
 The inherited theme nav, recoloured: a fixed Feelgood Pink bar with the white wordmark logo (60px) and white bold uppercase links; the mobile menu opens on the same Pink with white burger lines. Global focus outline is 2px Pink at 3px offset (white inside the Pink closing section).
 
 ### The 15-Segment Scale (signature)
-Fifteen equal bars in a grid (5px gap, 30px tall, max 720px; 22px tall and 3px gap on mobile) with 3px corners, grouped into three phases of five. On Rosa: Pink, Ink, White. On Pink (mini, 14px tall, max 420px): White, translucent white (45%), Rosa. In the hero the bars rise once on load (scaleY 0.3 to 1, 520ms, 55ms stagger, cubic-bezier(0.16, 1, 0.3, 1)); the mini scale is still. A still variant on Rosa (14px tall, 4px gap, max 420px, 32px above, no animation, Pink / Ink / White) sits under the lead in the contact form section. A three-column phase list sits under the hero scale, aligned to the three groups. The carousel pager reuses the vocabulary: 32px-wide buttons with a 24px-high hit area, each drawing a 10px bar (3px corners, 25% ink; active and hover solid ink) vertically centred inside it, 4px apart. The scale bars themselves are decorative and `aria-hidden`; the pager buttons stay interactive and keyboard-focusable.
+Fifteen equal bars in a grid (5px gap, 30px tall, max 720px; 22px tall and 3px gap on mobile) with 3px corners, grouped into three phases of five. On Rosa: Pink, Ink, White. On Pink (mini, 14px tall, max 420px): White, translucent white (45%), Rosa. In the hero the bars rise once on load (scaleY 0.3 to 1, 520ms, 55ms stagger, cubic-bezier(0.16, 1, 0.3, 1)); the mini scale is still. A still variant on Rosa (14px tall, 4px gap, max 420px, 32px above, no animation, Pink / Ink / White) sits under the lead in the contact form section. A three-column phase list sits under the hero scale, aligned to the three groups. A progress variant uses the still scale with one segment per item instead of fifteen (flex row, max 420px, no top margin): past segments Ink, the next one Pink, the rest White, on Helllila; the script colours it, it stays `aria-hidden`, and a text count line carries the meaning. The carousel pager reuses the vocabulary: 32px-wide buttons with a 24px-high hit area, each drawing a 10px bar (3px corners, 25% ink; active and hover solid ink) vertically centred inside it, 4px apart. The scale bars themselves are decorative and `aria-hidden`; the pager buttons stay interactive and keyboard-focusable.
 
 ### Offer Row (signature)
 A ruled list (2px ink rule on top, 25%-ink hairlines between rows). Each row carries its CI colour in a custom property: the round image is ringed in that colour, and on hover/focus the whole row fills with it (16px radius), indents 12px, and the arrow slides 6px right. A Pink row switches its text to white on hover, following the Contrast Pairing Rule.
@@ -364,7 +379,7 @@ The offer-row variant used as a page's index of packages: colour key, title (Tit
 A 22 by 10px bar with 3px corners, filled with the item's tone: literally one scale segment, never a dot or radio-like circle. It marks a package in the guide row and in front of each package price label. Decorative, `aria-hidden`.
 
 ### Ruled Price List
-A definition list on a 2px ink top rule with 30%-ink hairlines between rows (14px vertical padding). Left: label in 700 with an optional detail or note in 400 (a package note breaks to its own line at 0.9rem, indented past the key); right: the value in the display face (Price figure). Used for base prices in the subpage head (max 560px) and for package prices (max 520px, with colour key). It replaced the earlier price tiles.
+A definition list on a 2px ink top rule with 30%-ink hairlines between rows (14px vertical padding). Left: label in 700 with an optional detail or note in 400 (a package note breaks to its own line at 0.9rem, indented past the key; several notes stack one per line); right: the value in the display face (Price figure), optionally followed by a unit ("pro Modul") in body grotesk at 0.95rem. Used for base prices in the subpage head (max 560px) and for package prices (max 520px, with colour key). It replaced the earlier price tiles.
 
 ### Checklist
 "Das ist dabei" inclusions: a list on a 2px ink top rule with 20%-ink hairlines, each row a 26px check disc (tone fill, inline SVG check from `icon-check.html` in the tone ink) beside the text at line-height 1.5.
@@ -386,7 +401,22 @@ One section per package, field alternating Helllila / white. Left: Headline titl
 A white section for "what this helps with" content that sits outside the packages, with one tone (Rosa on TRE) for its check discs. Left: Headline, intro text, then a "Wichtig" note in Feelgood Ink, separated by a 30%-ink hairline above it, with a bold "Wichtig:" label. Right: the intro sentence as the list title (Label, line-height 1.4), then the checklist.
 
 ### Single-Column Price Section
-The variant for a page with only one price list: a Helllila field with a single column (max 680px) holding the Headline, the full-width ruled price list with colour keys in the section tone, notes, and the primary button.
+The variant for a page with only one price list: a single column (max 680px) on the field the page rhythm gives it (Helllila on TRE, white on Marchtrenk) holding the Headline, the full-width ruled price list with colour keys in the section tone, notes, and the primary button. A requirements note may follow the list in the "Wichtig" note style (bold label), 1.6rem above and 2rem below; directly under a ruled list it drops its own hairline, since the list's last hairline already closes it.
+
+### Units List
+Recurring class slots as a ruled list: 2px ink top rule, 25%-ink hairline under each row, rows padded 18px 0. Each row sets the time in the display face (Unit time, min-width 4.2em) on a shared baseline with the unit name, the weekday in small body grotesk beneath the name. It sits in the package grid's main column; the side carries the base facts (place, duration) as a ruled list with body-grotesk values.
+
+### Course Dates (data-driven)
+Course blocks and their dates live in a data file; the template renders them and a small script marks state against today. Each block is a date list beside a progress side.
+- **Date list:** a small bold block title, then an ordered list on a 2px ink rule with 25%-ink hairlines (rows 12px 0, Date row style).
+- **Past:** struck through (1px) at 0.8 opacity, plus a visually hidden "(vorbei)" for screen readers.
+- **Next:** 700, with a Pink pill "nächster Termin" (white 700 at 0.85rem, 4px 12px) and `aria-current="date"`. A filled pink shape with white text, per the Contrast Pairing Rule.
+- **Side:** the progress scale (one segment per date), a bold count line "x von n Terminen vorbei" (lining figures, hidden until the script fills it), and a summary (weekday, times, place) under a 30%-ink hairline.
+- **Finished blocks** are hidden by the script; when none remain, a single empty-state line appears instead.
+- **Hero tie-in:** the subpage head's base list carries a "Nächster Termin" row that the script fills with the next date; without JavaScript the row stays hidden.
+
+### Visually Hidden Text
+A shared helper hides text visually while keeping it for screen readers (1px clipped box, no wrap). Use it for state that is otherwise only shown visually, such as "(vorbei)" on a struck-through date.
 
 ### Voices Carousel
 One shared partial (`voices.html`) on the Lila field, used by home and TRE; a page passes the items, the heading and an id. Each item has Text, an optional Highlight and an optional Name. A single-line Text is set in „…“ quotes; a multi-line Text is Markdown (the rich variant: paragraphs and bullet lists with 1rem spacing, no added quotes). The Highlight is a verbatim sentence from the text, set above it in the display face as the pull line in „…“; a cut sentence ends in "…". The name follows as the caption. The pager is the scale-segment bar row (see the 15-Segment Scale); at 620px and below the arrows are hidden and the side padding removed.
@@ -422,6 +452,7 @@ A thin Orange band directly under the nav, shown only until the event end date (
 - **Do** set ® in display and headline type as the small raised superscript (0.42em); leave it alone in body text.
 - **Do** open reading pages (legal, thanks) with the slim page head and set their text in the legal prose column (max 44em); number top-level legal sections with the Pink display-face counter and real h2 titles.
 - **Do** put metadata such as "Stand: …" in the page meta line (Ink 700, lining figures).
+- **Do** keep changeable schedules (course dates, times, prices) in a data file and derive past / next state from today in the page, with a text equivalent for every visual state.
 - **Do** honour `prefers-reduced-motion`: the scale animation and button/row transitions switch off.
 
 ### Don't:

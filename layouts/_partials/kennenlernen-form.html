@@ -3,6 +3,9 @@
   Aufruf: partial "kennenlernen-form.html" (dict "ctx" . "name" "kennenlernen" "pakete" $liste)
   - name:   Netlify-Formularname; jede Variante mit eigenen Feldern braucht einen eigenen Namen.
   - pakete: optional, Liste von Paketnamen. Dann wird statt der Themen eine Paket-Auswahl gezeigt.
+  - legend: optional, Frage über der Paket-Auswahl.
+  - title:  optional, Kartentitel (Standard „Lass uns kennenlernen“).
+  - button: optional, Button-Text (Standard „Kennenlerngespräch anfragen“).
 */ -}}
 {{- $ctx := .ctx -}}
 {{- $name := .name | default "kennenlernen" -}}
@@ -14,7 +17,7 @@
     width="132"
     height="132"
   />
-  <h2 class="fg-form-title">Lass uns kennenlernen</h2>
+  <h2 class="fg-form-title">{{ .title | default "Lass uns kennenlernen" }}</h2>
   <form
     class="fg-form"
     name="{{ $name }}"
@@ -37,7 +40,7 @@
 
     {{- with .pakete }}
     <fieldset class="fg-chips">
-      <legend>Welches Paket interessiert dich? <small>(optional)</small></legend>
+      <legend>{{ $.legend | default "Welches Paket interessiert dich?" }} <small>(optional)</small></legend>
       {{- range . }}
       <label><input type="radio" name="Paket" value="{{ . }}" /><span>{{ . }}</span></label>
       {{- end }}
@@ -59,7 +62,7 @@
       <span>Ich habe die <a href="{{ $ctx.Site.BaseURL }}privacy">Datenschutzerklärung</a> gelesen und bin einverstanden, dass du mich kontaktierst.</span>
     </label>
 
-    <button type="submit" class="fg-button">Kennenlerngespräch anfragen</button>
+    <button type="submit" class="fg-button">{{ .button | default "Kennenlerngespräch anfragen" }}</button>
     <p class="fg-form-alt">
       Lieber direkt? <a href="https://wa.me/436502825968" target="_blank" rel="noopener">Schreib mir auf WhatsApp</a>
     </p>

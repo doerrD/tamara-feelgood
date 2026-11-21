@@ -1,222 +1,192 @@
 {{ define "main" }}
-<div class="section margin-top-70">
-  <div class="container">
-    <div class="section-title text-center">
-      <h2 class="font-weight-normal">
-        <span class="uppercase"><strong>#feelgood</strong> in Marchtrenk</span>
-      </h2>
+{{- $d := site.Data.marchtrenk -}}
+{{- $wd := slice "So" "Mo" "Di" "Mi" "Do" "Fr" "Sa" -}}
+{{- $mo := slice "Jän" "Feb" "März" "Apr" "Mai" "Juni" "Juli" "Aug" "Sep" "Okt" "Nov" "Dez" -}}
+{{- $zeiten := slice -}}{{- range $d.units }}{{ $zeiten = $zeiten | append .time }}{{ end -}}
+{{- $zeitenText := delimit $zeiten " & " -}}
+{{- $zeitenText = replace $zeitenText " Uhr &" " &" -}}
+<div class="fg-home fg-marchtrenk">
+
+<section class="fg-pt-hero surface-lila" aria-labelledby="mt-title">
+  <div class="fg-wrap fg-pt-hero-grid">
+    <div class="fg-pt-hero-copy">
+      <h1 id="mt-title" class="fg-display">Pilates in Marchtrenk</h1>
+      <p class="fg-script fg-pt-sub">#feelgood in Marchtrenk</p>
+      <p class="fg-lead">{{ $d.intro }}</p>
+      <dl class="fg-basics">
+        <div class="fg-basics-row">
+          <dt>Schnupperstunde</dt>
+          <dd>kostenlos</dd>
+        </div>
+        <div class="fg-basics-row">
+          <dt>Pilates <span>{{ $d.weekday }}</span></dt>
+          <dd>{{ $zeitenText }}</dd>
+        </div>
+        <div class="fg-basics-row" data-next-row hidden>
+          <dt>Nächster Termin</dt>
+          <dd data-next-date></dd>
+        </div>
+      </dl>
+      <a class="fg-button" href="#schnuppern">Schnupperstunde anfragen</a>
     </div>
-    <p style="font-size: 1rem">
-      Gerne heiße ich dich in meinen Pilates-Einheiten in Marchtrenk willkommen.
-      Als Marchtrenkerin freut es mich, nach viel nationaler und internationaler
-      Erfahrung im Anleiten von Gruppen, nun endlich in meiner Heimat fixe
-      Einheiten anzubieten. #feelgoodtamara
-    </p>
-    <p style="font-size: 1rem">
-      Aktuell läuft der Kursblock „Sommer“ bis einschließlich 24.08. Gerne
-      kannst du noch einsteigen, wenn du möchtest. Bei Schönwetter und trockenem
-      Boden findet er Outdoor statt (Schubertpark), bei Schlechtwetter im
-      Tanzstudio Marchtrenk (Linzer Straße 35, 1.OG.). Kontaktiere mich für mehr
-      Infos.
-    </p>
-    <p style="font-size: 1rem">
-      Ab Herbst gibt es wieder 2 Einheiten (Indoor im Tanzstudio Marchtrenk) –
-      18:00 & 19:00.
-    </p>
+    <div class="fg-pt-hero-media">
+      <img
+        src="{{ .Site.BaseURL }}images/marchtrenk_header.webp"
+        alt="Tamara leitet auf einer Bühne in einer Turnhalle eine Gruppe von Frauen an"
+        style="object-position: 52% 40%"
+      />
+    </div>
   </div>
-</div>
-<div class="section surface-lila">
-  <div class="container">
-    <div class="text-center margin-bottom-70">
-      <h2 class="display-5 font-weight-thin">
-        Die Einheiten/Module ab 2026
-      </h2>
+</section>
+
+<section class="fg-section" aria-labelledby="units-title">
+  <div class="fg-wrap fg-package-grid">
+    <div class="fg-package-main">
+      <h2 id="units-title" class="fg-h2">{{ $d.unitsTitle }}</h2>
+      <ul class="fg-units">
+        {{ range $d.units }}
+        <li><span class="fg-units-time">{{ .time }}</span><span class="fg-units-name">{{ .name }}<small>{{ $d.weekday }}</small></span></li>
+        {{ end }}
+      </ul>
     </div>
-    <div class="row align-items-center">
-      <div class="col-12 col-md-4">
-        <h2 class="display-4 font-weight-thin margin-0">
-          18 Uhr
-        </h2>
-      </div>
-      <div class="col-12 col-md-8">
-        <h3 class="font-weight-normal">Pilates</h3>
-        <div class="divider-width-40px margin-bottom-20">
-          <hr class="divider-line" />
+    <div class="fg-package-side">
+      <dl class="fg-basics fg-mt-facts">
+        <div class="fg-basics-row">
+          <dt>Ort</dt>
+          <dd><a href="{{ $d.place.link }}" target="_blank" rel="noopener">{{ $d.place.label }}</a></dd>
         </div>
-      </div>
-    </div>
-    <div class="row align-items-center">
-      <div class="col-12 col-md-4">
-        <h2 class="display-4 font-weight-thin margin-0">
-          19 Uhr
-        </h2>
-      </div>
-      <div class="col-12 col-md-8">
-        <h3 class="font-weight-normal">Pilates</h3>
-        <div class="divider-width-40px margin-bottom-20">
-          <hr class="divider-line" />
+        <div class="fg-basics-row">
+          <dt>Dauer pro Einheit</dt>
+          <dd>{{ $d.duration }}</dd>
         </div>
-      </div>
+      </dl>
     </div>
-    <div class="row align-items-center margin-top-30">
-      <div class="col-12 col-md-4">&nbsp;</div>
-      <div class="col-12 col-offset-md-4 col-md-8">
-        <p>
-          <strong>Ort:</strong>
-          <a
-            class="blue-link"
-            href="https://maps.app.goo.gl/kjCn9m3EKLYuag2t9"
-            target="_blank"
-            >Studio Marchtrenk, Linzer Str. 35, 1. OG (Marktplatzcenter)</a
-          ><br />
-          <strong>Dauer pro Einheit:</strong> ca. 50 Min.<br />
-          Komm vorbei und probiere es aus!
-          <strong>Schnupperstunde</strong> ist jederzeit kostenlos möglich.
-        </p>
-      </div>
-    </div>
-
-    <div class="text-center margin-top-50">
-      <h2 class="display-5 font-weight-thin">Termine</h2>
-    </div>
-
-    <div class="row align-items-center">
-      <div class="col-12 col-md-6 text-center">
-        <strong>Kursblock 03/2026</strong><br />
-        <ul style="margin: 0; list-style: none">
-          <li>07. Sep</li>
-          <li>14. Sep</li>
-          <li>21. Sep</li>
-          <li>28. Sep</li>
-          <li>05. Okt</li>
-          <li>12. Okt</li>
-          <li>19. Okt</li>
-        </ul>
-      </div>
-      <div class="col-12 col-md-6 text-center">
-        <strong>Kursblock 04/2026</strong><br />
-        <ul style="margin: 0; list-style: none">
-          <li>09. Nov</li>
-          <li>16. Nov</li>
-          <li>23. Nov</li>
-          <li>30. Nov</li>
-          <li>07. Dez</li>
-          <li>14. Dez</li>
-          <li>21. Dez</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- end row -->
   </div>
-  <!-- end container -->
-</div>
+</section>
 
-<!-- Prices section -->
-<div class="section">
-  <div class="container">
-    <div class="section-title text-center">
-      <h2>Die Preise</h2>
-    </div>
-    <div class="row">
-      <!-- Prices box 1 -->
-      <div class="col-12 col-lg-4">
-        <div class="prices-box">
-          <h6
-            class="font-family-tertiary font-small font-weight-normal uppercase"
-          >
-            Kursblock
-          </h6>
-          <div class="price">
-            <h1 class="font-weight-normal">92<span>€ / pro Modul</span></h1>
+<section class="fg-section surface-helllila" id="termine" aria-labelledby="dates-title">
+  <div class="fg-wrap">
+    <h2 id="dates-title" class="fg-h2">Termine</h2>
+    <div class="fg-blocks">
+      {{ range $d.blocks }}
+      {{- $last := index .dates (sub (len .dates) 1) -}}
+      <div class="fg-block" data-block-end="{{ time.Format "2006-01-02" $last }}">
+        <h3 class="fg-block-title">{{ .name }}</h3>
+        <div class="fg-block-list">
+          <ol class="fg-dates">
+            {{ range .dates }}
+            <li data-date="{{ time.Format "2006-01-02" . }}"><time datetime="{{ time.Format "2006-01-02" . }}">{{ $t := time . }}{{ index $wd (int $t.Weekday) }}, {{ $t.Format "02." }} {{ index $mo (sub (int $t.Month) 1) }}</time></li>
+            {{ end }}
+          </ol>
+        </div>
+        <div class="fg-block-side">
+          <div class="fg-scale fg-scale--still fg-block-progress" aria-hidden="true">
+            {{ range .dates }}<i></i>{{ end }}
           </div>
-          <div class="price-features">
-            <ul>
-              <li>7 Einheiten</li>
-            </ul>
-          </div>
+          <p class="fg-block-count" data-block-count hidden></p>
+          <p class="fg-block-summary">Pilates {{ $d.weekday }}, {{ $zeitenText }}<br />{{ $d.place.label }}</p>
         </div>
       </div>
-      <!-- Prices box 1 -->
-      <div class="col-12 col-lg-4">
-        <div class="prices-box">
-          <h6
-            class="font-family-tertiary font-small font-weight-normal uppercase"
-          >
-            Flexibler 10er Block
-          </h6>
-          <div class="price">
-            <h1 class="font-weight-normal">160<span>€</span></h1>
-          </div>
-          <div class="price-features">
-            <ul>
-              <li>Zeitlich flexibel</li>
-              <li>Jedes Modul kann besucht werden</li>
-              <li>16 Wochen gültig ab Kauf</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <!-- Prices box 3 -->
-      <div class="col-12 col-lg-4">
-        <div class="prices-box">
-          <h6
-            class="font-family-tertiary font-small font-weight-normal uppercase"
-          >
-            Einzeleinheit
-          </h6>
-          <div class="price">
-            <h1 class="font-weight-normal">18<span>€ / Stunde</span></h1>
-          </div>
-          <div class="price-features">
-            <ul>
-              <li>Keine Bindung</li>
-              <li>Kein Stress bei Ausfällen</li>
-              <li>Spontane Teilnahme möglich</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      {{ end }}
     </div>
-    <div class="text-center margin-top-70">
-      <h5>Voraussetzungen für beide Module</h5>
-      Generell gesprochen solltest du sporttauglich sein, also keine akute
-      Verletzung haben. Plus: am Boden legen, hinknien, aufsitzen und vom Boden
-      wieder aufstehen sollte möglich sein.
-    </div>
-    <div class="text-center margin-top-70">
-      <a
-        class="button button-lg button-reveal-right-dark button-rounded"
-        href="{{ .Site.BaseURL }}kontakt"
-        title="Kontaktiere mich"
-      >
-        <i class="ti-arrow-right"></i><span>Kontaktiere mich</span>
-      </a>
-    </div>
-    <!-- end container -->
+    <p class="fg-blocks-empty" hidden>Die nächsten Termine folgen bald – frag mich gerne direkt.</p>
   </div>
-</div>
+</section>
 
-<div class="section border-top">
-  <div class="container">
-    <div class="section-title text-center">
-      <h2 class="font-weight-normal">
-        <span class="uppercase">Pilates</span>
-      </h2>
+<section class="fg-section fg-tone-pink" aria-labelledby="prices-title">
+  <div class="fg-wrap">
+    <div class="fg-tre-prices-col">
+      <h2 id="prices-title" class="fg-h2">Die Preise</h2>
+      <dl class="fg-basics fg-package-prices fg-tre-prices">
+        {{ range $d.prices }}
+        <div class="fg-basics-row">
+          <dt><span class="fg-key" aria-hidden="true"></span>{{ .label }}<small>{{ range $i, $it := .items }}<span class="fg-price-item">{{ $it }}</span>{{ end }}</small></dt>
+          <dd>{{ .value }}{{ with .unit }}<span class="fg-price-unit"> {{ . }}</span>{{ end }}</dd>
+        </div>
+        {{ end }}
+      </dl>
+      <p class="fg-important fg-mt-requirements"><strong>{{ $d.requirementsTitle }}:</strong> {{ $d.requirements }}</p>
+      <a class="fg-button" href="#schnuppern">Schnupperstunde anfragen</a>
     </div>
-    <p>
-      Pilates ist ein ganzheitliches Trainingskonzept, das nicht nur Körper und
-      Geist gleichermaßen anspricht, sondern auch gezielt den Beckenboden
-      stärkt. Mit kontrollierten, fließenden Bewegungen werden vor allem die
-      tiefen Muskelgruppen trainiert, die für eine gesunde Haltung, Stabilität
-      und ein kräftiges Körperzentrum verantwortlich sind. Auch hier spielt der
-      Beckenboden eine zentrale Rolle: Er wird durch viele Pilates-Übungen
-      bewusst aktiviert und gefestigt, was nicht nur eine stabile Mitte, sondern
-      auch eine bessere Körperhaltung und Prävention von Rückenschmerzen
-      unterstützt. Besonders die Verbindung von Atmung, Konzentration und
-      Bewegung schafft einen meditativen Flow, fördert die mentale
-      Ausgeglichenheit und hilft, Stress abzubauen.
-    </p>
   </div>
+</section>
+
+<section class="fg-section surface-helllila" aria-labelledby="pilates-title">
+  <div class="fg-wrap">
+    <h2 id="pilates-title" class="fg-h2">Pilates</h2>
+    <p class="fg-mt-pilates">{{ $d.pilates }}</p>
+  </div>
+</section>
+
+<section class="fg-section fg-pt-contact surface-rosa" id="schnuppern" aria-labelledby="trial-title">
+  <div class="fg-wrap fg-hero-grid">
+    <div class="fg-hero-copy">
+      <h2 id="trial-title" class="fg-display fg-pt-contact-title">Komm vorbei und probiere es aus!</h2>
+      <p class="fg-script fg-hero-sub">die Schnupperstunde ist kostenlos</p>
+      <dl class="fg-basics fg-mt-contact-facts">
+        <div class="fg-basics-row">
+          <dt>Ort</dt>
+          <dd>{{ $d.place.label }}</dd>
+        </div>
+        <div class="fg-basics-row">
+          <dt>Zeiten</dt>
+          <dd>{{ $d.weekday }} {{ $zeitenText }}</dd>
+        </div>
+      </dl>
+    </div>
+    {{ partial "kennenlernen-form.html" (dict "ctx" . "name" "schnupperstunde-marchtrenk" "pakete" $zeiten "legend" "Welche Einheit passt dir?" "title" "Schnupperstunde anfragen" "button" "Schnupperstunde anfragen") }}
+  </div>
+</section>
+
 </div>
+<script>
+  (function () {
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var nextLabel = null;
+    var visibleBlocks = 0;
+    document.querySelectorAll(".fg-block").forEach(function (block) {
+      var end = new Date(block.getAttribute("data-block-end") + "T23:59:59");
+      if (end < today) {
+        block.hidden = true;
+        return;
+      }
+      visibleBlocks++;
+      var items = block.querySelectorAll("[data-date]");
+      var segs = block.querySelectorAll(".fg-block-progress i");
+      var past = 0;
+      items.forEach(function (li, i) {
+        var d = new Date(li.getAttribute("data-date") + "T00:00:00");
+        if (d < today) {
+          li.classList.add("is-past");
+          var sr = document.createElement("span");
+          sr.className = "fg-sr";
+          sr.textContent = " (vorbei)";
+          li.appendChild(sr);
+          if (segs[i]) segs[i].classList.add("is-past");
+          past++;
+        } else if (!nextLabel) {
+          li.classList.add("is-next");
+          li.setAttribute("aria-current", "date");
+          if (segs[i]) segs[i].classList.add("is-next");
+          nextLabel = li.querySelector("time").textContent;
+        }
+      });
+      var count = block.querySelector("[data-block-count]");
+      if (count) {
+        count.textContent = past + " von " + items.length + " Terminen vorbei";
+        count.hidden = false;
+      }
+    });
+    if (!visibleBlocks) {
+      var empty = document.querySelector(".fg-blocks-empty");
+      if (empty) empty.hidden = false;
+    }
+    if (nextLabel) {
+      var row = document.querySelector("[data-next-row]");
+      row.querySelector("[data-next-date]").textContent = nextLabel;
+      row.hidden = false;
+    }
+  })();
+</script>
 {{ end }}

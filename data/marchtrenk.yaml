@@ -1,0 +1,45 @@
+# Pilates in Marchtrenk – Inhalte der Seite /marchtrenk
+#
+# Termine pflegen: Kursblöcke mit Datum (JJJJ-MM-TT) eintragen.
+# Vergangene Termine werden auf der Seite automatisch ausgegraut,
+# ein Kursblock verschwindet, sobald sein letzter Termin vorbei ist.
+
+intro: "Gerne heiße ich dich in meinen Pilates-Einheiten in Marchtrenk willkommen. Als Marchtrenkerin freut es mich, nach viel nationaler und internationaler Erfahrung im Anleiten von Gruppen, nun endlich in meiner Heimat fixe Einheiten anzubieten. #feelgoodtamara"
+
+unitsTitle: "Die Einheiten/​Module ab 2026"
+weekday: "montags"
+units:
+  - time: "18 Uhr"
+    name: "Pilates"
+  - time: "19 Uhr"
+    name: "Pilates"
+
+place:
+  label: "Studio Marchtrenk, Linzer Str. 35, 1. OG (Marktplatzcenter)"
+  link: "https://maps.app.goo.gl/kjCn9m3EKLYuag2t9"
+duration: "ca. 50 Min."
+
+blocks:
+  - name: "Kursblock 03/2026"
+    dates: [2026-09-07, 2026-09-14, 2026-09-21, 2026-09-28, 2026-10-05, 2026-10-12, 2026-10-19]
+  - name: "Kursblock 04/2026"
+    dates: [2026-11-09, 2026-11-16, 2026-11-23, 2026-11-30, 2026-12-07, 2026-12-14, 2026-12-21]
+
+prices:
+  - label: "Kursblock"
+    value: "€ 92"
+    unit: "pro Modul"
+    items: ["7 Einheiten"]
+  - label: "Flexibler 10er Block"
+    value: "€ 160"
+    unit: ""
+    items: ["Zeitlich flexibel", "Jedes Modul kann besucht werden", "16 Wochen gültig ab Kauf"]
+  - label: "Einzeleinheit"
+    value: "€ 18"
+    unit: "pro Stunde"
+    items: ["Keine Bindung", "Kein Stress bei Ausfällen", "Spontane Teilnahme möglich"]
+
+requirementsTitle: "Voraussetzungen für beide Module"
+requirements: "Generell gesprochen solltest du sporttauglich sein, also keine akute Verletzung haben. Plus: am Boden legen, hinknien, aufsitzen und vom Boden wieder aufstehen sollte möglich sein."
+
+pilates: "Pilates ist ein ganzheitliches Trainingskonzept, das nicht nur Körper und Geist gleichermaßen anspricht, sondern auch gezielt den Beckenboden stärkt. Mit kontrollierten, fließenden Bewegungen werden vor allem die tiefen Muskelgruppen trainiert, die für eine gesunde Haltung, Stabilität und ein kräftiges Körperzentrum verantwortlich sind. Auch hier spielt der Beckenboden eine zentrale Rolle: Er wird durch viele Pilates-Übungen bewusst aktiviert und gefestigt, was nicht nur eine stabile Mitte, sondern auch eine bessere Körperhaltung und Prävention von Rückenschmerzen unterstützt. Besonders die Verbindung von Atmung, Konzentration und Bewegung schafft einen meditativen Flow, fördert die mentale Ausgeglichenheit und hilft, Stress abzubauen."
