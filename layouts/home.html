@@ -21,7 +21,7 @@
 </script>
 {{ end }}{{ end }}
 
-<section class="fg-hero" id="kennenlernen" aria-labelledby="hero-title">
+<section class="fg-hero" aria-labelledby="hero-title">
   <div class="fg-wrap fg-hero-grid">
     <div class="fg-hero-copy">
       <h1 id="hero-title" class="fg-display">15&nbsp;Minuten, die nichts kosten.</h1>
@@ -41,7 +41,7 @@
       </ol>
     </div>
 
-    {{ partial "kennenlernen-form.html" (dict "ctx" . "name" "kennenlernen") }}
+    {{ partial "kennenlernen-form.html" (dict "ctx" . "name" "kennenlernen" "id" "kennenlernen") }}
   </div>
 </section>
 

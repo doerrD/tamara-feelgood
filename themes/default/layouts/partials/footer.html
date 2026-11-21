@@ -1,114 +1,51 @@
-<footer>
-  <div
-    class="section-sm"
-    style="background-color: var(--tf-pink); color: white; padding-bottom: 0"
-  >
-    <div class="container">
-      <div class="row col-spacing-40">
-        <div class="col-12 col-md-6 col-lg-3">
-          <img src="/img/logo_new.png" alt="Logo Tamara Feelgood" />
-        </div>
-        <div class="col-12 col-md-6">
-          <h6
-            class="font-family-tertiary font-small font-weight-normal uppercase"
-            style="color: white"
-          >
-            Bereiche
-          </h6>
-          <ul class="list-dash" style="color: white">
-            <li>
-              <a
-                href="{{ .Site.BaseURL }}/personaltraining"
-                style="color: white"
-                >Personal Training</a
-              >
-            </li>
-            <li>
-              <a href="{{ .Site.BaseURL }}/fitnesswelt" style="color: white"
-                >Fitness Welt</a
-              >
-            </li>
-            <li>
-              <a href="{{ .Site.BaseURL }}/workshops" style="color: white"
-                >Workshops</a
-              >
-            </li>
-            <li>
-              <a href="{{ .Site.BaseURL }}/tre" style="color: white">TRE</a>
-            </li>
-            <li>
-              <a href="{{ .Site.BaseURL }}/impressum" style="color: white"
-                >Impressum</a
-              >
-            </li>
-            <li>
-              <a href="{{ .Site.BaseURL }}/agb" style="color: white">AGB</a>
-            </li>
-            <li>
-              <a href="{{ .Site.BaseURL }}/privacy" style="color: white"
-                >Datenschutz</a
-              >
-            </li>
-          </ul>
-        </div>
-        <div class="col-12 col-md-6 col-lg-3">
-          <h6
-            class="font-family-tertiary font-small font-weight-normal uppercase"
-            style="color: white"
-          >
-            Kontaktdaten
-          </h6>
-          <ul class="list-unstyled">
-            <li>info@tamara-feelgood.at</li>
-            <li>+(43) 650 28 25 968</li>
-          </ul>
-        </div>
+<footer class="fg-footer">
+  <div class="fg-wrap">
+    <div class="fg-footer-grid">
+      <div class="fg-footer-brand">
+        <a href="/" aria-label="Tamara feelgood – Startseite">
+          <img src="/img/logo_new.png" alt="" width="240" height="96" />
+        </a>
+        <p class="fg-script fg-footer-sub">ich freu mich auf dich</p>
+        <a class="fg-button fg-button--light" href="/#kennenlernen">Kennenlerngespräch anfragen</a>
       </div>
-      <!-- end row(1) -->
 
-      <hr
-        class="margin-top-50 margin-bottom-30"
-        style="background-color: white"
-      />
+      <nav class="fg-footer-col" aria-label="Angebote">
+        <h2 class="fg-footer-title">Angebote</h2>
+        <ul>
+          <li><a href="/personaltraining/">Personal Training</a></li>
+          <li><a href="/marchtrenk/">Pilates Marchtrenk</a></li>
+          <li><a href="/tre/">TRE®</a></li>
+        </ul>
+      </nav>
 
-      <div class="row">
-        <div class="col-12 col-md-6 text-center text-md-left">
-          <p>© 2024 Tamara Dörr</p>
-        </div>
-        <div class="col-12 col-md-6 text-center text-md-right">
-          <ul class="list-inline">
-            <li>
-              <a
-                href="https://www.instagram.com/feelgood_tamara/"
-                style="color: white"
-                target="_blank"
-                title="Instagram"
-                ><i class="fab fa-instagram" aria-label="Insagram Icon"></i
-              ></a>
-            </li>
-            <li>
-              <a
-                href="https://www.youtube.com/channel/UCL77j3R6NB3UWLmDX-4txhQ"
-                style="color: white"
-                target="_blank"
-                title="Youtube"
-                ><i class="fab fa-youtube" aria-label="Youtube Icon"></i
-              ></a>
-            </li>
-            <li>
-              <a
-                href="https://open.spotify.com/user/gvy0oqkkjdguxxsbu56zjcscp?si=wrHogFZ2Q1OT2WbsKXqrmA"
-                style="color: white"
-                target="_blank"
-                title="Spotify"
-                ><i class="fab fa-spotify" aria-label="Spotify Icon"></i
-              ></a>
-            </li>
-          </ul>
-        </div>
+      <div class="fg-footer-col">
+        <h2 class="fg-footer-title">Über mich &amp; Kontakt</h2>
+        <ul>
+          <li><a href="/aboutme/">About me</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+          <li><a href="mailto:info@tamara-feelgood.at">info@tamara-feelgood.at</a></li>
+          <li><a href="tel:+436502825968">+43 650 28 25 968</a></li>
+          <li><a href="https://wa.me/436502825968" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
       </div>
-      <!-- end row(2) -->
+
+      <nav class="fg-footer-col" aria-label="Rechtliches">
+        <h2 class="fg-footer-title">Rechtliches</h2>
+        <ul>
+          <li><a href="/impressum/">Impressum</a></li>
+          <li><a href="/agb/">AGB</a></li>
+          <li><a href="/privacy/">Datenschutz</a></li>
+        </ul>
+      </nav>
     </div>
-    <!-- end container -->
+
+    <div class="fg-footer-bottom">
+      <p>© {{ now.Year }} Tamara Dörr</p>
+      <ul class="fg-footer-social" aria-label="Social Media">
+        <li><a href="https://www.instagram.com/feelgood_tamara/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.youtube.com/channel/UCL77j3R6NB3UWLmDX-4txhQ" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://open.spotify.com/user/gvy0oqkkjdguxxsbu56zjcscp?si=wrHogFZ2Q1OT2WbsKXqrmA" target="_blank" rel="noopener">Spotify</a></li>
+      </ul>
+    </div>
   </div>
 </footer>

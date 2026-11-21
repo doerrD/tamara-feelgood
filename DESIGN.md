@@ -197,6 +197,23 @@ components:
     textColor: "{colors.white}"
     rounded: "{rounded.pill}"
     padding: "4px 12px"
+  site-header:
+    backgroundColor: "{colors.pink}"
+    textColor: "{colors.white}"
+    height: "84px"
+  header-cta:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.pink}"
+    rounded: "{rounded.pill}"
+    padding: "11px 22px"
+  mobile-menu:
+    backgroundColor: "{colors.pink}"
+    textColor: "{colors.white}"
+    padding: "24px clamp(20px, 4.5vw, 72px) 40px"
+  site-footer:
+    backgroundColor: "{colors.pink}"
+    textColor: "{colors.white}"
+    padding: "clamp(64px, 8vw, 104px) 0 32px"
 ---
 
 # Design System: Tamara feelgood
@@ -213,7 +230,7 @@ Depth comes from colour fields first. Shadows appear only on the enquiry card an
 
 Fonts: the licensed CI faces (TAN Ashford, Biro Script Plus) are wired through `data/brandfonts.yaml` and load automatically once their woff2 files are placed in `static/fonts/`. Until then Playfair Display stands in for Ashford and for the script; the display and script stacks list the CI face first. The text face is Hanken Grotesk from Google Fonts, used in place of HK Grotesk Pro by decision.
 
-Coverage: the system is live on the homepage (`layouts/home.html`), the Personal Training page (`layouts/personaltraining/single.html`), the TRE page (`layouts/tre/single.html`), the About me page (`layouts/aboutme/single.html`), the contact page (`layouts/kontakt/single.html`), the Marchtrenk Pilates page (`layouts/marchtrenk/single.html`, content in `data/marchtrenk.yaml`) and the reading pages: Impressum (`layouts/impressum/single.html`), Datenschutz (`layouts/privacy/single.html`), and AGB and /danke/ through `layouts/default/single.html`. Home, Personal Training, TRE, About me and Marchtrenk share the enquiry form partial, home and TRE share the voices partial, and the reading pages share the slim page head partial (`page-head.html`). Still on the inherited theme and not yet migrated: fitnesswelt (`image-header-md`) and workshops (`image-header`); both are on hold and may be dropped.
+Coverage: the system is live on the homepage (`layouts/home.html`), the Personal Training page (`layouts/personaltraining/single.html`), the TRE page (`layouts/tre/single.html`), the About me page (`layouts/aboutme/single.html`), the contact page (`layouts/kontakt/single.html`), the Marchtrenk Pilates page (`layouts/marchtrenk/single.html`, content in `data/marchtrenk.yaml`) and the reading pages: Impressum (`layouts/impressum/single.html`), Datenschutz (`layouts/privacy/single.html`), and AGB and /danke/ through `layouts/default/single.html`. Home, Personal Training, TRE, About me and Marchtrenk share the enquiry form partial, home and TRE share the voices partial, and the reading pages share the slim page head partial (`page-head.html`). The site header and footer are the system's own partials (`partials/header.html`, `partials/footer.html`) on every page; the inherited theme nav and footer are gone, and only the theme's scroll-to-top button remains, recoloured to Feelgood Ink. Still on the inherited theme and not yet migrated: fitnesswelt (`image-header-md`) and workshops (`image-header`); both are on hold, left out of the navigation by user decision (the pages still exist), and may be dropped.
 
 **Key Characteristics:**
 - Full-bleed CI colour fields, one per section, flat, no gradients.
@@ -228,7 +245,7 @@ Coverage: the system is live on the homepage (`layouts/home.html`), the Personal
 A warm, saturated pink-and-violet palette with an orange accent, carried on flat fields and a single dark grey-green ink.
 
 ### Primary
-- **Feelgood Pink** (#E50076): action and navigation. Primary buttons, the nav bar and footer, selected chips, focus outlines, the closing-section field, script sublines on white, the story marks beside long-form text. Its darker press state is **Deep Pink** (#C80067), used only for button hover. **Pink Blush** (#FDE6F6) is the chip hover tint.
+- **Feelgood Pink** (#E50076): action and navigation. Primary buttons, the header bar, mobile menu and footer, selected chips, focus outlines, the closing-section field, script sublines on white, the story marks beside long-form text. Its darker press state is **Deep Pink** (#C80067), used only for button hover. **Pink Blush** (#FDE6F6) is the chip hover tint.
 
 ### Secondary
 - **Rosa** (#FD83D2): the entry field. The hero is a full Rosa ground; it also fills the "future" segments of the mini scale on Pink and is the text-selection colour.
@@ -272,17 +289,18 @@ A warm, saturated pink-and-violet palette with an orange accent, carried on flat
 - **Prose heading** (display face, 400, clamp(1.5rem, 2.4vw, 1.9rem), 1.2): section headings inside legal prose; balanced wrapping and automatic hyphenation, so long German compounds break instead of overflowing.
 - **Legal counter** (display face, 400, 1.7rem, 1.2, Pink, lining figures): the number of each top-level legal section.
 - **Page meta** (Body at 700, Ink, lining figures): one metadata line under the slim page head title, such as "Stand: 01.03.2024".
+- **Menu link** (display face, 400, clamp(1.7rem, 7vw, 2.2rem), 1.1, white): the links of the full-screen mobile menu.
 - **Fact text** (400, 1.08rem, 1.55): the rows of the fun-facts list; short standalone statements read a touch larger than Body.
 - **Story mark** (display face, 400, clamp(1.6rem, 2.4vw, 2.1rem), 1.1, Pink): the year or word set in the margin of the story rail.
 - **Price figure** (display face, 400, 1.6rem in the head, clamp(1.7rem, 2.4vw, 2.1rem) in package lists, 1.35rem in the head on mobile, line-height 1, no wrap): the value column of the ruled price list.
 - **Unit time** (display face, 400, clamp(2.6rem, 5vw, 4rem), line-height 1, lining figures): the class times in the units list, with the unit name beside it in the display face at clamp(1.5rem, 2.4vw, 2rem) and the weekday below it in body grotesk at 0.95rem.
 - **Date row** (body, 1.08rem, lining and tabular figures): the course-date list; the next date in 700. Dates are written short in German, weekday and month abbreviated ("Mo, 23. Nov"), formatted in the template.
-- **Label** (700, 0.95rem): form labels and the chip legend; buttons use the same weight at 1.08rem. Price-list labels and small list titles ("Das ist dabei", or an intro sentence standing as list title) run 700 at 1.05rem, line-height 1.4; the "from" price in guide rows is 700 at body size; the package "fit" line is body text in 700; the contact head question ("Du bist hier richtig, wenn…") is 700 at 1.15rem.
+- **Label** (700, 0.95rem): form labels and the chip legend; buttons use the same weight at 1.08rem. Price-list labels and small list titles ("Das ist dabei", or an intro sentence standing as list title) run 700 at 1.05rem, line-height 1.4; the "from" price in guide rows is 700 at body size; the package "fit" line is body text in 700; the contact head question ("Du bist hier richtig, wenn…") is 700 at 1.15rem. Header links and footer column titles run 700 at 1rem, the header pill 700 at 0.98rem (0.92rem at 620px), the footer bottom bar body at 0.95rem.
 
 ### Named Rules
 **The Regular Ashford Rule.** Ashford is set at weight 400 only, with -0.01em tracking at display sizes. Hierarchy comes from size, not weight.
 
-**The Script Whisper Rule.** Script is always a short lowercase subline directly beneath a headline, never a heading by itself and never body text.
+**The Script Whisper Rule.** Script is always a short lowercase subline directly beneath a headline (in the footer, beneath the logo), never a heading by itself and never body text.
 
 **The Plain Metadata Rule.** Metadata (a "Stand: …" date, a version) is never set in script. It sits in the page meta line: Ink, 700, lining figures.
 
@@ -294,7 +312,7 @@ A warm, saturated pink-and-violet palette with an orange accent, carried on flat
 
 ## Layout
 
-Single-column flow of full-bleed sections; content sits in a centred container (max 1320px) with a fluid gutter (clamp(20px, 4.5vw, 72px)). Sections pad clamp(80px, 11vw, 160px) top and bottom. The fixed pink nav is 84px tall (76px under 620px), and the first section adds that height to its top padding.
+Single-column flow of full-bleed sections; content sits in a centred container (max 1320px) with a fluid gutter (clamp(20px, 4.5vw, 72px)). Sections pad clamp(80px, 11vw, 160px) top and bottom. The fixed Pink header is 84px tall (76px under 620px), and the first section adds that height to its top padding. The gutter is exposed globally as `--fg-gutter`.
 
 Grids are asymmetric two-column splits: hero copy against a 360 to 480px form column, about at 5:7 (portrait : copy), newsletter at 5:6. Offers are a full-width ruled list, not cards: each row is image, title, text, arrow (96px / 5fr / 6fr / 48px).
 
@@ -308,6 +326,8 @@ The contact page reuses the subpage head grid (7:5) on Lila, with the copy on th
 
 Responsive steps: at 1080px the hero stacks and offer rows collapse to image + title/text + arrow; at 820px about and newsletter stack, two-column checklists and the fun-facts list drop to one column, and the story rail stacks each mark above its paragraph, left-aligned (empty marks hidden); at 620px the form card moves directly under the hero intro (the scale and phases follow it), phases become a single column, and offer images shrink to 56px. Guide rows collapse at 1080px to key | title, text and price stacked | arrow. At 900px the subpage head and package sections stack to one column, the head photo moving above the copy as a 360px square; at 620px the photo sits directly under title and script subline, centred, max 300px at 4:5, with lead, intro, prices and button following. Also at 620px the voices carousel drops its arrows and their side padding, leaving swipe and the pager. At 720px the Impressum columns stack and legal sections reduce their counter indent from 3rem to 2.2rem. On the contact page the direct-contact column stretches to full width at 900px and at 620px follows the head copy with 40px above it; also at 620px the two-up name row in the form drops to one column and the topic chips run full width.
 
+Header and footer: the header row sits in the 1320px container with the gutter (logo left, links, pill, gap clamp(16px, 2.4vw, 36px)); at 1080px the links collapse into the menu toggle, at 380px the header pill is hidden. The footer grid runs brand column against three link columns (4fr / 2.6fr / 2.6fr / 2.6fr, gap 40px clamp(24px, 4vw, 56px)); at 1080px the brand column spans the top over three columns, at 620px everything stacks. The bottom bar sits clamp(48px, 6vw, 72px) below the grid.
+
 Internal rhythm: 8px between chips and pills, 12px between fields in a two-up row, 16px between form fields, 28px row gaps, 40px before action groups.
 
 ## Elevation & Depth
@@ -318,6 +338,7 @@ Mostly flat; depth is carried by the change of colour field between sections. Sh
 - **Card lift** (`box-shadow: 0 24px 60px -24px rgba(122, 0, 63, 0.35)`): the white enquiry card on Rosa. The only resting shadow.
 - **Pink hover glow** (`box-shadow: 0 12px 24px -10px rgba(229, 0, 118, 0.6)`): primary button hover/focus, together with a 2px rise.
 - **Light hover glow** (`box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.35)`): white button on Pink, hover/focus.
+- **Header pill glow** (`box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.45)`): the white header pill on hover/focus, with a 1px rise; a smaller cut of the light hover glow for the bar.
 - **Field focus halo** (`box-shadow: 0 0 0 4px rgba(229, 0, 118, 0.18)`): text inputs on focus, with a Pink border.
 - **Photo ring** (`box-shadow: 0 0 0 4px #fff, 0 0 0 8px <row colour>`): a double ring around round offer images, in the row's CI colour.
 
@@ -335,7 +356,7 @@ Confident, round, and lifted on hover.
 - **Shape:** full pill (999px).
 - **Primary:** Feelgood Pink fill, white 700 text at 1.08rem, padding 18px 28px; full width inside the form.
 - **Hover / Focus:** Deep Pink fill, 2px rise, pink glow; transition 0.2s on cubic-bezier(0.16, 1, 0.3, 1).
-- **Light:** white fill, Pink text, for use on the Pink field; hover deepens the text to #B30060 and adds a dark glow.
+- **Light:** white fill, Pink text, for use on the Pink field (closing section, mobile menu, footer); hover deepens the text to #B30060 and adds a dark glow.
 
 ### Text links
 Ink, 700, underlined with a 2px Pink underline at 6px offset, followed by the inline SVG arrow, which slides 4px right on hover. On Pink the link and its underline are white. Small inline links (consent, WhatsApp alternative) are ink with a plain 3px-offset underline. In legal prose, links are Ink (400) with a 2px Pink underline at 4px offset, turn Pink on hover, and break anywhere so long URLs never overflow. On Lila (the contact list), links are Ink with a 2px Ink underline at 4px offset that thickens to 3px on hover: Pink stays off the coloured field, per the Contrast Pairing Rule.
@@ -364,7 +385,16 @@ Ink, 700, underlined with a 2px Pink underline at 6px offset, followed by the in
 - **Third-party forms (Brevo):** restyled cosmetically to match: 2px ink 12px-radius fields on white, pill button, ink required marker.
 
 ### Navigation
-The inherited theme nav, recoloured: a fixed Feelgood Pink bar with the white wordmark logo (60px) and white bold uppercase links; the mobile menu opens on the same Pink with white burger lines. Global focus outline is 2px Pink at 3px offset (white inside the Pink closing section).
+Five items, in this order: Personal Training, Pilates Marchtrenk, TRE®, About me, Kontakt. Fitness Welt and Workshops are left out by user decision. Links mark the current page with `aria-current="page"`. Global focus outline is 2px Pink at 3px offset; on every Pink surface (header, mobile menu, footer, closing section) it is white.
+
+### Site Header
+A fixed Feelgood Pink bar, 84px tall (76px at 620px), content in the 1320px container. The white logo (56px high, 48px at 620px) sits left and links home. Links are white, text face 700 at 1rem, sentence case; hover and the current page draw a 2px white underline (a bottom border, 0.2s). On the right a white pill, "Kennenlernen" (Pink 700 text, 11px 22px; 9px 16px at 620px), hover deepens the text to #B30060 with a 1px rise and the header pill glow. The pill jumps to the current page's form: `#kennenlernen` on home, Personal Training, TRE and About me, `#schnuppern` on Marchtrenk, `#formular` on Kontakt, otherwise `/#kennenlernen`. At 1080px the links give way to a 44px menu toggle: two white 22px lines that turn into an X when open (0.25s). At 380px the pill is hidden.
+
+### Mobile Menu
+A full-screen Pink panel below the header bar (scrolls on its own). Links in the display face (Menu link), white, on a 2px white rule (90%) with 35%-white hairlines between rows, 14px vertical padding; "Startseite" comes first, then the five nav items, the current page underlined (2px, 6px offset). Below: the light pill "Kennenlerngespräch anfragen" at full width (same form target as the header pill) and a white bold underlined WhatsApp link. Opening moves focus to the first link and locks page scroll; Escape closes and returns focus to the toggle; following a link or widening past 1080px closes it. The toggle carries `aria-expanded` and a visually hidden label that switches between "Menü öffnen" and "Menü schließen".
+
+### Site Footer
+A Feelgood Pink field with white text, padded clamp(64px, 8vw, 104px) on top and 32px below. A brand column (logo at 220px, a white script sign-off "ich freu mich auf dich" at clamp(1.4rem, 1.9vw, 1.8rem) without wrapping, the light pill to the homepage form) sits beside three link columns: Angebote, Über mich & Kontakt (About me, Kontakt, then mailto, tel and WhatsApp links), Rechtliches. Column titles are 700 at 1rem above a 2px white rule (90%); links are white with a 1px 45%-white underline (a bottom border) that turns solid white on hover. The bottom bar, over a 45%-white hairline, carries "© year Tamara Dörr" (the year from the build) and the social links as text (Instagram, YouTube, Spotify), no icons. The theme's scroll-to-top button stays, recoloured to Feelgood Ink.
 
 ### The 15-Segment Scale (signature)
 Fifteen equal bars in a grid (5px gap, 30px tall, max 720px; 22px tall and 3px gap on mobile) with 3px corners, grouped into three phases of five. On Rosa: Pink, Ink, White. On Pink (mini, 14px tall, max 420px): White, translucent white (45%), Rosa. In the hero the bars rise once on load (scaleY 0.3 to 1, 520ms, 55ms stagger, cubic-bezier(0.16, 1, 0.3, 1)); the mini scale is still. A still variant on Rosa (14px tall, 4px gap, max 420px, 32px above, no animation, Pink / Ink / White) sits under the lead in the contact form section. A three-column phase list sits under the hero scale, aligned to the three groups. A progress variant uses the still scale with one segment per item instead of fifteen (flex row, max 420px, no top margin): past segments Ink, the next one Pink, the rest White, on Helllila; the script colours it, it stays `aria-hidden`, and a text count line carries the meaning. The carousel pager reuses the vocabulary: 32px-wide buttons with a 24px-high hit area, each drawing a 10px bar (3px corners, 25% ink; active and hover solid ink) vertically centred inside it, 4px apart. The scale bars themselves are decorative and `aria-hidden`; the pager buttons stay interactive and keyboard-focusable.
@@ -453,6 +483,7 @@ A thin Orange band directly under the nav, shown only until the event end date (
 - **Do** open reading pages (legal, thanks) with the slim page head and set their text in the legal prose column (max 44em); number top-level legal sections with the Pink display-face counter and real h2 titles.
 - **Do** put metadata such as "Stand: …" in the page meta line (Ink 700, lining figures).
 - **Do** keep changeable schedules (course dates, times, prices) in a data file and derive past / next state from today in the page, with a text equivalent for every visual state.
+- **Do** give every page with an enquiry form a stable anchor on its form section (`#kennenlernen`, `#schnuppern`, `#formular`) and point the header pill at it.
 - **Do** honour `prefers-reduced-motion`: the scale animation and button/row transitions switch off.
 
 ### Don't:

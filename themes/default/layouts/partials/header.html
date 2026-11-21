@@ -1,24 +1,85 @@
-<header id="home">
-    <!-- navbar -->
-    <nav class="navbar navbar-fixed">
-        <div class="container">
-            <a class="navbar-brand" href="{{ .Site.BaseURL }}">
-                <img src="/img/logo_new_small.png" alt="Logo Tamara Feelgood">
-            </a>
-            <ul class="nav">
-                <li class="nav-item"><a class="nav-link" href="{{ .Site.BaseURL }}">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ .Site.BaseURL }}/personaltraining">Personal Training</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ .Site.BaseURL }}/fitnesswelt">Fitness Welt</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ .Site.BaseURL }}/workshops">Workshops</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ .Site.BaseURL }}/tre">TRE</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ .Site.BaseURL }}/aboutme">About me</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ .Site.BaseURL }}/kontakt">Kontakt</a></li>
-            </ul><!-- end nav -->
-            
-            <!-- Nav Toggle button -->
-            <button class="nav-toggle-btn">
-                <span class="lines"></span>
-            </button>
-        </div><!-- end container -->
-    </nav><!-- end navbar -->
+{{- /* Kopfzeile im CI 2026. Der Button springt zum Formular der aktuellen Seite, sonst zur Startseite. */ -}}
+{{- $cta := "/#kennenlernen" -}}
+{{- if .IsHome }}{{ $cta = "#kennenlernen" }}
+{{- else if in (slice "personaltraining" "tre" "aboutme") .Type }}{{ $cta = "#kennenlernen" }}
+{{- else if eq .Type "marchtrenk" }}{{ $cta = "#schnuppern" }}
+{{- else if eq .Type "kontakt" }}{{ $cta = "#formular" }}
+{{- end -}}
+{{- $items := slice
+  (dict "label" "Personal Training" "url" "/personaltraining/")
+  (dict "label" "Pilates Marchtrenk" "url" "/marchtrenk/")
+  (dict "label" "TRE®" "url" "/tre/")
+  (dict "label" "About me" "url" "/aboutme/")
+  (dict "label" "Kontakt" "url" "/kontakt/")
+-}}
+{{- $current := .RelPermalink -}}
+<header id="home" class="fg-header">
+  <div class="fg-header-inner">
+    <a class="fg-header-logo" href="/" aria-label="Tamara feelgood – Startseite">
+      <img src="/img/logo_new_small.png" alt="" width="150" height="60" />
+    </a>
+
+    <nav class="fg-header-nav" aria-label="Hauptnavigation">
+      <ul>
+        {{- range $items }}
+        <li><a href="{{ .url }}"{{ if eq $current .url }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+
+    <a class="fg-header-cta" href="{{ $cta }}">Kennenlernen</a>
+
+    <button class="fg-menu-toggle" type="button" aria-expanded="false" aria-controls="fg-menu">
+      <span class="fg-sr">Menü öffnen</span>
+      <span class="fg-menu-lines" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="fg-menu" id="fg-menu" hidden>
+    <nav aria-label="Hauptnavigation (mobil)">
+      <ul class="fg-menu-list">
+        <li><a href="/"{{ if eq $current "/" }} aria-current="page"{{ end }}>Startseite</a></li>
+        {{- range $items }}
+        <li><a href="{{ .url }}"{{ if eq $current .url }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <div class="fg-menu-actions">
+      <a class="fg-button fg-button--light" href="{{ $cta }}">Kennenlerngespräch anfragen</a>
+      <a class="fg-menu-wa" href="https://wa.me/436502825968" target="_blank" rel="noopener">oder per WhatsApp schreiben</a>
+    </div>
+  </div>
 </header>
+<script>
+  (function () {
+    var btn = document.querySelector(".fg-menu-toggle");
+    var menu = document.getElementById("fg-menu");
+    if (!btn || !menu) return;
+    var label = btn.querySelector(".fg-sr");
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      label.textContent = open ? "Menü schließen" : "Menü öffnen";
+      menu.hidden = !open;
+      document.documentElement.classList.toggle("fg-menu-open", open);
+      if (open) {
+        var first = menu.querySelector("a");
+        if (first) first.focus();
+      }
+    }
+    btn.addEventListener("click", function () {
+      setOpen(btn.getAttribute("aria-expanded") !== "true");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1080 && !menu.hidden) setOpen(false);
+    });
+  })();
+</script>

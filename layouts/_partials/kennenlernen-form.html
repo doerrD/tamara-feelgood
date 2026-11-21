@@ -6,10 +6,11 @@
   - legend: optional, Frage über der Paket-Auswahl.
   - title:  optional, Kartentitel (Standard „Lass uns kennenlernen“).
   - button: optional, Button-Text (Standard „Kennenlerngespräch anfragen“).
+  - id:     optional, Sprungziel (z. B. „kennenlernen“) – sitzt auf der Karte, nicht auf dem Abschnitt.
 */ -}}
 {{- $ctx := .ctx -}}
 {{- $name := .name | default "kennenlernen" -}}
-<div class="fg-form-card">
+<div class="fg-form-card"{{ with .id }} id="{{ . }}"{{ end }}>
   <img
     class="fg-form-portrait"
     src="{{ $ctx.Site.BaseURL }}images/About_me_header_2.webp"
