@@ -1,0 +1,87 @@
+{{ define "main" }}
+<div class="fg-home fg-about-page">
+
+<section class="fg-pt-hero surface-lila" aria-labelledby="about-title">
+  <div class="fg-wrap fg-pt-hero-grid">
+    <div class="fg-pt-hero-copy">
+      <h1 id="about-title" class="fg-display">{{ .Params.headline }}</h1>
+      <p class="fg-script fg-pt-sub">{{ .Params.subline }}</p>
+      <p class="fg-lead">{{ .Params.lead }}</p>
+      <a class="fg-button" href="#kennenlernen">Kennenlerngespräch anfragen</a>
+    </div>
+    <div class="fg-pt-hero-media">
+      <img
+        src="{{ .Site.BaseURL }}{{ strings.TrimPrefix "/" .Params.imageUrl }}"
+        alt="{{ .Params.imageAlt }}"
+        style="object-position: {{ .Params.imagePosition | default "50% 30%" | safeCSS }}"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="fg-section fg-tone-pink" aria-labelledby="facts-title">
+  <div class="fg-wrap">
+    <h2 id="facts-title" class="fg-h2">Auf einen Blick</h2>
+    <ul class="fg-checklist fg-checklist--cols">
+      {{ range .Params.facts }}
+      <li>{{ partial "icon-check.html" . }}<span>{{ . }}</span></li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="fg-section surface-helllila" aria-labelledby="fun-title">
+  <div class="fg-wrap">
+    <h2 id="fun-title" class="fg-h2">Fun Facts</h2>
+    <ul class="fg-funfacts">
+      {{ range .Params.funfacts }}
+      <li>{{ . }}</li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="fg-section fg-story" aria-labelledby="story-title">
+  <div class="fg-wrap">
+    <h2 id="story-title" class="fg-h2 fg-story-title">My Story</h2>
+    <div class="fg-story-body">
+      {{ range $row := .Params.story }}
+      <div class="fg-story-row">
+        <span class="fg-story-mark">{{ .mark }}</span>
+        <p>{{ .text | markdownify }}</p>
+      </div>
+      {{ with .statement }}
+      <div class="fg-story-row fg-story-row--statement"{{ if $row.repeat }} aria-hidden="true"{{ end }}>
+        <span class="fg-story-mark" aria-hidden="true"></span>
+        <p class="fg-story-statement">{{ . }}</p>
+      </div>
+      {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="fg-section fg-pt-contact surface-rosa" id="kennenlernen" aria-labelledby="contact-title">
+  <div class="fg-wrap fg-hero-grid">
+    <div class="fg-hero-copy">
+      <h2 id="contact-title" class="fg-display fg-pt-contact-title">Bereit für deine 15&nbsp;Minuten?</h2>
+      <p class="fg-script fg-hero-sub">ich freu mich auf dich</p>
+      <p class="fg-hero-lead">
+        Im kostenlosen Kennenlerngespräch findest du heraus, ob ich die richtige
+        Coachin für dich bin – persönlich, am Telefon oder per Zoom.
+      </p>
+      <div class="fg-scale" aria-hidden="true">
+        {{ range seq 15 }}<i style="--i: {{ . }}"></i>{{ end }}
+      </div>
+      <ol class="fg-phases">
+        <li><b>Du erzählst</b>wo du gerade stehst und was du dir wünschst</li>
+        <li><b>Ich frage nach</b>zu Alltag, Körper, Training und Energie</li>
+        <li><b>Wir schauen, was passt</b>und du entscheidest in Ruhe</li>
+      </ol>
+    </div>
+    {{ partial "kennenlernen-form.html" (dict "ctx" . "name" "kennenlernen") }}
+  </div>
+</section>
+
+</div>
+{{ end }}

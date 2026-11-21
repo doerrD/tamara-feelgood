@@ -19,7 +19,7 @@ Website von Tamara Dörr – Personal Training & Coaching „#feelgood“. Die S
 ## Positioning
 
 - Ganzheitlich: Training + ERPSE-Ernährungswissen + Wissen zu Entspannung, Stressmanagement, Nervensystem und Traumaentstehung (TRE®-Providerin).
-- Ausschließlich für Frauen.
+- Ausschließlich für Frauen – jeden Alters, ausdrücklich auch Seniorinnen.
 - Körperakzeptanz und Versorgung statt Restriktion; „ohne falsche Versprechen“.
 - Über 20 Jahre Erfahrung, zertifiziert, Betreuung in 4 Sprachen.
 - „Bei mir geht’s um dich als Gesamtpaket – nicht nur um deine Hülle.“
