@@ -2,6 +2,8 @@
 draft = false
 title = "#feelgood PERSONAL TRAINING"
 description = "Online Personal Training für Frauen: individuell, ganzheitlich, ohne falsche Versprechen. Einzeleinheit, Pakete Basic, Support & ERPSE – Kennenlernen kostenlos."
+seoTitle = "Online Personal Training für Frauen – Preise & Pakete | Tamara Dörr"
+kicker = "Online für Frauen jeden Alters"
 type = "personaltraining"
 headline = "Personal Training"
 subline = "#feelgood mit Tamara"

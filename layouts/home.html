@@ -24,7 +24,7 @@
 <section class="fg-hero" aria-labelledby="hero-title">
   <div class="fg-wrap fg-hero-grid">
     <div class="fg-hero-copy">
-      <h1 id="hero-title" class="fg-display">15&nbsp;Minuten, die nichts kosten.</h1>
+      <h1 id="hero-title" class="fg-display">{{ with .Params.kicker }}<span class="fg-h1-kicker">{{ . }}</span>{{ end }}15&nbsp;Minuten, die nichts kosten.</h1>
       <p class="fg-script fg-hero-sub">und dir viel Klarheit schenken</p>
       <p class="fg-hero-lead">
         Im kostenlosen Kennenlerngespräch findest du heraus, ob ich die richtige

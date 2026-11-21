@@ -2,6 +2,8 @@
 draft = false
 title = "About Me"
 description = "Tamara Dörr: zertifizierte Personal Trainerin, ERPSE-Ernährungsexpertin und TRE®-Providerin mit über 20 Jahren Erfahrung – deine Coachin für Körper & Kopf."
+seoTitle = "Über mich – Tamara Dörr, Personal Trainerin & TRE®-Providerin"
+kicker = "Tamara Dörr, Personal Trainerin & TRE®-Providerin"
 type = "aboutme"
 headline = "About me"
 subline = "deine Coachin für Körper & Kopf"

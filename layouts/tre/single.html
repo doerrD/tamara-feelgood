@@ -4,7 +4,7 @@
 <section class="fg-pt-hero surface-lila" aria-labelledby="tre-title">
   <div class="fg-wrap fg-pt-hero-grid">
     <div class="fg-pt-hero-copy">
-      <h1 id="tre-title" class="fg-display">{{ .Params.headline | replaceRE "®" "<sup class=\"fg-reg\">®</sup>" | safeHTML }}</h1>
+      <h1 id="tre-title" class="fg-display">{{ with .Params.kicker }}<span class="fg-h1-kicker">{{ . }}</span>{{ end }}{{ .Params.headline | replaceRE "®" "<sup class=\"fg-reg\">®</sup>" | safeHTML }}</h1>
       <p class="fg-script fg-pt-sub">{{ .Params.subline }}</p>
       <p class="fg-lead">{{ .Params.lead | markdownify }}</p>
       <p class="fg-pt-intro">{{ .Params.intro | markdownify }}</p>

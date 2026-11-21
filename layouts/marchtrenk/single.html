@@ -10,7 +10,7 @@
 <section class="fg-pt-hero surface-lila" aria-labelledby="mt-title">
   <div class="fg-wrap fg-pt-hero-grid">
     <div class="fg-pt-hero-copy">
-      <h1 id="mt-title" class="fg-display">Pilates in Marchtrenk</h1>
+      <h1 id="mt-title" class="fg-display">{{ with .Params.kicker }}<span class="fg-h1-kicker">{{ . }}</span>{{ end }}Pilates in Marchtrenk</h1>
       <p class="fg-script fg-pt-sub">#feelgood in Marchtrenk</p>
       <p class="fg-lead">{{ $d.intro }}</p>
       <dl class="fg-basics">

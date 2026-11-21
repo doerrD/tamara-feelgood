@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width, initial-scale=1, shrink-to-fit=no"
   />
-  <title>{{ .Site.Title }} | {{ .Page.Title }}</title>
+  <title>{{ with .Params.seoTitle }}{{ . }}{{ else }}{{ .Title }} | Tamara Dörr{{ end }}</title>
   <meta name="author" content="Tamara Dörr" />
   <meta name="publisher" content="Tamara Dörr" />
   <meta name="copyright" content="Tamara Dörr" />
