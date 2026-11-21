@@ -20,3 +20,5 @@ public
 .impeccable/hook.cache.json
 .impeccable/questions/
 .impeccable/review/
+# Hugo: generierte Bilder (Cache, wird beim Build neu erzeugt)
+resources/_gen/

@@ -94,6 +94,21 @@
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="{{ .Permalink }}" />
 
+  {{- /* Vorschau für geteilte Links (WhatsApp, Instagram, Facebook) */}}
+  {{- $ogSrc := .Params.ogImage | default .Params.imageUrl | default "/images/About_me_header_2.webp" }}
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_AT" />
+  <meta property="og:site_name" content="#feelgood Tamara" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+  <meta property="og:title" content="{{ .Params.seoTitle | default .Title }}" />
+  {{ with .Description }}<meta property="og:description" content="{{ . }}" />{{ end }}
+  {{ with resources.Get (strings.TrimPrefix "/" $ogSrc) }}
+    {{- $og := .Fill "1200x630 Smart jpg q80" }}
+  <meta property="og:image" content="{{ $og.Permalink }}" />
+  <meta property="og:image:width" content="{{ $og.Width }}" />
+  <meta property="og:image:height" content="{{ $og.Height }}" />
+  {{ end }}
+  <meta name="twitter:card" content="summary_large_image" />
 
   {{ $css := resources.Get "css/custom.css" | resources.Copy "css/bundle.css" | minify | fingerprint }}
   {{ $brandFonts := resources.Get "css/brand-fonts.css" | resources.ExecuteAsTemplate "css/brand-fonts.css" . }}

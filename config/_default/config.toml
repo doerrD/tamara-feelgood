@@ -2,3 +2,14 @@ baseURL = "http://localhost:1313"
 languageCode = "de-AT"
 title = "Tamara - feel good"
 disableKinds = ["taxonomy", "term"]
+
+# static/images zusätzlich als Asset einbinden, damit Hugo daraus z. B. Vorschaubilder rechnen kann
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "static/images"
+  target = "assets/images"
