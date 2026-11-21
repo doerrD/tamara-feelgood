@@ -12,3 +12,24 @@ command = "hugo --gc --minify"
 
 [context.branch-deploy]
     command = "hugo --baseURL $DEPLOY_URL"
+
+# Alte Seiten aus dem früheren Theme (2026-11 entfernt) – Inhalte liegen in der Git-Historie
+[[redirects]]
+    from = "/fitnesswelt"
+    to = "/"
+    status = 301
+
+[[redirects]]
+    from = "/fitnesswelt/*"
+    to = "/"
+    status = 301
+
+[[redirects]]
+    from = "/workshops"
+    to = "/"
+    status = 301
+
+[[redirects]]
+    from = "/workshops/*"
+    to = "/"
+    status = 301

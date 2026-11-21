@@ -61,7 +61,7 @@
         height="132"
       />
       <h2 class="fg-form-title">Schreib mir</h2>
-      <form class="fg-form" method="post" name="registrierung" action="/danke/" netlify>
+      <form class="fg-form" method="post" name="registrierung" action="/danke/" netlify data-ajax-form>
         <fieldset class="fg-chips">
           <legend>Was interessiert dich?</legend>
           <label><input type="checkbox" value="Ja" id="Ergespräch15" name="Ergespräch15" /><span>Kennenlerngespräch (ca. 15 Min.) – kostenlos</span></label>
@@ -102,8 +102,9 @@
         </p>
         <button class="fg-button" type="submit">Absenden</button>
       </form>
-      <div class="submit-result fg-submit-result" aria-live="polite">
-        <span id="success">Danke! Deine Daten wurden an mich gesendet und ich melde mich so schnell wie möglich.</span>
+      <div class="fg-submit-result" aria-live="polite">
+        <p class="fg-submit-note" data-form-success hidden>Danke! Deine Daten wurden an mich gesendet und ich melde mich so schnell wie möglich.</p>
+        <p class="fg-submit-note fg-submit-note--error" data-form-error hidden>Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib mir auf <a href="https://wa.me/436502825968" target="_blank" rel="noopener">WhatsApp</a>.</p>
       </div>
     </div>
   </div>

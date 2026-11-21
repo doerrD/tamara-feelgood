@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="de">
+  {{ partial "head.html" . }}
+  <body>
+    {{ partial "header.html" . }}
+
+    {{- block "main" . }}{{- end }}
+
+    {{ partial "footer.html" . }}
+
+    <a class="fg-totop" href="#home" aria-label="Nach oben">{{ partial "icon-arrow.html" . }}</a>
+
+    {{ partial "scripts.html" . }}
+  </body>
+</html>

@@ -32,7 +32,7 @@ Website von Tamara Dörr – Personal Training & Coaching „#feelgood“. Die S
 
 ## Capabilities and Constraints
 
-- Hugo-Site (Theme „default“ auf Basis des Templates „Mono“, Bootstrap), Hosting über Netlify.
+- Hugo-Site ohne Theme und ohne Fremd-Frameworks (kein Bootstrap, kein jQuery): Layouts unter `layouts/`, CSS in `assets/css/custom.css`, Verhalten in `assets/js/site.js`. Hosting über Netlify. Das frühere Theme „Mono“ wurde 2026-11-21 entfernt, ebenso die Seiten Fitness Welt und Workshops (Weiterleitung auf die Startseite, Inhalte in der Git-Historie).
 - Startseite muss behalten: zeitgesteuertes Event-Banner (blendet sich nach Eventdatum automatisch aus), Brevo-Newsletterformular, Referenzen aus `data/fitness/references/data.json`.
 - Kontaktformular und Newsletter laufen über Drittanbieter (Brevo, Turnstile) – Markup dieser Formulare nur kosmetisch ändern.
 
