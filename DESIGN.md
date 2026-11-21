@@ -158,7 +158,7 @@ Depth comes from colour fields first. Shadows appear only on the enquiry card an
 
 Fonts: the licensed CI faces (TAN Ashford, Biro Script Plus) are wired through `data/brandfonts.yaml` and load automatically once their woff2 files are placed in `static/fonts/`. Until then Playfair Display stands in for Ashford and for the script; the display and script stacks list the CI face first. The text face is Hanken Grotesk from Google Fonts, used in place of HK Grotesk Pro by decision.
 
-Coverage: the system is live on the homepage (`layouts/home.html`) and the Personal Training page (`layouts/personaltraining/single.html`); both share the enquiry form partial. Still on the inherited theme and not yet migrated: fitnesswelt, workshops, tre, marchtrenk, kontakt, aboutme, and the legal and utility pages (impressum, privacy, agb, danke).
+Coverage: the system is live on the homepage (`layouts/home.html`), the Personal Training page (`layouts/personaltraining/single.html`) and the TRE page (`layouts/tre/single.html`); all three share the enquiry form partial, and home and TRE share the voices partial. Still on the inherited theme and not yet migrated: fitnesswelt, workshops, marchtrenk, kontakt, aboutme, and the legal and utility pages (impressum, privacy, agb, danke).
 
 **Key Characteristics:**
 - Full-bleed CI colour fields, one per section, flat, no gradients.
@@ -195,7 +195,7 @@ A warm, saturated pink-and-violet palette with an orange accent, carried on flat
 
 **The Accent Stays Rare Rule.** Orange appears as at most a thin band and one late section per page.
 
-**The Package Tone Rule.** An item that recurs across a page (a package) owns one CI colour, set per item as a tone pair: Lila, Rosa or Orange with ink, or Pink with white. The tone appears only as small marks (the colour key, check discs) and as the hover fill of its guide row. It never becomes the section field; the field follows the page rhythm (Helllila / white).
+**The Package Tone Rule.** An item that recurs across a page (a package) owns one CI colour, set per item as a tone pair: Lila, Rosa or Orange with ink, or Pink with white. The tone appears only as small marks (the colour key, check discs) and as the hover fill of its guide row. It never becomes the section field; the field follows the page rhythm (Helllila / white). A single section with tone marks (an info checklist, a lone price list) picks one tone the same way.
 
 ## Typography
 
@@ -209,12 +209,12 @@ A warm, saturated pink-and-violet palette with an orange accent, carried on flat
 - **Display** (400, clamp(3rem, 7.2vw, 6.5rem), 0.95): the hero headline and the subpage head title (clamp(2.6rem, 12vw, 3.4rem) under 620px); a slightly smaller step (clamp(2.6rem, 6vw, 5.25rem)) for the closing headline on Pink and the contact headline at the end of a subpage. Balanced wrapping.
 - **Headline** (400, clamp(2.25rem, 4.4vw, 3.75rem), 1.02): section headings, including package titles (balanced wrapping).
 - **Title** (400, clamp(1.6rem, 2.6vw, 2.3rem), 1.05): offer row titles; the form card title at 2.2rem (1.85rem on mobile).
-- **Quote** (400, clamp(1.5rem, 2.8vw, 2.4rem), 1.25): client quotes, pulled highlights, and the about statement (one step smaller). Quotes longer than about 420 characters switch to body grotesk at clamp(1.05rem, 1.4vw, 1.25rem), 1.65, max 46em.
+- **Quote** (400, clamp(1.5rem, 2.8vw, 2.4rem), 1.25): client quotes, pulled highlights (line-height 1.2, max 24em), and the about statement (one step smaller). Quotes longer than about 420 characters switch to body grotesk at clamp(1.05rem, 1.4vw, 1.25rem), 1.65, max 46em.
 - **Script** (400, clamp(1.5rem, 2.6vw, 2.4rem), 1.1): lowercase sublines directly under a headline. Pink on white, white on Pink, ink on Rosa, Lila and Orange.
 - **Lead** (400, 1.3rem, 1.5): the opening paragraph under a section heading; the hero lead runs clamp(1.1rem, 1.4vw, 1.3rem) at max 34em.
 - **Body** (400, 16px, 1.65): running text at max 38em.
 - **Price figure** (display face, 400, 1.6rem in the head, clamp(1.7rem, 2.4vw, 2.1rem) in package lists, 1.35rem in the head on mobile, line-height 1, no wrap): the value column of the ruled price list.
-- **Label** (700, 0.95rem): form labels and the chip legend; buttons use the same weight at 1.08rem. Price-list labels and small list titles ("Das ist dabei") run 700 at 1.05rem; the "from" price in guide rows is 700 at body size; the package "fit" line is body text in 700.
+- **Label** (700, 0.95rem): form labels and the chip legend; buttons use the same weight at 1.08rem. Price-list labels and small list titles ("Das ist dabei", or an intro sentence standing as list title) run 700 at 1.05rem, line-height 1.4; the "from" price in guide rows is 700 at body size; the package "fit" line is body text in 700.
 
 ### Named Rules
 **The Regular Ashford Rule.** Ashford is set at weight 400 only, with -0.01em tracking at display sizes. Hierarchy comes from size, not weight.
@@ -223,15 +223,17 @@ A warm, saturated pink-and-violet palette with an orange accent, carried on flat
 
 **The Sentence Case Rule.** Buttons, chips, links and labels in the new component language are sentence case (the Brevo button is forced to `text-transform: none` to match).
 
+**The Small Registered Mark Rule.** A ® inside display or headline type (hero and contact titles, section headings) is set as a small raised superscript at 0.42em with no line-height of its own, so it never pushes the line apart. In body text, labels and buttons the font's own ® stays as it is.
+
 ## Layout
 
 Single-column flow of full-bleed sections; content sits in a centred container (max 1320px) with a fluid gutter (clamp(20px, 4.5vw, 72px)). Sections pad clamp(80px, 11vw, 160px) top and bottom. The fixed pink nav is 84px tall (76px under 620px), and the first section adds that height to its top padding.
 
 Grids are asymmetric two-column splits: hero copy against a 360 to 480px form column, about at 5:7 (portrait : copy), newsletter at 5:6. Offers are a full-width ruled list, not cards: each row is image, title, text, arrow (96px / 5fr / 6fr / 48px).
 
-Subpages open with a Lila head instead of a full-image header: top padding is the nav height plus clamp(48px, 6vw, 88px), bottom clamp(64px, 8vw, 112px), copy and arch photo split 7:5. Package sections split 6:5 (text, fit line, price list and button | inclusion checklist and notes). Guide rows use the offer-row grid with a key in place of the image: 22px / 5fr / 6fr / auto (price) / 48px.
+Subpages open with a Lila head instead of a full-image header: top padding is the nav height plus clamp(48px, 6vw, 88px), bottom clamp(64px, 8vw, 112px), copy and arch photo split 7:5. Package sections split 6:5 (text, fit line, price list and button | inclusion checklist and notes). Guide rows use the offer-row grid with a key in place of the image: 22px / 5fr / 6fr / auto (price) / 48px. An info section uses the same 6:5 split (text and note | list title and checklist). A page with only one price list sets it as a single column (max 680px) instead of a split.
 
-Responsive steps: at 1080px the hero stacks and offer rows collapse to image + title/text + arrow; at 820px about and newsletter stack; at 620px the form card moves directly under the hero intro (the scale and phases follow it), phases become a single column, and offer images shrink to 56px. Guide rows collapse at 1080px to key | title, text and price stacked | arrow. At 900px the subpage head and package sections stack to one column, the head photo moving above the copy as a 360px square; at 620px the photo sits directly under title and script subline, centred, max 300px at 4:5, with lead, intro, prices and button following.
+Responsive steps: at 1080px the hero stacks and offer rows collapse to image + title/text + arrow; at 820px about and newsletter stack; at 620px the form card moves directly under the hero intro (the scale and phases follow it), phases become a single column, and offer images shrink to 56px. Guide rows collapse at 1080px to key | title, text and price stacked | arrow. At 900px the subpage head and package sections stack to one column, the head photo moving above the copy as a 360px square; at 620px the photo sits directly under title and script subline, centred, max 300px at 4:5, with lead, intro, prices and button following. Also at 620px the voices carousel drops its arrows and their side padding, leaving swipe and the pager.
 
 Internal rhythm: 8px between chips and pills, 16px between form fields, 28px row gaps, 40px before action groups.
 
@@ -289,7 +291,7 @@ Ink, 700, underlined with a 2px Pink underline at 6px offset, followed by the in
 The inherited theme nav, recoloured: a fixed Feelgood Pink bar with the white wordmark logo (60px) and white bold uppercase links; the mobile menu opens on the same Pink with white burger lines. Global focus outline is 2px Pink at 3px offset (white inside the Pink closing section).
 
 ### The 15-Segment Scale (signature)
-Fifteen equal bars in a grid (5px gap, 30px tall, max 720px; 22px tall and 3px gap on mobile) with 3px corners, grouped into three phases of five. On Rosa: Pink, Ink, White. On Pink (mini, 14px tall, max 420px): White, translucent white (45%), Rosa. In the hero the bars rise once on load (scaleY 0.3 to 1, 520ms, 55ms stagger, cubic-bezier(0.16, 1, 0.3, 1)); the mini scale is still. A three-column phase list sits under the hero scale, aligned to the three groups. The carousel pager reuses the vocabulary: 32 by 10px bars, 3px corners, 25% ink, active bar solid ink. Decorative, `aria-hidden`.
+Fifteen equal bars in a grid (5px gap, 30px tall, max 720px; 22px tall and 3px gap on mobile) with 3px corners, grouped into three phases of five. On Rosa: Pink, Ink, White. On Pink (mini, 14px tall, max 420px): White, translucent white (45%), Rosa. In the hero the bars rise once on load (scaleY 0.3 to 1, 520ms, 55ms stagger, cubic-bezier(0.16, 1, 0.3, 1)); the mini scale is still. A three-column phase list sits under the hero scale, aligned to the three groups. The carousel pager reuses the vocabulary: 32px-wide buttons with a 24px-high hit area, each drawing a 10px bar (3px corners, 25% ink; active and hover solid ink) vertically centred inside it, 4px apart. The scale bars themselves are decorative and `aria-hidden`; the pager buttons stay interactive and keyboard-focusable.
 
 ### Offer Row (signature)
 A ruled list (2px ink rule on top, 25%-ink hairlines between rows). Each row carries its CI colour in a custom property: the round image is ringed in that colour, and on hover/focus the whole row fills with it (16px radius), indents 12px, and the arrow slides 6px right. A Pink row switches its text to white on hover, following the Contrast Pairing Rule.
@@ -309,6 +311,15 @@ A definition list on a 2px ink top rule with 30%-ink hairlines between rows (14p
 ### Package Section
 One section per package, field alternating Helllila / white. Left: Headline title, intro, a bold fit line, the ruled price list and the primary button ("Kennenlerngespräch zu diesem Paket"). Right: small bold list title, checklist, then notes at 0.92rem (Muted Ink on white, Ink on Helllila).
 
+### Info Section
+A white section for "what this helps with" content that sits outside the packages, with one tone (Rosa on TRE) for its check discs. Left: Headline, intro text, then a "Wichtig" note in Feelgood Ink, separated by a 30%-ink hairline above it, with a bold "Wichtig:" label. Right: the intro sentence as the list title (Label, line-height 1.4), then the checklist.
+
+### Single-Column Price Section
+The variant for a page with only one price list: a Helllila field with a single column (max 680px) holding the Headline, the full-width ruled price list with colour keys in the section tone, notes, and the primary button.
+
+### Voices Carousel
+One shared partial (`voices.html`) on the Lila field, used by home and TRE; a page passes the items, the heading and an id. Each item has Text, an optional Highlight and an optional Name. A single-line Text is set in „…“ quotes; a multi-line Text is Markdown (the rich variant: paragraphs and bullet lists with 1rem spacing, no added quotes). The Highlight is a verbatim sentence from the text, set above it in the display face as the pull line in „…“; a cut sentence ends in "…". The name follows as the caption. The pager is the scale-segment bar row (see the 15-Segment Scale); at 620px and below the arrows are hidden and the side padding removed.
+
 ### Event Band
 A thin Orange band directly under the nav, shown only until the event end date (client-side check). Ashford event title at 1.5rem, date and place in body, and a bold underlined ink link with the arrow.
 
@@ -324,6 +335,7 @@ A thin Orange band directly under the nav, shown only until the event end date (
 - **Do** open subpages with a Lila head: title, script subline, lead, optional ruled base prices, button, arch photo.
 - **Do** give recurring items a tone pair (`--tone` / `--tone-ink`) and show it only through the colour key, check discs and row hover fill.
 - **Do** set prices as the ruled price list with the value in the display face.
+- **Do** set ® in display and headline type as the small raised superscript (0.42em); leave it alone in body text.
 - **Do** honour `prefers-reduced-motion`: the scale animation and button/row transitions switch off.
 
 ### Don't:

@@ -1142,47 +1142,50 @@ select {
   max-width: 24em;
 }
 
-/* Carousel-Punkte als Skalen-Segmente */
+/* Carousel-Punkte als Skalen-Segmente (Klickfläche 24px hoch) */
 .fg-voices .owl-dots {
   display: flex;
   gap: 4px;
-  margin-top: 36px;
+  margin-top: 28px;
 }
 
 .fg-voices .owl-dots .owl-dot {
+  position: relative;
   width: 32px;
-  height: 10px;
+  height: 24px;
   margin: 0;
+  background: transparent;
+}
+
+.fg-voices .owl-dots .owl-dot:before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  width: auto;
+  height: 10px;
   border-radius: 3px;
+  opacity: 1;
   background: rgba(49, 57, 57, 0.25);
   transition: background-color 0.2s ease;
 }
 
-.fg-voices .owl-dots .owl-dot:before {
-  display: none;
-}
-
-.fg-voices .owl-dots .owl-dot.active,
-.fg-voices .owl-dots .owl-dot:hover {
+.fg-voices .owl-dots .owl-dot.active:before,
+.fg-voices .owl-dots .owl-dot:hover:before {
+  top: 7px;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: 10px;
   background: var(--tf-ink);
 }
 
 .fg-voices .owl-dots .owl-dot:focus-visible {
   outline: 2px solid var(--tf-ink);
-  outline-offset: 3px;
-}
-
-.fg-event-text span {
-  white-space: nowrap;
-}
-
-.fg-voices .owl-dots .owl-dot span {
-  display: none !important;
-}
-
-.fg-newsletter .entry__label::after,
-.fg-newsletter [data-required]::after {
-  color: var(--tf-ink) !important;
+  outline-offset: 2px;
 }
 
 /* Kein künstliches Kursiv: Playfair liefert echtes Italic, Biro Script bleibt aufrecht */
@@ -1318,6 +1321,7 @@ select {
 }
 
 .fg-package-list-title {
+  line-height: 1.4;
   font-family: var(--font-text);
   font-weight: 700;
   font-size: 1.05rem;
@@ -1515,4 +1519,59 @@ select {
   .fg-pt-hero-copy > .fg-button {
     align-self: flex-start;
   }
+}
+
+/* TRE */
+.fg-important {
+  max-width: 38em;
+  line-height: 1.6;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(49, 57, 57, 0.3);
+}
+
+.fg-quote--rich blockquote p {
+  margin: 0 0 1rem;
+}
+
+.fg-quote--rich blockquote ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25em;
+}
+
+.fg-quote--rich blockquote li {
+  margin-bottom: 0.25rem;
+}
+
+.fg-tre-prices-col {
+  max-width: 680px;
+}
+
+.fg-tre-prices {
+  max-width: none;
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+.fg-tre-notes {
+  margin: 1rem 0 2rem;
+}
+
+@media (max-width: 620px) {
+  .fg-voices .owl-carousel[data-owl-nav="true"] {
+    padding: 0;
+  }
+
+  .fg-voices .owl-nav {
+    display: none;
+  }
+}
+
+/* ® in Display- und Headline-Schrift klein und hochgestellt */
+.fg-reg {
+  font-size: 0.42em;
+  line-height: 0;
+  vertical-align: 0;
+  position: relative;
+  top: -1.1em;
+  margin-left: 0.04em;
 }

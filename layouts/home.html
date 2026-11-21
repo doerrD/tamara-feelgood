@@ -112,25 +112,7 @@
 </section>
 
 {{ with .Site.Data.fitness.references.data }}
-<section class="fg-section fg-voices" aria-labelledby="voices-title">
-  <div class="fg-wrap">
-    <h2 id="voices-title" class="fg-h2">Was Kundinnen sagen</h2>
-    <div
-      class="owl-carousel fg-voices-carousel"
-      data-owl-items="1"
-      data-owl-dots="true"
-      data-owl-nav="true"
-    >
-      {{ range . }}
-      <figure class="fg-quote{{ if gt (len .Text) 420 }} fg-quote--long{{ end }}{{ if .Highlight }} fg-quote--pulled{{ end }}">
-        {{ with .Highlight }}<p class="fg-quote-pull">„{{ . }}“</p>{{ end }}
-        <blockquote>„{{ .Text }}“</blockquote>
-        {{ with .Name }}<figcaption>{{ . }}</figcaption>{{ end }}
-      </figure>
-      {{ end }}
-    </div>
-  </div>
-</section>
+{{ partial "voices.html" (dict "items" . "title" "Was Kundinnen sagen" "id" "voices") }}
 {{ end }}
 
 <section class="fg-section fg-close" aria-labelledby="close-title">

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-21T21:00:00Z",
+  "generatedAt": "2026-11-21T23:00:00Z",
   "title": "Design System: Tamara feelgood",
   "extensions": {
     "colorMeta": {
@@ -162,7 +162,8 @@
       "display": {
         "displayName": "Display (TAN Ashford; active fallback Playfair Display)",
         "purpose": "Hero headline, subpage head title, closing and contact headlines.",
-        "priceFigure": "The ruled price list sets its values in the display face: 1.6rem (head), clamp(1.7rem, 2.4vw, 2.1rem) (packages), 1.35rem head on mobile, line-height 1."
+        "priceFigure": "The ruled price list sets its values in the display face: 1.6rem (head), clamp(1.7rem, 2.4vw, 2.1rem) (packages), 1.35rem head on mobile, line-height 1.",
+        "registeredMark": "® in display/headline type: superscript at 0.42em, line-height 0, raised (top -1.1em); body keeps the font's own ®."
       },
       "headline": {
         "displayName": "Headline",
@@ -174,7 +175,7 @@
       },
       "quote": {
         "displayName": "Quote",
-        "purpose": "Client quotes, pulled highlights, about statement."
+        "purpose": "Client quotes, pulled highlights (line-height 1.2, max 24em), about statement."
       },
       "script": {
         "displayName": "Script (Biro Script Plus; active fallback Playfair Display)",
@@ -190,7 +191,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Form labels and chip legend; buttons at 1.08rem; price-list labels and small list titles at 1.05rem."
+        "purpose": "Form labels and chip legend; buttons at 1.08rem; price-list labels and small list titles (incl. an intro sentence as list title) at 1.05rem, line-height 1.4."
       }
     },
     "fonts": {
@@ -304,12 +305,12 @@
     "coverage": {
       "migrated": [
         "layouts/home.html",
-        "layouts/personaltraining/single.html"
+        "layouts/personaltraining/single.html",
+        "layouts/tre/single.html"
       ],
       "unmigrated": [
         "fitnesswelt",
         "workshops",
-        "tre",
         "marchtrenk",
         "kontakt",
         "aboutme",
@@ -317,7 +318,18 @@
         "privacy",
         "agb",
         "danke"
-      ]
+      ],
+      "sharedPartials": {
+        "kennenlernen-form.html": [
+          "home",
+          "personaltraining",
+          "tre"
+        ],
+        "voices.html": [
+          "home",
+          "tre"
+        ]
+      }
     }
   },
   "components": [
@@ -416,11 +428,19 @@
       "description": "Package inclusions on a Helllila package field: ruled list with 26px check discs in the tone colour; notes in ink.",
       "html": "<div class=\"ds-helllila ds-t-lila\"><h3 class=\"ds-ltitle\">Das ist dabei</h3><ul class=\"ds-checklist\"><li><svg class=\"ds-check\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>1x Anamnese</span></li><li><svg class=\"ds-check\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>1x virtuelles Erstgespräch (30–60 Min.)</span></li><li><svg class=\"ds-check\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Monatsplanung für 3 Monate</span></li></ul><ul class=\"ds-notes\"><li>Preise inkl. USt.</li></ul></div>",
       "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-t-lila{--tone:var(--tf-lila);--tone-ink:var(--tf-ink);}.ds-t-rosa{--tone:var(--tf-rosa);--tone-ink:var(--tf-ink);}.ds-t-orange{--tone:var(--tf-orange);--tone-ink:var(--tf-ink);}.ds-t-pink{--tone:var(--tf-pink);--tone-ink:#fff;}.ds-helllila{background:var(--tf-helllila);color:var(--tf-ink);padding:32px;font-family:var(--font-text);}.ds-ltitle{font:700 1.05rem var(--font-text);margin:0 0 1rem;}.ds-checklist{list-style:none;padding:0;margin:0;border-top:2px solid var(--tf-ink);}.ds-checklist li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(49,57,57,.2);line-height:1.5;}.ds-check{width:26px;height:26px;box-sizing:border-box;padding:4px;border-radius:50%;background:var(--tone);color:var(--tone-ink);}.ds-notes{list-style:none;padding:0;margin:1.25rem 0 0;font-size:.92rem;line-height:1.5;color:var(--tf-ink);}"
+    },
+    {
+      "name": "Voices Carousel",
+      "kind": "custom",
+      "refersTo": "voices",
+      "description": "Shared partial on Lila: display pull line (verbatim Highlight), quote text, name; pager as scale-segment bars with a 24px hit area.",
+      "html": "<section class=\"ds-voices\"><figure class=\"ds-quote\"><p class=\"ds-pull\">„Ich muss sagen, dass mir TRE® schon nach der ersten Session so gut geholfen hat.“</p><blockquote><p>Ich muss sagen, dass mir TRE® schon nach der ersten Session so gut geholfen hat. Seither nehme ich mir regelmäßig Zeit dafür.</p><ul><li>Leichtigkeit</li><li>Entspannung</li></ul></blockquote><figcaption>Kundin</figcaption></figure><div class=\"ds-dots\"><button class=\"ds-dot is-active\" aria-label=\"1\"></button><button class=\"ds-dot\" aria-label=\"2\"></button><button class=\"ds-dot\" aria-label=\"3\"></button></div></section>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-voices{background:var(--tf-lila);color:var(--tf-ink);padding:32px;font-family:var(--font-text);}.ds-quote{margin:0;max-width:980px;}.ds-pull{font:400 clamp(1.5rem,2.8vw,2.4rem)/1.2 var(--font-display);margin:0 0 1.25rem;max-width:24em;}.ds-quote blockquote{margin:0;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.65;max-width:46em;}.ds-quote blockquote p,.ds-quote blockquote ul{margin:0 0 1rem;}.ds-quote blockquote ul{padding-left:1.25em;}.ds-quote figcaption{font-weight:700;}.ds-dots{display:flex;gap:4px;margin-top:28px;}.ds-dot{position:relative;width:32px;height:24px;padding:0;border:0;background:transparent;cursor:pointer;}.ds-dot:before{content:\"\";position:absolute;top:7px;left:0;right:0;height:10px;border-radius:3px;background:rgba(49,57,57,.25);transition:background-color .2s ease;}.ds-dot.is-active:before,.ds-dot:hover:before{background:var(--tf-ink);}.ds-dot:focus-visible{outline:2px solid var(--tf-ink);outline-offset:2px;}"
     }
   ],
   "narrative": {
     "northStar": "Fifteen Warm Minutes",
-    "overview": "The system is built around the CI 2026 palette laid down as full-bleed colour fields, one field per section: Rosa for the entry, white for reading, Lila for client voices and for the head of every subpage, Helllila and white alternating under a run of same-kind content sections (the package sections), Pink for the closing call, Orange for the event band and the newsletter. Large, regular-weight Ashford headlines sit directly on those fields, each followed by a small lowercase script subline in Tamara's voice. Body copy is a friendly grotesk at comfortable reading lengths. Density is low: sections breathe on 80 to 160px of vertical padding, and each one carries a single idea.\n\nThe form language is soft and personal. Everything interactive is a pill, every photo of a person is a circle or an arch, and the one true container (the enquiry card) is white with a large 28px radius. Structured information (offers, prices, inclusions) is set as ruled lists, never as tiles or cards. The recurring ornament is the 15-segment scale: fifteen short rounded bars in three phase colours, standing for the free 15-minute first conversation. It fills in once on load in the hero, comes back as a still miniature in the closing section, and doubles as the carousel pager.\n\nDepth comes from colour fields first. Shadows appear only on the enquiry card and as a hover lift on buttons, always tinted toward the brand wine, never neutral grey.\n\nFonts: the licensed CI faces (TAN Ashford, Biro Script Plus) are wired through `data/brandfonts.yaml` and load automatically once their woff2 files are placed in `static/fonts/`. Until then Playfair Display stands in for Ashford and for the script; the display and script stacks list the CI face first. The text face is Hanken Grotesk from Google Fonts, used in place of HK Grotesk Pro by decision.\n\nCoverage: the system is live on the homepage (`layouts/home.html`) and the Personal Training page (`layouts/personaltraining/single.html`); both share the enquiry form partial. Still on the inherited theme and not yet migrated: fitnesswelt, workshops, tre, marchtrenk, kontakt, aboutme, and the legal and utility pages (impressum, privacy, agb, danke).",
+    "overview": "The system is built around the CI 2026 palette laid down as full-bleed colour fields, one field per section: Rosa for the entry, white for reading, Lila for client voices and for the head of every subpage, Helllila and white alternating under a run of same-kind content sections (the package sections), Pink for the closing call, Orange for the event band and the newsletter. Large, regular-weight Ashford headlines sit directly on those fields, each followed by a small lowercase script subline in Tamara's voice. Body copy is a friendly grotesk at comfortable reading lengths. Density is low: sections breathe on 80 to 160px of vertical padding, and each one carries a single idea.\n\nThe form language is soft and personal. Everything interactive is a pill, every photo of a person is a circle or an arch, and the one true container (the enquiry card) is white with a large 28px radius. Structured information (offers, prices, inclusions) is set as ruled lists, never as tiles or cards. The recurring ornament is the 15-segment scale: fifteen short rounded bars in three phase colours, standing for the free 15-minute first conversation. It fills in once on load in the hero, comes back as a still miniature in the closing section, and doubles as the carousel pager.\n\nDepth comes from colour fields first. Shadows appear only on the enquiry card and as a hover lift on buttons, always tinted toward the brand wine, never neutral grey.\n\nFonts: the licensed CI faces (TAN Ashford, Biro Script Plus) are wired through `data/brandfonts.yaml` and load automatically once their woff2 files are placed in `static/fonts/`. Until then Playfair Display stands in for Ashford and for the script; the display and script stacks list the CI face first. The text face is Hanken Grotesk from Google Fonts, used in place of HK Grotesk Pro by decision.\n\nCoverage: the system is live on the homepage (`layouts/home.html`), the Personal Training page (`layouts/personaltraining/single.html`) and the TRE page (`layouts/tre/single.html`); all three share the enquiry form partial, and home and TRE share the voices partial. Still on the inherited theme and not yet migrated: fitnesswelt, workshops, marchtrenk, kontakt, aboutme, and the legal and utility pages (impressum, privacy, agb, danke).",
     "keyCharacteristics": [
       "Full-bleed CI colour fields, one per section, flat, no gradients.",
       "Ashford display at weight 400 only, followed by a lowercase script subline.",
@@ -447,7 +467,7 @@
       },
       {
         "name": "The Package Tone Rule",
-        "body": "An item that recurs across a page (a package) owns one CI colour, set per item as a tone pair: Lila, Rosa or Orange with ink, or Pink with white. The tone appears only as small marks (the colour key, check discs) and as the hover fill of its guide row. It never becomes the section field; the field follows the page rhythm (Helllila / white).",
+        "body": "An item that recurs across a page (a package) owns one CI colour, set per item as a tone pair: Lila, Rosa or Orange with ink, or Pink with white. The tone appears only as small marks (the colour key, check discs) and as the hover fill of its guide row. It never becomes the section field; the field follows the page rhythm (Helllila / white). A single section with tone marks (an info checklist, a lone price list) picks one tone the same way.",
         "section": "colors"
       },
       {
@@ -466,6 +486,11 @@
         "section": "typography"
       },
       {
+        "name": "The Small Registered Mark Rule",
+        "body": "A ® inside display or headline type (hero and contact titles, section headings) is set as a small raised superscript at 0.42em with no line-height of its own, so it never pushes the line apart. In body text, labels and buttons the font's own ® stays as it is.",
+        "section": "typography"
+      },
+      {
         "name": "The Flat-At-Rest Rule",
         "body": "Only the enquiry card casts a shadow at rest. Everything else lifts only on hover or focus.",
         "section": "elevation"
@@ -481,6 +506,7 @@
       "Do open subpages with a Lila head: title, script subline, lead, optional ruled base prices, button, arch photo.",
       "Do give recurring items a tone pair (`--tone` / `--tone-ink`) and show it only through the colour key, check discs and row hover fill.",
       "Do set prices as the ruled price list with the value in the display face.",
+      "Do set ® in display and headline type as the small raised superscript (0.42em); leave it alone in body text.",
       "Do honour `prefers-reduced-motion`: the scale animation and button/row transitions switch off."
     ],
     "donts": [

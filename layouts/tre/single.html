@@ -1,0 +1,100 @@
+{{ define "main" }}
+<div class="fg-home fg-tre">
+
+<section class="fg-pt-hero surface-lila" aria-labelledby="tre-title">
+  <div class="fg-wrap fg-pt-hero-grid">
+    <div class="fg-pt-hero-copy">
+      <h1 id="tre-title" class="fg-display">{{ .Params.headline | replaceRE "®" "<sup class=\"fg-reg\">®</sup>" | safeHTML }}</h1>
+      <p class="fg-script fg-pt-sub">{{ .Params.subline }}</p>
+      <p class="fg-lead">{{ .Params.lead | markdownify }}</p>
+      <p class="fg-pt-intro">{{ .Params.intro | markdownify }}</p>
+
+      <dl class="fg-basics">
+        {{ range .Params.basics }}
+        <div class="fg-basics-row">
+          <dt>{{ .label }} <span>{{ .detail }}</span></dt>
+          <dd>{{ .price }}</dd>
+        </div>
+        {{ end }}
+      </dl>
+      <a class="fg-button" href="#kennenlernen">Kostenlosen TRE® Call anfragen</a>
+    </div>
+    <div class="fg-pt-hero-media">
+      <img
+        src="{{ .Site.BaseURL }}{{ strings.TrimPrefix "/" .Params.imageUrl }}"
+        alt="{{ .Params.imageAlt }}"
+        style="object-position: {{ .Params.imagePosition | default "50% 30%" | safeCSS }}"
+      />
+    </div>
+  </div>
+</section>
+
+{{ with .Params.help }}
+<section class="fg-section fg-tone-rosa" aria-labelledby="help-title">
+  <div class="fg-wrap fg-package-grid">
+    <div class="fg-package-main">
+      <h2 id="help-title" class="fg-h2">{{ .title | replaceRE "®" "<sup class=\"fg-reg\">®</sup>" | safeHTML }}</h2>
+      <div class="fg-package-intro"><p>{{ .text | markdownify }}</p></div>
+      <p class="fg-important"><strong>Wichtig:</strong> {{ .important }}</p>
+    </div>
+    <div class="fg-package-side">
+      <p class="fg-package-list-title">{{ .intro }}</p>
+      <ul class="fg-checklist">
+        {{ range .items }}
+        <li>{{ partial "icon-check.html" . }}<span>{{ . }}</span></li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ with .Params.prices }}
+<section class="fg-section fg-package--tint fg-tone-orange" id="preise" aria-labelledby="prices-title">
+  <div class="fg-wrap">
+    <div class="fg-tre-prices-col">
+      <h2 id="prices-title" class="fg-h2">{{ .title | replaceRE "®" "<sup class=\"fg-reg\">®</sup>" | safeHTML }}</h2>
+      <dl class="fg-basics fg-package-prices fg-tre-prices">
+        {{ range .rows }}
+        <div class="fg-basics-row">
+          <dt><span class="fg-key" aria-hidden="true"></span>{{ .label }}{{ with .note }}<small>{{ . }}</small>{{ end }}</dt>
+          <dd>{{ .value }}</dd>
+        </div>
+        {{ end }}
+      </dl>
+      <ul class="fg-package-notes fg-tre-notes">
+        {{ range .notes }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      <a class="fg-button" href="#kennenlernen">{{ .cta }}</a>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ with .Site.Data.tre.references }}
+{{ partial "voices.html" (dict "items" . "title" "Erfahrungen mit TRE®" "id" "tre-voices") }}
+{{ end }}
+
+{{ with .Params.contact }}
+<section class="fg-section fg-pt-contact surface-rosa" id="kennenlernen" aria-labelledby="contact-title">
+  <div class="fg-wrap fg-hero-grid">
+    <div class="fg-hero-copy">
+      <h2 id="contact-title" class="fg-display fg-pt-contact-title">{{ .title | replaceRE "®" "<sup class=\"fg-reg\">®</sup>" | safeHTML }}</h2>
+      <p class="fg-script fg-hero-sub">{{ .subline }}</p>
+      <p class="fg-hero-lead">{{ .text }}</p>
+      <div class="fg-scale" aria-hidden="true">
+        {{ range seq 15 }}<i style="--i: {{ . }}"></i>{{ end }}
+      </div>
+      <ol class="fg-phases">
+        <li><b>Du erzählst</b>wo du gerade stehst und was du dir wünschst</li>
+        <li><b>Ich frage nach</b>zu Stress, Schlaf, Körper und Alltag</li>
+        <li><b>Wir schauen, was passt</b>und du entscheidest in Ruhe</li>
+      </ol>
+    </div>
+    {{ partial "kennenlernen-form.html" (dict "ctx" $ "name" "kennenlernen-tre" "pakete" .pakete) }}
+  </div>
+</section>
+{{ end }}
+
+</div>
+{{ end }}

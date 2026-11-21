@@ -1,0 +1,30 @@
+{{- /*
+  Stimmen-Karussell auf Lila.
+  Aufruf: partial "voices.html" (dict "items" $liste "title" "Was Kundinnen sagen" "id" "voices")
+  Felder je Eintrag: Text (Pflicht; mehrzeilig = Markdown), Highlight (optional, wörtlicher Satz), Name (optional)
+*/ -}}
+{{- $id := .id | default "voices" -}}
+<section class="fg-section fg-voices" aria-labelledby="{{ $id }}-title">
+  <div class="fg-wrap">
+    <h2 id="{{ $id }}-title" class="fg-h2">{{ .title | default "Was Kundinnen sagen" | replaceRE "®" "<sup class=\"fg-reg\">®</sup>" | safeHTML }}</h2>
+    <div
+      class="owl-carousel fg-voices-carousel"
+      data-owl-items="1"
+      data-owl-dots="true"
+      data-owl-nav="true"
+    >
+      {{- range .items }}
+      {{- $multi := strings.Contains .Text "\n" }}
+      <figure class="fg-quote{{ if gt (len .Text) 420 }} fg-quote--long{{ end }}{{ if .Highlight }} fg-quote--pulled{{ end }}{{ if $multi }} fg-quote--rich{{ end }}">
+        {{ with .Highlight }}<p class="fg-quote-pull">„{{ . }}“</p>{{ end }}
+        {{- if $multi }}
+        <blockquote>{{ .Text | markdownify }}</blockquote>
+        {{- else }}
+        <blockquote>„{{ .Text }}“</blockquote>
+        {{- end }}
+        {{ with .Name }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
+      {{- end }}
+    </div>
+  </div>
+</section>
