@@ -1,0 +1,11 @@
+{{- /*
+  Schlanker Lila-Seitenkopf für Lese-Seiten (Rechtliches, Danke).
+  Aufruf: partial "page-head.html" (dict "title" "AGB" "subline" "kurze Script-Zeile (optional)" "meta" "Stand: …")
+*/ -}}
+<section class="fg-page-head surface-lila" aria-labelledby="page-title">
+  <div class="fg-wrap">
+    <h1 id="page-title" class="fg-display fg-page-head-title">{{ .title }}</h1>
+    {{ with .subline }}<p class="fg-script fg-pt-sub">{{ . }}</p>{{ end }}
+    {{ with .meta }}<p class="fg-page-meta">{{ . }}</p>{{ end }}
+  </div>
+</section>

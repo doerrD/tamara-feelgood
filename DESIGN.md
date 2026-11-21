@@ -166,6 +166,26 @@ components:
   story-statement:
     textColor: "{colors.ink}"
     typography: "{typography.quote}"
+  page-head:
+    backgroundColor: "{colors.lila}"
+    textColor: "{colors.ink}"
+  prose-column:
+    textColor: "{colors.ink}"
+    typography: "{typography.reading-body}"
+    width: "44em"
+  legal-counter:
+    textColor: "{colors.pink}"
+  textarea-field:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.field}"
+    padding: "12px 16px"
+    height: "112px"
+  success-note:
+    backgroundColor: "{colors.helllila}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.field}"
+    padding: "14px 16px"
 ---
 
 # Design System: Tamara feelgood
@@ -182,13 +202,13 @@ Depth comes from colour fields first. Shadows appear only on the enquiry card an
 
 Fonts: the licensed CI faces (TAN Ashford, Biro Script Plus) are wired through `data/brandfonts.yaml` and load automatically once their woff2 files are placed in `static/fonts/`. Until then Playfair Display stands in for Ashford and for the script; the display and script stacks list the CI face first. The text face is Hanken Grotesk from Google Fonts, used in place of HK Grotesk Pro by decision.
 
-Coverage: the system is live on the homepage (`layouts/home.html`), the Personal Training page (`layouts/personaltraining/single.html`), the TRE page (`layouts/tre/single.html`) and the About me page (`layouts/aboutme/single.html`); all four share the enquiry form partial, and home and TRE share the voices partial. Still on the inherited theme and not yet migrated: fitnesswelt, workshops, marchtrenk, kontakt, and the legal and utility pages (impressum, privacy, agb, danke).
+Coverage: the system is live on the homepage (`layouts/home.html`), the Personal Training page (`layouts/personaltraining/single.html`), the TRE page (`layouts/tre/single.html`), the About me page (`layouts/aboutme/single.html`), the contact page (`layouts/kontakt/single.html`) and the reading pages: Impressum (`layouts/impressum/single.html`), Datenschutz (`layouts/privacy/single.html`), and AGB and /danke/ through `layouts/default/single.html`. The first four share the enquiry form partial, home and TRE share the voices partial, and the reading pages share the slim page head partial (`page-head.html`). Still on the inherited theme and not yet migrated: fitnesswelt (`image-header-md`), workshops (`image-header`) and marchtrenk.
 
 **Key Characteristics:**
 - Full-bleed CI colour fields, one per section, flat, no gradients.
 - Ashford display at weight 400 only, followed by a lowercase script subline.
 - Pills for actions and choices, circles and arches for people, a 28px-radius white card for the form.
-- Ruled lists (2px ink top rule, hairline rows) for offers, prices, inclusions and facts; the enquiry card stays the only card.
+- Ruled lists (2px ink top rule, hairline rows) for offers, prices, inclusions, facts, contact details and numbered legal sections; the enquiry card stays the only card.
 - The 15-segment scale as the system's signature ornament.
 - Strict text-on-colour pairing: white text only on Pink, ink text on the light fields.
 
@@ -230,23 +250,30 @@ A warm, saturated pink-and-violet palette with an orange accent, carried on flat
 **Character:** A high-contrast editorial serif at large sizes against an open, friendly grotesk; the script adds Tamara's handwritten aside.
 
 ### Hierarchy
-- **Display** (400, clamp(3rem, 7.2vw, 6.5rem), 0.95): the hero headline and the subpage head title (clamp(2.6rem, 12vw, 3.4rem) under 620px); a slightly smaller step (clamp(2.6rem, 6vw, 5.25rem)) for the closing headline on Pink and the contact headline at the end of a subpage. Balanced wrapping.
+- **Display** (400, clamp(3rem, 7.2vw, 6.5rem), 0.95): the hero headline and the subpage head title (clamp(2.6rem, 12vw, 3.4rem) under 620px); a slightly smaller step (clamp(2.6rem, 6vw, 5.25rem)) for the closing headline on Pink, the contact headline at the end of a subpage and the form headline on the contact page; a smaller step again (clamp(2.6rem, 6vw, 4.75rem)) for the title in the slim page head of reading pages. Balanced wrapping.
 - **Headline** (400, clamp(2.25rem, 4.4vw, 3.75rem), 1.02): section headings, including package titles (balanced wrapping).
 - **Title** (400, clamp(1.6rem, 2.6vw, 2.3rem), 1.05): offer row titles; the form card title at 2.2rem (1.85rem on mobile).
-- **Quote** (400, clamp(1.5rem, 2.8vw, 2.4rem), 1.25): client quotes, pulled highlights (line-height 1.2, max 24em), the story statement (clamp(1.6rem, 2.8vw, 2.4rem), line-height 1.2, balanced), and the about statement (one step smaller). Quotes longer than about 420 characters switch to body grotesk at clamp(1.05rem, 1.4vw, 1.25rem), 1.65, max 46em.
+- **Quote** (400, clamp(1.5rem, 2.8vw, 2.4rem), 1.25): client quotes, pulled highlights (line-height 1.2, max 24em), the story statement (clamp(1.6rem, 2.8vw, 2.4rem), line-height 1.2, balanced), the about statement (one step smaller) and the contact statement (clamp(1.5rem, 2.4vw, 2rem), line-height 1.2, max 22em, balanced, under a 2px ink rule). Quotes longer than about 420 characters switch to body grotesk at clamp(1.05rem, 1.4vw, 1.25rem), 1.65, max 46em.
 - **Script** (400, clamp(1.5rem, 2.6vw, 2.4rem), 1.1): lowercase sublines directly under a headline. Pink on white, white on Pink, ink on Rosa, Lila and Orange. The subpage-head subline wraps balanced.
 - **Lead** (400, 1.3rem, 1.5): the opening paragraph under a section heading; the hero lead runs clamp(1.1rem, 1.4vw, 1.3rem) at max 34em.
 - **Body** (400, 16px, 1.65): running text at max 38em.
-- **Reading body** (400, 1.06rem, 1.75): long-form personal story text in the story rail, max 40em, 1.4rem between paragraphs. Deliberately a step above Body for sustained reading.
+- **Reading body** (400, 1.06rem, 1.75): long-form personal story text in the story rail (max 40em, 1.4rem between paragraphs) and legal prose (max 44em, 1.2rem between paragraphs). Deliberately a step above Body for sustained reading.
+- **Prose heading** (display face, 400, clamp(1.5rem, 2.4vw, 1.9rem), 1.2): section headings inside legal prose; balanced wrapping and automatic hyphenation, so long German compounds break instead of overflowing.
+- **Legal counter** (display face, 400, 1.7rem, 1.2, Pink, lining figures): the number of each top-level legal section.
+- **Page meta** (Body at 700, Ink, lining figures): one metadata line under the slim page head title, such as "Stand: 01.03.2024".
 - **Fact text** (400, 1.08rem, 1.55): the rows of the fun-facts list; short standalone statements read a touch larger than Body.
 - **Story mark** (display face, 400, clamp(1.6rem, 2.4vw, 2.1rem), 1.1, Pink): the year or word set in the margin of the story rail.
 - **Price figure** (display face, 400, 1.6rem in the head, clamp(1.7rem, 2.4vw, 2.1rem) in package lists, 1.35rem in the head on mobile, line-height 1, no wrap): the value column of the ruled price list.
-- **Label** (700, 0.95rem): form labels and the chip legend; buttons use the same weight at 1.08rem. Price-list labels and small list titles ("Das ist dabei", or an intro sentence standing as list title) run 700 at 1.05rem, line-height 1.4; the "from" price in guide rows is 700 at body size; the package "fit" line is body text in 700.
+- **Label** (700, 0.95rem): form labels and the chip legend; buttons use the same weight at 1.08rem. Price-list labels and small list titles ("Das ist dabei", or an intro sentence standing as list title) run 700 at 1.05rem, line-height 1.4; the "from" price in guide rows is 700 at body size; the package "fit" line is body text in 700; the contact head question ("Du bist hier richtig, wenn…") is 700 at 1.15rem.
 
 ### Named Rules
 **The Regular Ashford Rule.** Ashford is set at weight 400 only, with -0.01em tracking at display sizes. Hierarchy comes from size, not weight.
 
 **The Script Whisper Rule.** Script is always a short lowercase subline directly beneath a headline, never a heading by itself and never body text.
+
+**The Plain Metadata Rule.** Metadata (a "Stand: …" date, a version) is never set in script. It sits in the page meta line: Ink, 700, lining figures.
+
+**The Lining Figures Rule.** Numbers that do structural work (legal section counters, metadata dates) use lining figures (`font-variant-numeric: lining-nums`), so the display fallback's old-style figures never wobble on the line.
 
 **The Sentence Case Rule.** Buttons, chips, links and labels in the new component language are sentence case (the Brevo button is forced to `text-transform: none` to match).
 
@@ -260,9 +287,13 @@ Grids are asymmetric two-column splits: hero copy against a 360 to 480px form co
 
 Subpages open with a Lila head instead of a full-image header: top padding is the nav height plus clamp(48px, 6vw, 88px), bottom clamp(64px, 8vw, 112px), copy and arch photo split 7:5. Package sections split 6:5 (text, fit line, price list and button | inclusion checklist and notes). Guide rows use the offer-row grid with a key in place of the image: 22px / 5fr / 6fr / auto (price) / 48px. An info section uses the same 6:5 split (text and note | list title and checklist). A page with only one price list sets it as a single column (max 680px) instead of a split. A long fact list without intro text runs full width in two columns (column gap clamp(32px, 5vw, 72px), 32 to 48px below the heading); the fun-facts list uses the same two-column grid. Long-form story text runs as a rail: a 180px mark column and a reading column of max 40em, gap clamp(24px, 4vw, 56px).
 
-Responsive steps: at 1080px the hero stacks and offer rows collapse to image + title/text + arrow; at 820px about and newsletter stack, two-column checklists and the fun-facts list drop to one column, and the story rail stacks each mark above its paragraph, left-aligned (empty marks hidden); at 620px the form card moves directly under the hero intro (the scale and phases follow it), phases become a single column, and offer images shrink to 56px. Guide rows collapse at 1080px to key | title, text and price stacked | arrow. At 900px the subpage head and package sections stack to one column, the head photo moving above the copy as a 360px square; at 620px the photo sits directly under title and script subline, centred, max 300px at 4:5, with lead, intro, prices and button following. Also at 620px the voices carousel drops its arrows and their side padding, leaving swipe and the pager.
+Reading pages (legal, thanks) open with the slim page head instead: Lila, top padding the nav height plus clamp(40px, 5vw, 72px), bottom clamp(40px, 5vw, 64px), title and optional subline and meta line only, no photo and no grid. The white prose section below starts at clamp(56px, 7vw, 96px). The prose column runs at max 44em; the wide variant (max 64em) carries the two-column Impressum, whose columns (gap clamp(32px, 5vw, 72px)) sit under a 2px ink rule.
 
-Internal rhythm: 8px between chips and pills, 16px between form fields, 28px row gaps, 40px before action groups.
+The contact page reuses the subpage head grid (7:5) on Lila, with the copy on the left and a direct-contact column on the right in place of the photo (vertically centred, items aligned to the top). Its form section follows on Rosa with the hero grid (copy | form card), aligned to the top.
+
+Responsive steps: at 1080px the hero stacks and offer rows collapse to image + title/text + arrow; at 820px about and newsletter stack, two-column checklists and the fun-facts list drop to one column, and the story rail stacks each mark above its paragraph, left-aligned (empty marks hidden); at 620px the form card moves directly under the hero intro (the scale and phases follow it), phases become a single column, and offer images shrink to 56px. Guide rows collapse at 1080px to key | title, text and price stacked | arrow. At 900px the subpage head and package sections stack to one column, the head photo moving above the copy as a 360px square; at 620px the photo sits directly under title and script subline, centred, max 300px at 4:5, with lead, intro, prices and button following. Also at 620px the voices carousel drops its arrows and their side padding, leaving swipe and the pager. At 720px the Impressum columns stack and legal sections reduce their counter indent from 3rem to 2.2rem. On the contact page the direct-contact column stretches to full width at 900px and at 620px follows the head copy with 40px above it; also at 620px the two-up name row in the form drops to one column and the topic chips run full width.
+
+Internal rhythm: 8px between chips and pills, 12px between fields in a two-up row, 16px between form fields, 28px row gaps, 40px before action groups.
 
 ## Elevation & Depth
 
@@ -280,7 +311,7 @@ Mostly flat; depth is carried by the change of colour field between sections. Sh
 
 ## Shapes
 
-Soft and round throughout. Pills (999px) for every action, choice chip, fact tag and the Brevo button; 12px for text fields; 16px for the hover fill of offer rows; 28px for the enquiry card (22px on mobile). People are shown in circles (form portrait with a 6px white border overlapping the card's top edge, round offer images) or as an arch (portrait with a full round top and 28px bottom corners). The arch is also the subpage head photo. The only small radius is the 3px of scale segments, carousel dots and the colour key (itself one scale segment), which keeps them reading as bars. Check marks sit in full circles.
+Soft and round throughout. Pills (999px) for every action, choice chip, fact tag and the Brevo button; 12px for text fields; 16px for the hover fill of offer rows; 28px for the enquiry card (22px on mobile). People are shown in circles (form portrait with a 6px white border overlapping the card's top edge, round offer images) or as an arch (portrait with a full round top and 28px bottom corners). The arch is also the subpage head photo. The only small radius is the 3px of scale segments, carousel dots and the colour key (itself one scale segment), which keeps them reading as bars. Check marks sit in full circles. The form success note uses the field radius (12px).
 
 ## Components
 
@@ -292,12 +323,12 @@ Confident, round, and lifted on hover.
 - **Light:** white fill, Pink text, for use on the Pink field; hover deepens the text to #B30060 and adds a dark glow.
 
 ### Text links
-Ink, 700, underlined with a 2px Pink underline at 6px offset, followed by the inline SVG arrow, which slides 4px right on hover. On Pink the link and its underline are white. Small inline links (consent, WhatsApp alternative) are ink with a plain 3px-offset underline.
+Ink, 700, underlined with a 2px Pink underline at 6px offset, followed by the inline SVG arrow, which slides 4px right on hover. On Pink the link and its underline are white. Small inline links (consent, WhatsApp alternative) are ink with a plain 3px-offset underline. In legal prose, links are Ink (400) with a 2px Pink underline at 4px offset, turn Pink on hover, and break anywhere so long URLs never overflow. On Lila (the contact list), links are Ink with a 2px Ink underline at 4px offset that thickens to 3px on hover: Pink stays off the coloured field, per the Contrast Pairing Rule.
 
 ### Chips
 - **Style:** white with a 2px Pink border, ink text at 0.95rem, padding 8px 15px, pill.
 - **State:** hover tints to Pink Blush; checked fills Pink with white text (0.18s colour transition); keyboard focus draws a 2px ink outline.
-- **Choice type:** checkbox chips for multiple choice (topics on the homepage form), radio chips for single choice (package on the Personal Training form, plus "Weiß ich noch nicht"). Both share one visual; the input type carries the semantics. A package button preselects its radio chip.
+- **Choice type:** checkbox chips for multiple choice (topics on the homepage form), radio chips for single choice (package on the Personal Training form, plus "Weiß ich noch nicht"). Both share one visual; the input type carries the semantics. A package button preselects its radio chip. In the contact card the chips run full width at 620px and below.
 - **Fact pills:** non-interactive Helllila pills (7px 14px, 0.92rem) for qualifications.
 
 ### Cards / Containers
@@ -306,11 +337,14 @@ Ink, 700, underlined with a 2px Pink underline at 6px offset, followed by the in
 - **Shadow Strategy:** card lift (see Elevation).
 - **Border:** none.
 - **Internal Padding:** 40px 36px 32px (32px 22px 26px on mobile).
-- The enquiry card is the only card in the system; offers, prices and inclusions are lists, not cards. It is one shared partial (`kennenlernen-form.html`), always on Rosa; a page passes its form name and, optionally, a package list that swaps the topic chips for package chips.
+- The enquiry card is the only card in the system; offers, prices and inclusions are lists, not cards. It is one shared partial (`kennenlernen-form.html`), always on Rosa; a page passes its form name and, optionally, a package list that swaps the topic chips for package chips. The contact page carries the same card inline for the legacy Netlify form "registrierung", whose field names, IDs and values are frozen for the existing Ajax script and hash preselection; it adds a two-up name row and a textarea, and keeps the title clear of the portrait (120px right padding).
 
 ### Inputs / Fields
 - **Style:** 52px tall, white, 2px ink border, 12px radius, 16px horizontal padding, 1rem grotesk. Labels sit above in Label style.
-- **Focus:** border turns Pink plus the 4px pink halo.
+- **Textarea:** the same treatment as the text field (2px ink border, 12px radius, white), min-height 112px, padding 12px 16px, line-height 1.5, vertical resize only.
+- **Optional hint:** "(optional)" inside the label in 400 Muted Ink (white card only).
+- **Focus:** border turns Pink plus the 4px pink halo (fields and textarea alike).
+- **Success note:** after sending, a Helllila panel (12px radius, 14px 16px padding, 16px above) with Ink 700 text, announced through a polite live region.
 - **Checkbox:** native, 20px, accent colour Pink.
 - **Third-party forms (Brevo):** restyled cosmetically to match: 2px ink 12px-radius fields on white, pill button, ink required marker.
 
@@ -318,7 +352,7 @@ Ink, 700, underlined with a 2px Pink underline at 6px offset, followed by the in
 The inherited theme nav, recoloured: a fixed Feelgood Pink bar with the white wordmark logo (60px) and white bold uppercase links; the mobile menu opens on the same Pink with white burger lines. Global focus outline is 2px Pink at 3px offset (white inside the Pink closing section).
 
 ### The 15-Segment Scale (signature)
-Fifteen equal bars in a grid (5px gap, 30px tall, max 720px; 22px tall and 3px gap on mobile) with 3px corners, grouped into three phases of five. On Rosa: Pink, Ink, White. On Pink (mini, 14px tall, max 420px): White, translucent white (45%), Rosa. In the hero the bars rise once on load (scaleY 0.3 to 1, 520ms, 55ms stagger, cubic-bezier(0.16, 1, 0.3, 1)); the mini scale is still. A three-column phase list sits under the hero scale, aligned to the three groups. The carousel pager reuses the vocabulary: 32px-wide buttons with a 24px-high hit area, each drawing a 10px bar (3px corners, 25% ink; active and hover solid ink) vertically centred inside it, 4px apart. The scale bars themselves are decorative and `aria-hidden`; the pager buttons stay interactive and keyboard-focusable.
+Fifteen equal bars in a grid (5px gap, 30px tall, max 720px; 22px tall and 3px gap on mobile) with 3px corners, grouped into three phases of five. On Rosa: Pink, Ink, White. On Pink (mini, 14px tall, max 420px): White, translucent white (45%), Rosa. In the hero the bars rise once on load (scaleY 0.3 to 1, 520ms, 55ms stagger, cubic-bezier(0.16, 1, 0.3, 1)); the mini scale is still. A still variant on Rosa (14px tall, 4px gap, max 420px, 32px above, no animation, Pink / Ink / White) sits under the lead in the contact form section. A three-column phase list sits under the hero scale, aligned to the three groups. The carousel pager reuses the vocabulary: 32px-wide buttons with a 24px-high hit area, each drawing a 10px bar (3px corners, 25% ink; active and hover solid ink) vertically centred inside it, 4px apart. The scale bars themselves are decorative and `aria-hidden`; the pager buttons stay interactive and keyboard-focusable.
 
 ### Offer Row (signature)
 A ruled list (2px ink rule on top, 25%-ink hairlines between rows). Each row carries its CI colour in a custom property: the round image is ringed in that colour, and on hover/focus the whole row fills with it (16px radius), indents 12px, and the arrow slides 6px right. A Pink row switches its text to white on hover, following the Contrast Pairing Rule.
@@ -357,6 +391,18 @@ The variant for a page with only one price list: a Helllila field with a single 
 ### Voices Carousel
 One shared partial (`voices.html`) on the Lila field, used by home and TRE; a page passes the items, the heading and an id. Each item has Text, an optional Highlight and an optional Name. A single-line Text is set in „…“ quotes; a multi-line Text is Markdown (the rich variant: paragraphs and bullet lists with 1rem spacing, no added quotes). The Highlight is a verbatim sentence from the text, set above it in the display face as the pull line in „…“; a cut sentence ends in "…". The name follows as the caption. The pager is the scale-segment bar row (see the 15-Segment Scale); at 620px and below the arrows are hidden and the side padding removed.
 
+### Slim Page Head
+The head of reading pages (legal, thanks), one partial (`page-head.html`): a Lila field with the display title at the page-head step, an optional lowercase script subline (Script Whisper Rule), and an optional meta line (Page meta, Plain Metadata Rule). No photo, lead or button; the text below carries the page.
+
+### Legal Prose
+The reading column for legal and utility text: Reading body in Ink at max 44em, Prose headings in the display face, paragraphs and lists 1.2rem apart, bullet lists indented 1.25em with 0.35rem between items. Links follow the prose link treatment (see Text links). Legal wording is untouched; only frame and typography change. The wide variant (max 64em) holds the two-column Impressum.
+
+### Numbered Legal Sections
+Top-level numbered sections (AGB, Datenschutz) as a ruled list: a 2px ink top rule, a 25%-ink hairline under each section, sections padded 1.6rem 0 1.4rem with a 3rem left indent (2.2rem at 720px). The counter (Legal counter) hangs in the indent; the browser's own list marker is removed. Each section opens with a real h2 (Prose heading, no top margin), so the outline is navigable. Nested sub-points stay an ordinary numbered list, indented 1.25em, 0.6rem apart. In Markdown the titles are written as `1. ## Title`.
+
+### Contact Head
+The contact page's Lila head: display title, script subline, a bold question, the lead, and a statement in the display face under a 2px ink rule. Beside it, the direct-contact column: a small bold list title, the primary pill button for WhatsApp (block-level, 1.6rem above the list), then a ruled list (the base-price list structure) of Telefon, E-Mail and Instagram, label left, value right in body grotesk at 1rem, wrapping, links underlined in Ink.
+
 ### Event Band
 A thin Orange band directly under the nav, shown only until the event end date (client-side check). Ashford event title at 1.5rem, date and place in body, and a bold underlined ink link with the arrow.
 
@@ -374,13 +420,15 @@ A thin Orange band directly under the nav, shown only until the event end date (
 - **Do** set prices as the ruled price list with the value in the display face.
 - **Do** set long-form personal text as the story rail: Reading body at max 40em, Pink display-face marks taken from the text and running chronologically forward.
 - **Do** set ® in display and headline type as the small raised superscript (0.42em); leave it alone in body text.
+- **Do** open reading pages (legal, thanks) with the slim page head and set their text in the legal prose column (max 44em); number top-level legal sections with the Pink display-face counter and real h2 titles.
+- **Do** put metadata such as "Stand: …" in the page meta line (Ink 700, lining figures).
 - **Do** honour `prefers-reduced-motion`: the scale animation and button/row transitions switch off.
 
 ### Don't:
 - **Don't** put white text on Rosa, Lila, Helllila or Orange, or pink text on any coloured field.
 - **Don't** use gradients, neutral grey drop shadows or a resting shadow on anything but the enquiry card.
 - **Don't** set Ashford bold; size carries the hierarchy.
-- **Don't** use the script face for headings, buttons or body copy.
+- **Don't** use the script face for headings, buttons, body copy or metadata.
 - **Don't** uppercase buttons, chips or links in the new component language.
 - **Don't** build offers as equal-sized image cards; they are a ruled list of rows.
 - **Don't** put prices in tiles, boxes or cards; the enquiry card stays the only card.

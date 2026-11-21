@@ -1,194 +1,114 @@
 {{ define "main" }}
-<div class="section-lg">
-  <div class="bg-white-08">
-    <div class="container">
-      <div class="margin-bottom-70">
-        <div class="row text-center">
-          <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
-            <h1 class="font-weight-light">{{ .Page.Title }}</h1>
-            <div class="divider-width-50px">
-              <hr class="bg-black-05" />
-            </div>
-          </div>
+<div class="fg-home fg-contact-page">
+
+<section class="fg-pt-hero surface-lila" aria-labelledby="contact-page-title">
+  <div class="fg-wrap fg-pt-hero-grid fg-contact-hero">
+    <div class="fg-pt-hero-copy">
+      <h1 id="contact-page-title" class="fg-display">Kontakt</h1>
+      <p class="fg-script fg-pt-sub">#feelgood Fitness mit Tamara</p>
+      <h2 class="fg-contact-q">Du bist hier richtig, wenn…</h2>
+      <p class="fg-lead fg-contact-lead">
+        …du mehr Kraft im Alltag willst. Wenn du weniger Verspannungen haben
+        möchtest. Wenn du bei deinem Training Fortschritte machen willst. Wenn
+        du wieder besser schlafen willst und stressresistenter werden möchtest.
+        Wenn du mit deinen Körper-Themen gesehen und gehört werden willst und
+        dir einen neuen Zugang zu deiner Beziehung zu deinem Körper wünscht…
+      </p>
+      <p class="fg-contact-statement">Ladies, Fitness ist viel mehr als Abnehmen oder Wettkampf. Let me show you!</p>
+    </div>
+
+    <div class="fg-contact-direct">
+      <h2 class="fg-package-list-title">Am schnellsten erreichst du mich</h2>
+      <a class="fg-button fg-contact-wa" href="https://wa.me/436502825968" target="_blank" rel="noopener">Kontaktiere mich per WhatsApp</a>
+      <dl class="fg-basics fg-contact-list">
+        <div class="fg-basics-row">
+          <dt>Telefon</dt>
+          <dd><a href="tel:+436502825968">+43 650 28 25 968</a></dd>
         </div>
+        <div class="fg-basics-row">
+          <dt>E-Mail</dt>
+          <dd><a href="mailto:info@tamara-feelgood.at">info@tamara-feelgood.at</a></dd>
+        </div>
+        <div class="fg-basics-row">
+          <dt>Instagram</dt>
+          <dd><a href="https://www.instagram.com/feelgood_tamara/" target="_blank" rel="noopener">@feelgood_tamara</a></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="fg-section surface-rosa fg-contact-form-section" id="formular" aria-labelledby="form-title">
+  <div class="fg-wrap fg-hero-grid">
+    <div class="fg-hero-copy">
+      <h2 id="form-title" class="fg-display fg-pt-contact-title">Oder nutze das Kontaktformular</h2>
+      <p class="fg-script fg-hero-sub">ich melde mich so schnell wie möglich</p>
+      <p class="fg-hero-lead">
+        Kreuz an, was dich interessiert – das kostenlose Kennenlerngespräch
+        (ca. 15 Min.) ist immer der einfachste Start.
+      </p>
+      <div class="fg-scale fg-scale--still" aria-hidden="true">
+        {{ range seq 15 }}<i></i>{{ end }}
       </div>
-      <div>
-        <div class="container no-padding-sm">
-          <h3>Du bist hier richtig, wenn…</h3>
-          <p>
-            …du mehr Kraft im Alltag willst. Wenn du weniger Verspannungen haben
-            möchtest. Wenn du bei deinem Training Fortschritte machen willst.
-            Wenn du wieder besser schlafen willst und stressresistenter werden
-            möchtest. Wenn du mit deinen Körper-Themen gesehen und gehört werden
-            willst und dir einen neuen Zugang zu deiner Beziehung zu deinem
-            Körper wünscht… LADIES, FITNESS IST VIEL MEHR ALS ABNEHMEN ODER
-            WETTKAMPF. LET ME SHOW YOU!
-          </p>
-          <div class="text-center">
-            <a
-              class="button button-lg button-reveal-right-dark button-rounded"
-              href="https://wa.me/436502825968"
-              ><i class="ti-arrow-right"></i>
-              <span>Kontaktiere mich per WhatsApp</span>
-            </a>
-          </div>
-          <div style="font-size: 1.2rem; margin-top: 2rem; font-weight: bolder">
-            oder nutze das Kontaktformular:
-          </div>
-          <div class="contact-form">
-            <form
-              method="post"
-              name="registrierung"
-              action="/registrierung/erfolg"
-              netlify
-            >
-              <div class="form-check" style="margin-top: 0.5rem">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  value="Ja"
-                  id="Ergespräch15"
-                  name="Ergespräch15"
-                />
-                <label class="form-check-label" for="Ergespräch15">
-                  Ich möchte ein Kennenlerngespräch (ca. 15 Min) buchen. -
-                  kostenlos
-                </label>
-              </div>
-              <div class="form-check" style="margin-top: 0.5rem">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  value="Ja"
-                  id="Packages"
-                  name="Packages"
-                />
-                <label class="form-check-label" for="Packages">
-                  Ich würde gerne eines deiner Packages buchen.
-                </label>
-              </div>
-              <div class="form-check" style="margin-top: 0.5rem">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  value="Ja"
-                  id="TRESession"
-                  name="TRESession"
-                />
-                <label class="form-check-label" for="TRESession">
-                  Ich möchte eine TRE® Session buchen. - € 85,00
-                </label>
-              </div>
+    </div>
 
-              <div class="form-check" style="margin-top: 0.5rem">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  value="Ja"
-                  id="FitnessWelt"
-                  name="FitnessWelt"
-                />
-                <label class="form-check-label" for="FitnessWelt">
-                  Ich möchte deine virtuelle #feelgood FITNESS WELT nützen. –
-                  bis auf Widerruf kostenlos
-                </label>
-              </div>
+    <div class="fg-form-card fg-contact-card">
+      <img
+        class="fg-form-portrait"
+        src="{{ .Site.BaseURL }}images/About_me_header_2.webp"
+        alt="Tamara Dörr"
+        width="132"
+        height="132"
+      />
+      <h2 class="fg-form-title">Schreib mir</h2>
+      <form class="fg-form" method="post" name="registrierung" action="/danke/" netlify>
+        <fieldset class="fg-chips">
+          <legend>Was interessiert dich?</legend>
+          <label><input type="checkbox" value="Ja" id="Ergespräch15" name="Ergespräch15" /><span>Kennenlerngespräch (ca. 15 Min.) – kostenlos</span></label>
+          <label><input type="checkbox" value="Ja" id="Packages" name="Packages" /><span>Eines deiner Packages</span></label>
+          <label><input type="checkbox" value="Ja" id="TRESession" name="TRESession" /><span>TRE® Session – € 85,00</span></label>
+          <label><input type="checkbox" value="Ja" id="FitnessWelt" name="FitnessWelt" /><span>#feelgood Fitness Welt – bis auf Widerruf kostenlos</span></label>
+        </fieldset>
 
-              <div class="form-row">
-                <div class="col-12 col-sm-6">
-                  <input
-                    type="text"
-                    id="Vorname"
-                    name="Vorname"
-                    placeholder="Vorname"
-                    required
-                  />
-                </div>
-                <div class="col-12 col-sm-6">
-                  <input
-                    type="text"
-                    id="Nachname"
-                    name="Nachname"
-                    placeholder="Nachname"
-                    required
-                  />
-                </div>
-              </div>
-              <input
-                type="email"
-                id="Email"
-                name="Email"
-                placeholder="E-Mail-Adresse"
-                required
-              />
-              <textarea
-                name="Kommentar"
-                id="Kommentar"
-                placeholder="Kommentar"
-              ></textarea>
-
-              <div class="form-check" style="margin-top: 0.5rem">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  value="Ja"
-                  id="DSGVO"
-                  name="Privacy"
-                />
-                <label class="form-check-label" for="Privacy">
-                  Hiermit nimmst du die
-                  <a
-                    style="color: rgb(229, 0, 118)"
-                    href="{{ .Site.BaseURL }}/privacy"
-                    target="_blank"
-                    >Datenschutzerklärung</a
-                  >
-                  zur Kenntnis
-                </label>
-              </div>
-
-              <div
-                class="form-check"
-                style="margin-top: 0.5rem; margin-bottom: 1.5rem"
-              >
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  value="Ja"
-                  id="Newsletter"
-                  name="Newsletter"
-                />
-                <label class="form-check-label" for="Newsletter">
-                  Ich möchte deinen #feelgood Newsletter empfangen – für
-                  wertvollen Input zu all deinen #feelgood Themen
-                </label>
-              </div>
-
-              <p class="good-input">
-                <label>
-                  Don’t fill this out if you’re human:
-                  <input name="goodinput" />
-                </label>
-              </p>
-              <button
-                class="button button-lg button-border-1px button-outline-dark-2"
-                type="submit"
-              >
-                Absenden
-              </button>
-            </form>
-            <!-- Submit result -->
-            <div class="submit-result">
-              <span id="success"
-                >Danke! Deine Daten wurden an mich gesendet und ich melde mich
-                so schnell wie möglich</span
-              >
-            </div>
-          </div>
-          <!-- end contact-form -->
+        <div class="fg-form-row">
+          <label class="fg-field">
+            <span>Vorname</span>
+            <input type="text" id="Vorname" name="Vorname" autocomplete="given-name" required />
+          </label>
+          <label class="fg-field">
+            <span>Nachname</span>
+            <input type="text" id="Nachname" name="Nachname" autocomplete="family-name" required />
+          </label>
         </div>
+        <label class="fg-field">
+          <span>E-Mail-Adresse</span>
+          <input type="email" id="Email" name="Email" autocomplete="email" required />
+        </label>
+        <label class="fg-field">
+          <span>Kommentar <small>(optional)</small></span>
+          <textarea name="Kommentar" id="Kommentar" rows="4"></textarea>
+        </label>
+
+        <label class="fg-consent">
+          <input type="checkbox" value="Ja" id="DSGVO" name="Privacy" />
+          <span>Hiermit nimmst du die <a href="{{ .Site.BaseURL }}privacy" target="_blank" rel="noopener">Datenschutzerklärung</a> zur Kenntnis.</span>
+        </label>
+        <label class="fg-consent">
+          <input type="checkbox" value="Ja" id="Newsletter" name="Newsletter" />
+          <span>Ich möchte deinen #feelgood Newsletter empfangen – für wertvollen Input zu all deinen #feelgood Themen.</span>
+        </label>
+
+        <p class="good-input">
+          <label>Don’t fill this out if you’re human: <input name="goodinput" /></label>
+        </p>
+        <button class="fg-button" type="submit">Absenden</button>
+      </form>
+      <div class="submit-result fg-submit-result" aria-live="polite">
+        <span id="success">Danke! Deine Daten wurden an mich gesendet und ich melde mich so schnell wie möglich.</span>
       </div>
     </div>
   </div>
+</section>
+
 </div>
 {{ end }}
