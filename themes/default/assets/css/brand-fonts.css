@@ -1,0 +1,14 @@
+/* Lizenzierte CI-Schriften (selbst gehostet).
+ * Eine Schrift wird nur eingebunden, wenn ihre Datei unter /static/fonts/ liegt;
+ * bis dahin greifen die Ersatzschriften aus custom.css (Playfair Display, Hanken Grotesk). */
+{{- range site.Data.brandfonts }}
+{{- if fileExists (printf "static/fonts/%s" .file) }}
+@font-face {
+  font-family: "{{ .family }}";
+  src: url("/fonts/{{ .file }}") format("woff2");
+  font-weight: {{ .weight }};
+  font-style: {{ .style | default "normal" }};
+  font-display: swap;
+}
+{{- end }}
+{{- end }}

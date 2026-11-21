@@ -117,6 +117,15 @@
   $app := resources.Get "css/app.css" }} {{ $custom := resources.Get
   "css/custom.css" }} {{ $css := slice $bootstrap $carousel $theme $magnific
   $themify $fontawesome $app $custom | resources.Concat "css/bundle.css" }}
+  {{ $brandFonts := resources.Get "css/brand-fonts.css" | resources.ExecuteAsTemplate "css/brand-fonts.css" . }}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+  />
+  <link href="{{ $brandFonts.RelPermalink }}" rel="stylesheet" />
 
   <link
     rel="stylesheet"

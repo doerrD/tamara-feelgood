@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T18:00:00Z",
+  "title": "Design System: Tamara feelgood",
+  "extensions": {
+    "colorMeta": {
+      "pink": {
+        "role": "primary",
+        "displayName": "Feelgood Pink",
+        "canonical": "oklch(59.6% 0.241 1.2)",
+        "tonalRamp": [
+          "#210009",
+          "#4b0223",
+          "#800640",
+          "#b9055f",
+          "#ea3581",
+          "#f982a8",
+          "#fdbcce",
+          "#fee8ed"
+        ]
+      },
+      "pink-deep": {
+        "role": "primary",
+        "displayName": "Deep Pink (hover)",
+        "canonical": "#C80067",
+        "tonalRamp": [
+          "#210009",
+          "#4b0223",
+          "#800640",
+          "#b9055f",
+          "#ea3581",
+          "#f982a8",
+          "#fdbcce",
+          "#fee8ed"
+        ]
+      },
+      "pink-tint": {
+        "role": "primary",
+        "displayName": "Pink Blush (chip hover)",
+        "canonical": "#FDE6F6",
+        "tonalRamp": [
+          "#210009",
+          "#4b0223",
+          "#800640",
+          "#b9055f",
+          "#ea3581",
+          "#f982a8",
+          "#fdbcce",
+          "#fee8ed"
+        ]
+      },
+      "rosa": {
+        "role": "secondary",
+        "displayName": "Rosa",
+        "canonical": "oklch(77.0% 0.173 342.5)",
+        "tonalRamp": [
+          "#1f0014",
+          "#480135",
+          "#780a5c",
+          "#a43080",
+          "#cc57a5",
+          "#f67dcc",
+          "#feb8e2",
+          "#ffe7f4"
+        ]
+      },
+      "lila": {
+        "role": "secondary",
+        "displayName": "Lila",
+        "canonical": "oklch(79.9% 0.080 287.7)",
+        "tonalRamp": [
+          "#0b0522",
+          "#251e4b",
+          "#433d6d",
+          "#635f92",
+          "#8682b7",
+          "#aba6df",
+          "#ceccf5",
+          "#ededfc"
+        ]
+      },
+      "orange": {
+        "role": "tertiary",
+        "displayName": "Orange",
+        "canonical": "oklch(73.5% 0.157 40.5)",
+        "tonalRamp": [
+          "#200000",
+          "#471200",
+          "#782600",
+          "#ac3c03",
+          "#d56235",
+          "#fb8b61",
+          "#fec1ab",
+          "#fee9e2"
+        ]
+      },
+      "helllila": {
+        "role": "tertiary",
+        "displayName": "G&G Helllila",
+        "canonical": "oklch(87.6% 0.064 301.3)",
+        "tonalRamp": [
+          "#100321",
+          "#2c1e40",
+          "#4b3d62",
+          "#6c5e85",
+          "#9080aa",
+          "#b5a5d0",
+          "#d8c8f5",
+          "#f1ebfd"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Feelgood Ink",
+        "canonical": "oklch(33.7% 0.011 196.7)",
+        "tonalRamp": [
+          "#090c0c",
+          "#222828",
+          "#3f4747",
+          "#5f6868",
+          "#828b8b",
+          "#a8b0af",
+          "#ced2d2",
+          "#edefef"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(49.6% 0.010 196.8)",
+        "tonalRamp": [
+          "#0a0c0c",
+          "#242727",
+          "#404646",
+          "#606868",
+          "#848b8b",
+          "#aaafaf",
+          "#cfd1d1",
+          "#eeefef"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#090c0c",
+          "#222828",
+          "#3f4747",
+          "#5f6868",
+          "#828b8b",
+          "#a8b0af",
+          "#ced2d2",
+          "#edefef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (TAN Ashford; active fallback Playfair Display)",
+        "purpose": "Hero headline and closing headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Offer row titles, form card title."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Client quotes, pulled highlights, about statement."
+      },
+      "script": {
+        "displayName": "Script (Biro Script Plus; active fallback Playfair Display)",
+        "purpose": "Lowercase subline directly under a headline."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Opening paragraph under a heading."
+      },
+      "body": {
+        "displayName": "Body (Hanken Grotesk, free release of CI face HK Grotesk Pro)",
+        "purpose": "Running text, max 38em."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and chip legend; buttons at 1.08rem."
+      }
+    },
+    "fonts": {
+      "intended": [
+        "TAN Ashford",
+        "Biro Script Plus"
+      ],
+      "activeFallbacks": [
+        "Playfair Display",
+        "Hanken Grotesk"
+      ],
+      "loading": "Self-hosted woff2 via data/brandfonts.yaml + themes/default/assets/css/brand-fonts.css, emitted only when the file exists in static/fonts/ (currently empty); fallbacks from Google Fonts in head.html."
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 24px 60px -24px rgba(122, 0, 63, 0.35)",
+        "purpose": "Enquiry card on Rosa; the only resting shadow."
+      },
+      {
+        "name": "pink-hover-glow",
+        "value": "0 12px 24px -10px rgba(229, 0, 118, 0.6)",
+        "purpose": "Primary button hover/focus with 2px rise."
+      },
+      {
+        "name": "light-hover-glow",
+        "value": "0 12px 24px -10px rgba(0, 0, 0, 0.35)",
+        "purpose": "White button on Pink, hover/focus."
+      },
+      {
+        "name": "field-focus-halo",
+        "value": "0 0 0 4px rgba(229, 0, 118, 0.18)",
+        "purpose": "Text input focus, with Pink border."
+      },
+      {
+        "name": "photo-ring",
+        "value": "0 0 0 4px #fff, 0 0 0 8px var(--row)",
+        "purpose": "Double ring around round offer images in the row colour."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button rise, arrow slide, row indent, scale fill."
+      },
+      {
+        "name": "button",
+        "value": "0.2s",
+        "purpose": "Button transform, shadow, background."
+      },
+      {
+        "name": "chip",
+        "value": "0.18s ease",
+        "purpose": "Chip background and colour toggle."
+      },
+      {
+        "name": "row-arrow",
+        "value": "0.25s",
+        "purpose": "Offer row fill/indent and arrow slide."
+      },
+      {
+        "name": "scale-fill",
+        "value": "520ms per segment, 55ms stagger, 250ms delay",
+        "purpose": "One-time hero scale rise on load; off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "620px"
+      },
+      {
+        "name": "tablet",
+        "value": "820px"
+      },
+      {
+        "name": "stack-hero",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pink pill for the main action (enquiry, newsletter).",
+      "html": "<button class=\"ds-btn-primary\">Kennenlerngespräch anfragen</button>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-btn-primary{border:0;border-radius:999px;background:var(--tf-pink);color:#fff;font:700 1.08rem var(--font-text);padding:18px 28px;cursor:pointer;transition:transform .2s cubic-bezier(0.16, 1, 0.3, 1),box-shadow .2s ease,background-color .2s ease;}.ds-btn-primary:hover,.ds-btn-primary:focus-visible{background:#c80067;transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(229,0,118,.6);}.ds-btn-primary:focus-visible{outline:2px solid var(--tf-pink);outline-offset:3px;}"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "White pill with pink text, only on the Pink field.",
+      "html": "<div class=\"ds-pinkfield\"><a class=\"ds-btn-light\" href=\"#\">Zum Formular</a></div>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-pinkfield{background:var(--tf-pink);padding:32px;}.ds-btn-light{display:inline-block;border-radius:999px;background:#fff;color:var(--tf-pink);font:700 1.08rem var(--font-text);padding:18px 28px;text-decoration:none;transition:transform .2s cubic-bezier(0.16, 1, 0.3, 1),box-shadow .2s ease,color .2s ease;}.ds-btn-light:hover,.ds-btn-light:focus-visible{color:#b30060;transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(0,0,0,.35);}.ds-btn-light:focus-visible{outline:2px solid #fff;outline-offset:3px;}"
+    },
+    {
+      "name": "Text Link with Arrow",
+      "kind": "custom",
+      "refersTo": "fg-link",
+      "description": "Bold ink link, 2px pink underline, sliding SVG arrow.",
+      "html": "<a class=\"ds-link\" href=\"#\">Mehr über mich <svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-link{color:var(--tf-ink);font:700 1.05rem var(--font-text);text-decoration:underline;text-decoration-color:var(--tf-pink);text-decoration-thickness:2px;text-underline-offset:6px;}.ds-link:hover{color:var(--tf-pink);}.ds-link:focus-visible{outline:2px solid var(--tf-pink);outline-offset:3px;}.ds-arrow{display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-left:.15em;transition:transform .25s cubic-bezier(0.16, 1, 0.3, 1);}.ds-link:hover .ds-arrow{transform:translateX(4px);}"
+    },
+    {
+      "name": "Topic Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Multi-select checkbox chips with pink border; checked fills pink.",
+      "html": "<fieldset class=\"ds-chips\"><label><input type=\"checkbox\" checked><span>Kraft &amp; Training</span></label><label><input type=\"checkbox\"><span>Ernährung</span></label><label><input type=\"checkbox\"><span>Stress &amp; TRE®</span></label></fieldset>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-chips{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;}.ds-chips label{cursor:pointer;}.ds-chips input{position:absolute;opacity:0;pointer-events:none;}.ds-chips span{display:inline-block;padding:8px 15px;border:2px solid var(--tf-pink);border-radius:999px;font:400 .95rem var(--font-text);color:var(--tf-ink);background:#fff;transition:background-color .18s ease,color .18s ease;}.ds-chips label:hover span{background:#fde6f6;}.ds-chips input:checked+span{background:var(--tf-pink);color:#fff;}.ds-chips input:focus-visible+span{outline:2px solid var(--tf-ink);outline-offset:2px;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "52px field, 2px ink border, 12px radius, pink focus halo.",
+      "html": "<label class=\"ds-field\"><span>Dein Name</span><input type=\"text\"></label>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-field{display:block;max-width:360px;}.ds-field span{display:block;font:700 .95rem var(--font-text);margin-bottom:6px;color:var(--tf-ink);}.ds-field input{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border:2px solid var(--tf-ink);border-radius:12px;font:400 1rem var(--font-text);color:var(--tf-ink);background:#fff;transition:border-color .2s ease,box-shadow .2s ease;}.ds-field input:focus{outline:none;border-color:var(--tf-pink);box-shadow:0 0 0 4px rgba(229,0,118,.18);}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Inherited theme nav recoloured: fixed pink bar, white bold uppercase links.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">#FEELGOOD TAMARA</span><a href=\"#\">Home</a><a href=\"#\">Personal Training</a><a href=\"#\">Kontakt</a></nav>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-nav{display:flex;align-items:center;gap:22px;background:var(--tf-pink);padding:16px 32px;}.ds-nav-brand{color:#fff;font:700 1.1rem var(--font-text);margin-right:auto;}.ds-nav a{color:#fff;font:700 .8rem var(--font-text);text-transform:uppercase;text-decoration:none;}.ds-nav a:hover{text-decoration:underline;text-underline-offset:4px;}.ds-nav a:focus-visible{outline:2px solid #fff;outline-offset:3px;}"
+    },
+    {
+      "name": "Enquiry Card",
+      "kind": "card",
+      "refersTo": "form-card",
+      "description": "The one white card: 28px radius, wine-tinted lift, round portrait overlapping the top edge.",
+      "html": "<div class=\"ds-rosa\"><div class=\"ds-card\"><div class=\"ds-portrait\"></div><h2 class=\"ds-card-title\">Lass uns kennenlernen</h2><p class=\"ds-card-text\">Name, Kontakt, Themen und ein pinker Button.</p></div></div>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-rosa{background:var(--tf-rosa);padding:64px 32px 32px;}.ds-card{position:relative;max-width:420px;background:#fff;border-radius:28px;padding:40px 36px 32px;box-shadow:0 24px 60px -24px rgba(122,0,63,.35);color:var(--tf-ink);}.ds-portrait{position:absolute;top:-44px;right:32px;width:132px;height:132px;box-sizing:border-box;border-radius:50%;border:6px solid #fff;background:var(--tf-lila);}.ds-card-title{font:400 2.2rem/1.05 var(--font-display);margin:0 0 22px;padding-right:120px;}.ds-card-text{font:400 1rem/1.5 var(--font-text);margin:0;}"
+    },
+    {
+      "name": "15-Segment Scale",
+      "kind": "custom",
+      "refersTo": "scale-segment",
+      "description": "Signature ornament: fifteen bars in three phases of five, rising once on load.",
+      "html": "<div class=\"ds-rosa2\"><div class=\"ds-scale\"><i style=\"--i:1\"></i><i style=\"--i:2\"></i><i style=\"--i:3\"></i><i style=\"--i:4\"></i><i style=\"--i:5\"></i><i style=\"--i:6\"></i><i style=\"--i:7\"></i><i style=\"--i:8\"></i><i style=\"--i:9\"></i><i style=\"--i:10\"></i><i style=\"--i:11\"></i><i style=\"--i:12\"></i><i style=\"--i:13\"></i><i style=\"--i:14\"></i><i style=\"--i:15\"></i></div></div>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-rosa2{background:var(--tf-rosa);padding:32px;}.ds-scale{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;height:30px;max-width:720px;}.ds-scale i{background:var(--tf-ink);border-radius:3px;transform-origin:bottom;animation:dsSeg 520ms cubic-bezier(0.16, 1, 0.3, 1) both;animation-delay:calc(var(--i,0)*55ms + 250ms);}.ds-scale i:nth-child(-n+5){background:var(--tf-pink);}.ds-scale i:nth-child(n+11){background:#fff;}@keyframes dsSeg{from{transform:scaleY(.3);opacity:.35;}to{transform:scaleY(1);opacity:1;}}@media (prefers-reduced-motion:reduce){.ds-scale i{animation:none;}}"
+    },
+    {
+      "name": "Offer Row",
+      "kind": "custom",
+      "refersTo": "offer-row",
+      "description": "Ruled list row; fills with its CI colour on hover and indents.",
+      "html": "<ul class=\"ds-offers\"><li><a class=\"ds-offer\" href=\"#\" style=\"--row:#BAB6EF\"><span class=\"ds-offer-img\"></span><span class=\"ds-offer-title\">Package Basic</span><span class=\"ds-offer-arrow\"><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a></li><li><a class=\"ds-offer ds-offer--pink\" href=\"#\" style=\"--row:#E50076\"><span class=\"ds-offer-img\"></span><span class=\"ds-offer-title\">Workshops</span><span class=\"ds-offer-arrow\"><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a></li></ul>",
+      "css": ":host{--tf-pink:#e50076;--tf-rosa:#fd83d2;--tf-lila:#bab6ef;--tf-helllila:#ddcdfa;--tf-orange:#fa8357;--tf-ink:#313939;--tf-ink-muted:#5c6464;--font-display:'TAN Ashford','Playfair Display',Georgia,serif;--font-script:'Biro Script Plus','Playfair Display',Georgia,serif;--font-text:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;} .ds-offers{list-style:none;padding:0;margin:0;border-top:2px solid var(--tf-ink);}.ds-offers li{border-bottom:1px solid rgba(49,57,57,.25);}.ds-offer{display:grid;grid-template-columns:72px 1fr 32px;gap:20px;align-items:center;padding:16px;color:var(--tf-ink);text-decoration:none;border-radius:16px;transition:background-color .25s ease,padding .25s cubic-bezier(0.16, 1, 0.3, 1);}.ds-offer:hover,.ds-offer:focus-visible{background:var(--row);padding-left:28px;}.ds-offer--pink:hover,.ds-offer--pink:focus-visible{color:#fff;}.ds-offer-img{width:72px;height:72px;border-radius:50%;background:#ccc;box-shadow:0 0 0 4px #fff,0 0 0 8px var(--row);}.ds-offer-title{font:400 2rem/1.05 var(--font-display);}.ds-offer-arrow{font-size:1.8rem;display:flex;justify-self:end;transition:transform .25s cubic-bezier(0.16, 1, 0.3, 1);}.ds-arrow{width:1em;height:1em;}.ds-offer:hover .ds-offer-arrow{transform:translateX(6px);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Fifteen Warm Minutes",
+    "overview": "The system is built around the CI 2026 palette laid down as full-bleed colour fields, one field per section: Rosa for the entry, white for reading, Lila for client voices, Pink for the closing call, Orange for the event band and the newsletter. Large, regular-weight Ashford headlines sit directly on those fields, each followed by a small lowercase script subline in Tamara's voice. Body copy is a friendly grotesk at comfortable reading lengths. Density is low: sections breathe on 80 to 160px of vertical padding, and each one carries a single idea.\n\nThe form language is soft and personal. Everything interactive is a pill, every photo of a person is a circle or an arch, and the one true container (the enquiry card) is white with a large 28px radius. The recurring ornament is the 15-segment scale: fifteen short rounded bars in three phase colours, standing for the free 15-minute first conversation. It fills in once on load in the hero, comes back as a still miniature in the closing section, and doubles as the carousel pager.\n\nDepth comes from colour fields first. Shadows appear only on the enquiry card and as a hover lift on buttons, always tinted toward the brand wine, never neutral grey.\n\nFonts: the licensed CI faces (TAN Ashford, Biro Script Plus) are wired through `data/brandfonts.yaml` and load automatically once their woff2 files are placed in `static/fonts/`. Until then Playfair Display stands in for Ashford and for the script; the display and script stacks list the CI face first. The text face is Hanken Grotesk from Google Fonts, used in place of HK Grotesk Pro by decision.",
+    "keyCharacteristics": [
+      "Full-bleed CI colour fields, one per section, flat, no gradients.",
+      "Ashford display at weight 400 only, followed by a lowercase script subline.",
+      "Pills for actions and choices, circles and arches for people, a 28px-radius white card for the form.",
+      "The 15-segment scale as the system's signature ornament.",
+      "Strict text-on-colour pairing: white text only on Pink, ink text on the light fields."
+    ],
+    "rules": [
+      {
+        "name": "The Contrast Pairing Rule",
+        "body": "White text appears only on Pink. On Rosa, Lila, Helllila and Orange, text is always Feelgood Ink. Pink text appears only on white. When a pink element sits on a light field, it is a filled pink shape with white text (button), never pink type.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Field Per Section Rule",
+        "body": "Each section is one flat CI colour, edge to edge. Colour changes happen at section boundaries, not inside them; the legacy gradient classes were flattened to solid Pink, and gradients stay out.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accent Stays Rare Rule",
+        "body": "Orange appears as at most a thin band and one late section per page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Regular Ashford Rule",
+        "body": "Ashford is set at weight 400 only, with -0.01em tracking at display sizes. Hierarchy comes from size, not weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Script Whisper Rule",
+        "body": "Script is always a short lowercase subline directly beneath a headline, never a heading by itself and never body text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Buttons, chips, links and labels in the new component language are sentence case (the Brevo button is forced to `text-transform: none` to match).",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Only the enquiry card casts a shadow at rest. Everything else lifts only on hover or focus.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reference the CI colours through the `--tf-*` custom properties, never raw hex in new rules.",
+      "Do give each section one flat CI field and pick text colour by the Contrast Pairing Rule: white only on Pink (#E50076), ink (#313939) on Rosa, Lila, Helllila and Orange, Pink text only on white.",
+      "Do follow every display or headline with a short lowercase script subline when the section needs a personal aside.",
+      "Do use pills (999px) for actions and choices, circles or the arch for people, and 28px for the one white card.",
+      "Do reuse the 15-segment scale (5/5/5 phases) as the ornament for anything about the first conversation or for progress and paging.",
+      "Do use the inline SVG arrow (`icon-arrow.html`, currentColor, 1em) for directional links.",
+      "Do honour `prefers-reduced-motion`: the scale animation and button/row transitions switch off."
+    ],
+    "donts": [
+      "Don't put white text on Rosa, Lila, Helllila or Orange, or pink text on any coloured field.",
+      "Don't use gradients, neutral grey drop shadows or a resting shadow on anything but the enquiry card.",
+      "Don't set Ashford bold; size carries the hierarchy.",
+      "Don't use the script face for headings, buttons or body copy.",
+      "Don't uppercase buttons, chips or links in the new component language.",
+      "Don't build offers as equal-sized image cards; they are a ruled list of rows.",
+      "Don't use more than a band plus one section of Orange on a page."
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+# Webfont-Dateien (woff2) der CI-Schriften nach /static/fonts/ legen.
+# Text-Schrift ist Hanken Grotesk (Google Fonts, freie Version von HK Grotesk) – hier nicht nötig.
+# Dateinamen hier anpassen, falls die gelieferten Dateien anders heißen.
+- family: TAN Ashford
+  file: tan-ashford.woff2
+  weight: 400
+- family: Biro Script Plus
+  file: biro-script-plus.woff2
+  weight: 400

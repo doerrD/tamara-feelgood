@@ -16,3 +16,7 @@
 .vs
 public
 .DS_Store
+# Impeccable: lokale Arbeitsdateien
+.impeccable/hook.cache.json
+.impeccable/questions/
+.impeccable/review/
