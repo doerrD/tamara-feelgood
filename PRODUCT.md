@@ -43,7 +43,7 @@ CI 2026 (verbindlich, von der Kundin):
 - Farben: Pink #E50076, Rosa #FD83D2, Lila #BAB6EF, G&G Helllila #DDCDFA, Akzent Orange #FA8357, Schriftfarbe #313939.
 - Schriften Postings: Headline Big TAN Ashford, Headline Subline Biro Script Plus, Text HK Grotesk Pro.
 - Schriften G&G: Headline Big TAN Ashford, Text HK Grotesk Pro.
-- Web: Statt HK Grotesk Pro wird Hanken Grotesk (Google Fonts, freie Version derselben Schrift) verwendet – Entscheidung 2026-11-21.
+- Web: Statt HK Grotesk Pro wird Hanken Grotesk (freie Version derselben Schrift, von Google Fonts, selbst gehostet unter `static/fonts/`) verwendet – Entscheidung 2026-11-21.
 - Hashtag-Marke „#feelgood“ (z. B. „#feelgood PERSONAL TRAINING“).
 - Logo: weiße Wortmarke „#FEELGOOD TAMARA – fitness & more“ (`static/img/logo_new.png`).
 - Ton: persönlich, Du-Form, warm, ehrlich, mit Energie und Humor.
