@@ -49,7 +49,7 @@
   <div class="fg-wrap fg-about-grid">
     <div class="fg-about-media">
       <img
-        src="{{ .Site.BaseURL }}images/About_me_1.webp"
+        src="{{ "images/About_me_1.webp" | relURL }}"
         alt="Tamara Dörr in pinkem Shirt, in der Hocke, lächelt in die Kamera"
         loading="lazy"
       />
@@ -83,7 +83,7 @@
         <li>Über 20 Jahre Erfahrung</li>
         <li>Betreuung in 4 Sprachen</li>
       </ul>
-      <a class="fg-link" href="{{ .Site.BaseURL }}aboutme">Mehr über mich {{ partial "icon-arrow.html" . }}</a>
+      <a class="fg-link" href="{{ "aboutme/" | relURL }}">Mehr über mich {{ partial "icon-arrow.html" . }}</a>
     </div>
   </div>
 </section>
@@ -97,10 +97,10 @@
       <li>
         <a
           class="fg-offer{{ if eq (lower .BgColor) "#e50076" }} fg-offer--pink{{ end }}"
-          href="{{ $.Site.BaseURL }}{{ .Link }}"
+          href="{{ .Link | relURL }}"
           style="--row: {{ .BgColor | safeCSS }}"
         >
-          <img class="fg-offer-img" src="{{ $.Site.BaseURL }}{{ strings.TrimPrefix "/" .Image }}" alt="" loading="lazy" />
+          <img class="fg-offer-img" src="{{ .Image | relURL }}" alt="" loading="lazy" />
           <span class="fg-offer-title">{{ .Title }}</span>
           <span class="fg-offer-text">{{ .Text }}</span>
           <span class="fg-offer-arrow">{{ partial "icon-arrow.html" . }}</span>

@@ -11,7 +11,7 @@
     </div>
     <div class="fg-pt-hero-media">
       <img
-        src="{{ .Site.BaseURL }}{{ strings.TrimPrefix "/" .Params.imageUrl }}"
+        src="{{ .Params.imageUrl | relURL }}"
         alt="{{ .Params.imageAlt }}"
         style="object-position: {{ .Params.imagePosition | default "50% 30%" | safeCSS }}"
       />

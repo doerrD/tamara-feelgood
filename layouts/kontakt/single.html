@@ -55,7 +55,7 @@
     <div class="fg-form-card fg-contact-card" id="formular">
       <img
         class="fg-form-portrait"
-        src="{{ .Site.BaseURL }}images/About_me_header_2.webp"
+        src="{{ "images/About_me_header_2.webp" | relURL }}"
         alt="Tamara Dörr"
         width="132"
         height="132"
@@ -90,7 +90,7 @@
 
         <label class="fg-consent">
           <input type="checkbox" value="Ja" id="DSGVO" name="Privacy" />
-          <span>Hiermit nimmst du die <a href="{{ .Site.BaseURL }}privacy" target="_blank" rel="noopener">Datenschutzerklärung</a> zur Kenntnis.</span>
+          <span>Hiermit nimmst du die <a href="{{ "privacy/" | relURL }}" target="_blank" rel="noopener">Datenschutzerklärung</a> zur Kenntnis.</span>
         </label>
         <label class="fg-consent">
           <input type="checkbox" value="Ja" id="Newsletter" name="Newsletter" />

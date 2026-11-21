@@ -22,7 +22,7 @@
       <a class="fg-button" href="#kennenlernen">Kennenlerngespräch anfragen</a>
     </div>
     <div class="fg-pt-hero-media">
-      <img src="{{ .Site.BaseURL }}{{ strings.TrimPrefix "/" .Params.imageUrl }}" alt="Frau beim Dehnen des Nackens in einem hellen Wohnraum" />
+      <img src="{{ .Params.imageUrl | relURL }}" alt="Frau beim Dehnen des Nackens in einem hellen Wohnraum" />
     </div>
   </div>
 </section>

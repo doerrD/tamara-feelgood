@@ -6,7 +6,7 @@
     "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
     "TitleColor": "#E50076",
-    "Link": "personaltraining#package-basic"
+    "Link": "/personaltraining/#package-basic"
   },
   {
     "Title": "Package Support",
@@ -15,7 +15,7 @@
     "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
     "TitleColor": "#E50076",
-    "Link": "personaltraining#package-support"
+    "Link": "/personaltraining/#package-support"
   },
   {
     "Title": "Package ERPSE",
@@ -24,7 +24,7 @@
     "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
     "TitleColor": "#E50076",
-    "Link": "personaltraining#package-erpse"
+    "Link": "/personaltraining/#package-erpse"
   },
   {
     "Title": "Pilates Marchtrenk",
@@ -33,7 +33,7 @@
     "BgColor": "#FA8357",
     "FeelgoodColor": "#E50076",
     "TitleColor": "#E50076",
-    "Link": "marchtrenk"
+    "Link": "/marchtrenk/"
   },
   {
     "Title": "TRE®",
@@ -42,6 +42,6 @@
     "BgColor": "#FD83D2",
     "FeelgoodColor": "#E50076",
     "TitleColor": "#E50076",
-    "Link": "tre"
+    "Link": "/tre/"
   }
 ]

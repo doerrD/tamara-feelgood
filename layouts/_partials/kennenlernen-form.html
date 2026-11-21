@@ -13,7 +13,7 @@
 <div class="fg-form-card"{{ with .id }} id="{{ . }}"{{ end }}>
   <img
     class="fg-form-portrait"
-    src="{{ $ctx.Site.BaseURL }}images/About_me_header_2.webp"
+    src="{{ "images/About_me_header_2.webp" | relURL }}"
     alt="Tamara Dörr"
     width="132"
     height="132"
@@ -60,7 +60,7 @@
 
     <label class="fg-consent">
       <input type="checkbox" name="Datenschutz" value="akzeptiert" required />
-      <span>Ich habe die <a href="{{ $ctx.Site.BaseURL }}privacy">Datenschutzerklärung</a> gelesen und bin einverstanden, dass du mich kontaktierst.</span>
+      <span>Ich habe die <a href="{{ "privacy/" | relURL }}">Datenschutzerklärung</a> gelesen und bin einverstanden, dass du mich kontaktierst.</span>
     </label>
 
     <button type="submit" class="fg-button">{{ .button | default "Kennenlerngespräch anfragen" }}</button>
