@@ -1,6 +1,7 @@
 +++
 draft = false
 title = "AGB"
+description = "Allgemeine Geschäftsbedingungen von Tamara Dörr für Personal Training, Online-Training, Kurse und TRE® Sessions."
 subtitle = "Stand: 01.03.2024"
 type = "default"
 +++

@@ -1,6 +1,7 @@
 +++
 draft = false
 title = "#feelgood TRE®"
+description = "TRE® (Trauma/Tension Release Exercises) lernen mit zertifizierter Providerin Tamara Dörr – online via Zoom oder in Präsenz. Kostenloses Erstgespräch."
 type = "tre"
 headline = "TRE®"
 subline = "#feelgood TRE® mit Tamara"

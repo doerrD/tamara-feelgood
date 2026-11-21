@@ -1,6 +1,7 @@
 +++
 draft = false
 title = "#feelgood PERSONAL TRAINING"
+description = "Online Personal Training für Frauen: individuell, ganzheitlich, ohne falsche Versprechen. Einzeleinheit, Pakete Basic, Support & ERPSE – Kennenlernen kostenlos."
 type = "personaltraining"
 headline = "Personal Training"
 subline = "#feelgood mit Tamara"

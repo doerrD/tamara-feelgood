@@ -2,6 +2,9 @@
 draft = false
 title = "Danke für deine Anfrage!"
 type = "default"
+noindex = true
+[sitemap]
+  disable = true
 +++
 
 Ich melde mich in den nächsten Tagen bei dir, um einen Termin für unser kostenloses Kennenlerngespräch auszumachen – persönlich, am Telefon oder per Zoom.
