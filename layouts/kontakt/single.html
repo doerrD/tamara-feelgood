@@ -55,7 +55,7 @@
     <div class="fg-form-card fg-contact-card" id="formular">
       {{ partial "img.html" (dict "src" "/images/About_me_header_2.webp" "alt" "Tamara Dörr" "px" 132 "class" "fg-form-portrait" "eager" true) }}
       <h2 class="fg-form-title">Schreib mir</h2>
-      <form class="fg-form" method="post" name="registrierung" action="/danke/" netlify data-ajax-form>
+      <form class="fg-form" method="post" name="registrierung" action="/danke/" netlify netlify-honeypot="goodinput" data-ajax-form>
         <fieldset class="fg-chips">
           <legend>Was interessiert dich?</legend>
           <label><input type="checkbox" value="Ja" id="Ergespräch15" name="Ergespräch15" /><span>Kennenlerngespräch (ca. 15 Min.) – kostenlos</span></label>
@@ -83,7 +83,7 @@
         </label>
 
         <label class="fg-consent">
-          <input type="checkbox" value="Ja" id="DSGVO" name="Privacy" />
+          <input type="checkbox" value="Ja" id="DSGVO" name="Privacy" required />
           <span>Hiermit nimmst du die <a href="{{ "privacy/" | relURL }}" target="_blank" rel="noopener">Datenschutzerklärung</a> zur Kenntnis.</span>
         </label>
         <label class="fg-consent">
@@ -91,8 +91,8 @@
           <span>Ich möchte deinen #feelgood Newsletter empfangen – für wertvollen Input zu all deinen #feelgood Themen.</span>
         </label>
 
-        <p class="good-input">
-          <label>Don’t fill this out if you’re human: <input name="goodinput" /></label>
+        <p class="good-input" aria-hidden="true">
+          <label>Don’t fill this out if you’re human: <input name="goodinput" tabindex="-1" autocomplete="off" /></label>
         </p>
         <button class="fg-button" type="submit">Absenden</button>
       </form>

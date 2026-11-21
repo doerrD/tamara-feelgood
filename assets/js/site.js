@@ -114,6 +114,11 @@
     }
 
     form.addEventListener("submit", function (e) {
+      // Läuft schon eine Anfrage, keinen zweiten Versand auslösen
+      if (btn.classList.contains("is-sending")) {
+        e.preventDefault();
+        return;
+      }
       if (!form.hasAttribute("data-ajax-form")) {
         sending(true);
         return;
