@@ -36,24 +36,6 @@
     "Link": "marchtrenk"
   },
   {
-    "Title": "Fitness Welt",
-    "Text": "Mein kostenloses Goodie: Trainingsvideos, jeden Monat kommen 1–3 neue dazu.",
-    "Image": "/images/DL_2024_04_Welt.webp",
-    "BgColor": "#FA8357",
-    "FeelgoodColor": "#E50076",
-    "TitleColor": "#E50076",
-    "Link": "fitnesswelt"
-  },
-  {
-    "Title": "Workshops",
-    "Text": "Digitale Workshops – einmal gekauft, jederzeit abrufbar. Mehr Wissen über deinen Körper.",
-    "Image": "/images/DL_2024_05_Workshops_2.webp",
-    "BgColor": "#E50076",
-    "FeelgoodColor": "#313939",
-    "TitleColor": "#313939",
-    "Link": "workshops"
-  },
-  {
     "Title": "TRE®",
     "Text": "Übungen zum Lösen von Stress und Spannung – virtuell oder in Präsenz, Erstgespräch kostenlos.",
     "Image": "/images/DL_2024_06_TRE.webp",
