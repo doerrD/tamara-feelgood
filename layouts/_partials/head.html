@@ -111,16 +111,13 @@
   <meta name="twitter:card" content="summary_large_image" />
   {{ partial "schema.html" . }}
 
-  {{ $css := resources.Get "css/custom.css" | resources.Copy "css/bundle.css" | minify | fingerprint }}
-  {{ $brandFonts := resources.Get "css/brand-fonts.css" | resources.ExecuteAsTemplate "css/brand-fonts.css" . }}
+  {{- /* Ein CSS-Bundle: Schriften (selbst gehostet) + Seitenstile */}}
+  {{ $fonts := resources.Get "css/brand-fonts.css" | resources.ExecuteAsTemplate "css/brand-fonts.css" . }}
+  {{ $css := slice $fonts (resources.Get "css/custom.css") | resources.Concat "css/bundle.css" | minify | fingerprint }}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
-  />
-  <link href="{{ $brandFonts.RelPermalink }}" rel="stylesheet" />
+  {{- /* Schriften des ersten Bildschirms früh laden */}}
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <link href="{{ $css.RelPermalink }}" rel="stylesheet" integrity="{{ $css.Data.Integrity }}" />
   {{ if .IsHome }}{{ partial "brevo-head.html" . }}{{ end }}

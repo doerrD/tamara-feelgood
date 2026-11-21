@@ -33,3 +33,10 @@ command = "hugo --gc --minify"
     from = "/workshops/*"
     to = "/"
     status = 301
+
+# Selbst gehostete Schriften: 30 Tage cachen (Dateinamen ohne Hash, daher nicht "immutable")
+[[headers]]
+    for = "/fonts/*"
+    [headers.values]
+        Cache-Control = "public, max-age=2592000"
+        Access-Control-Allow-Origin = "*"
