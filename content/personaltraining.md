@@ -1,11 +1,11 @@
 +++
 draft = false
-title = "#feelgood PERSONAL TRAINING"
-description = "Online Personal Training für Frauen: individuell, ganzheitlich, ohne falsche Versprechen. Einzeleinheit, Pakete Basic, Support & ERPSE – Kennenlernen kostenlos."
-seoTitle = "Online Personal Training für Frauen – Preise & Pakete | Tamara Dörr"
+title = "#feelgood PERSONAL FITNESS COACHING"
+description = "1:1 Personal Fitness Coaching für Frauen: individuell, ganzheitlich, ohne falsche Versprechen. Pakete Trainingsplan, Support & Bodycheck nach ERPSE – Kennenlernen kostenlos."
+seoTitle = "Personal Fitness Coaching für Frauen – Preise & Pakete | Tamara Dörr"
 kicker = "Online für Frauen jeden Alters"
 type = "personaltraining"
-headline = "Personal Training"
+headline = "Personal Fitness Coaching"
 subline = "#feelgood mit Tamara"
 imageUrl = "/images/personaltraining_header.webp"
 
@@ -27,9 +27,9 @@ price = "€ 85,00"
 # ---------------------------------------------------------------
 
 [[packages]]
-id = "package-basic"
-name = "Basic"
-title = "Package Basic"
+id = "package-trainingsplan"
+name = "Trainingsplan"
+title = "Package Trainingsplan"
 short = "Für dich, wenn du bereits Trainingserfahrung hast und gezielten Profi-Input möchtest."
 from = "€ 199"
 color = "lila"
@@ -43,7 +43,7 @@ items = [
 ]
 notes = []
   [[packages.prices]]
-  label = "Package Basic"
+  label = "Package Trainingsplan"
   value = "€ 199,00"
   note = "Du buchst erneut innerhalb von 4 Monaten: € 139,00"
 
@@ -53,7 +53,7 @@ name = "Support"
 title = "Package Support"
 short = "Für dich, wenn dich regelmäßiger Austausch motiviert – mit Check-in-Calls und WhatsApp-Support."
 from = "€ 649"
-color = "rosa"
+color = "helllila"
 intro = "Dieses Paket ist für dich, wenn du die Benefits von Austausch kennst und motivierend findest. Durch regelmäßige Zwischengespräche kann ich ideal für dich da sein, deine Trainingsfortschritte anpassen und dir Sicherheit geben. Der #feelgood SUPPORT lebt durch deine Kommunikation mit mir. Dadurch gehen wir sicher, dass du deine Übungen korrekt durchführst und Fortschritte machst. Wenn du es möchtest, gehen wir auch etwas tiefer und arbeiten an Glaubenssätzen und Mindset. Die Spots für den #feelgood SUPPORT sind aus Qualitätsgründen limitiert, darum zögere nicht allzu lange bei Interesse, um auf die Warteliste zu kommen."
 items = [
   "#feelgood Betreuungs-Paket (3 Monate oder 6 Monate)",
@@ -79,9 +79,9 @@ notes = []
   note = "Ratenzahlung möglich"
 
 [[packages]]
-id = "package-erpse"
-name = "Bodycheck mit ERPSE"
-title = "Package Bodycheck mit ERPSE‑Diagnostik"
+id = "package-bodycheck"
+name = "Bodycheck nach ERPSE"
+title = "Package Bodycheck nach ERPSE"
 short = "Für dich, wenn du durch Ernährungsdiagnostik deinen Körper noch besser kennenlernen möchtest."
 from = "€ 299"
 color = "orange"
@@ -107,35 +107,4 @@ notes = [
   label = "Bodycheck"
   value = "€ 299,00"
   note = "Ratenzahlung möglich"
-
-[[packages]]
-id = "package-erpse-support"
-name = "Support mit ERPSE"
-title = "Package Support mit ERPSE‑Diagnostik"
-short = "Für dich, wenn du Ernährungsdiagnostik mit dem #feelgood Support kombinieren möchtest."
-from = "€ 799"
-color = "pink"
-fit = "Für dich, wenn du noch mehr über dich und deinen Körper lernen möchtest und Fortschritte in Zahlen erkennbar machen möchtest. Durch die medizinisch anerkannten Messtechniken und den psychophysiologischen (in Zahlen darstellbaren) Zugang des Erpse Instituts kann ich dir versteckte Potentiale aufzeigen. Für Gesundheitsvorsorge, Leistungssteigerung, bessere Energieversorgung im Alltag & Sport und für spannende Aha-Erlebnisse."
-intro = "Dein konkreter Ernährungsinput – durch ERPSE DIAGNOSTIK. Dieses Paket ist für dich, wenn du durch individuelle Ernährungsdiagnostik kombiniert mit meinem #feelgood SUPPORT Veränderungen in dein Leben holen möchtest."
-items = [
-  "Anamnese Erpse",
-  "Fragebogen Regeneration Erpse",
-  "Fragebogen Bedürfnisse Erpse",
-  "Kalipermessung Erpse (2 oder 4 Messungen – je nach Support-Dauer)",
-  "BIA-Messung Erpse (2 oder 4 Messungen – je nach Support-Dauer)",
-  "Individueller Ernährungsplan via Erpse Buddy",
-  "PLUS: alle Punkte vom #feelgood SUPPORT",
-]
-notes = [
-  "Anfahrtskosten für die Messungen sind nicht in diesem Preis inkludiert.",
-  "Momentan biete ich nur 1x im Monat Erpse Messungen an – es gibt eine Warteliste.",
-]
-  [[packages.prices]]
-  label = "3 Monate"
-  value = "€ 799,00"
-  note = "€ 449,00 + € 350,00 · Ratenzahlung möglich"
-  [[packages.prices]]
-  label = "6 Monate"
-  value = "€ 1.339,00"
-  note = "€ 689,00 + € 650,00 · Ratenzahlung möglich"
 +++

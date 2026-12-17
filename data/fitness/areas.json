@@ -1,12 +1,12 @@
 [
   {
-    "Title": "Package Basic",
+    "Title": "Package Trainingsplan",
     "Text": "Für dich, wenn du schon Trainingserfahrung hast und gezielten, ganzheitlichen Profi-Input möchtest.",
     "Image": "/images/DL_2024_01_Plan.webp",
     "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
     "TitleColor": "#E50076",
-    "Link": "/personaltraining/#package-basic"
+    "Link": "/personaltraining/#package-trainingsplan"
   },
   {
     "Title": "Package Support",
@@ -18,13 +18,13 @@
     "Link": "/personaltraining/#package-support"
   },
   {
-    "Title": "Package ERPSE",
-    "Text": "Bodycheck mit ERPSE-Diagnostik: Wie geht es deinem Körper wirklich, und was braucht er gerade?",
+    "Title": "Package Bodycheck nach ERPSE",
+    "Text": "Wie geht es deinem Körper wirklich, und was braucht er gerade?",
     "Image": "/images/DL_2024_07_ERPSE.webp",
     "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
     "TitleColor": "#E50076",
-    "Link": "/personaltraining/#package-erpse"
+    "Link": "/personaltraining/#package-bodycheck"
   },
   {
     "Title": "Pilates Marchtrenk",
@@ -39,7 +39,7 @@
     "Title": "TRE®",
     "Text": "Übungen zum Lösen von Stress und Spannung – virtuell oder in Präsenz, Erstgespräch kostenlos.",
     "Image": "/images/DL_2024_06_TRE.webp",
-    "BgColor": "#FD83D2",
+    "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
     "TitleColor": "#E50076",
     "Link": "/tre/"

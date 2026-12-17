@@ -4,19 +4,21 @@
 {{- else if in (slice "personaltraining" "tre" "aboutme") .Type }}{{ $cta = "#kennenlernen" }}
 {{- else if eq .Type "marchtrenk" }}{{ $cta = "#schnuppern" }}
 {{- else if eq .Type "kontakt" }}{{ $cta = "#formular" }}
+{{- else if eq .Type "ggclub" }}{{ $cta = "/#kennenlernen" }}
 {{- end -}}
 {{- $items := slice
-  (dict "label" "Personal Training" "url" "/personaltraining/")
+  (dict "label" "Personal Fitness Coaching" "url" "/personaltraining/")
+  (dict "label" "Gains & Growth Club" "url" "/gains-growth-club/")
   (dict "label" "Pilates Marchtrenk" "url" "/marchtrenk/")
   (dict "label" "TRE®" "url" "/tre/")
-  (dict "label" "About me" "url" "/aboutme/")
+  (dict "label" "About Me" "url" "/aboutme/")
   (dict "label" "Kontakt" "url" "/kontakt/")
 -}}
 {{- $current := .RelPermalink -}}
 <header id="home" class="fg-header">
   <div class="fg-header-inner">
     <a class="fg-header-logo" href="/" aria-label="Tamara feelgood – Startseite">
-      <img src="/img/logo_new_small.png" alt="" width="150" height="60" />
+      <img src="/img/logo_2026_white_small.png" alt="" width="164" height="56" />
     </a>
 
     <nav class="fg-header-nav" aria-label="Hauptnavigation">
@@ -79,7 +81,7 @@
       }
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1080 && !menu.hidden) setOpen(false);
+      if (window.innerWidth > 1200 && !menu.hidden) setOpen(false);
     });
   })();
 </script>

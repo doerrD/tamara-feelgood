@@ -1,4 +1,4 @@
 {{ $site := resources.Get "js/site.js" | minify | fingerprint }}
 <script src="{{ $site.RelPermalink }}" integrity="{{ $site.Data.Integrity }}" defer></script>
 
-{{ if .IsHome }}{{ partial "brevo-scripts.html" . }}{{ end }}
+{{ if or .IsHome (eq .Type "ggclub") }}{{ partial "brevo-scripts.html" . }}{{ end }}

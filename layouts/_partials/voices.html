@@ -1,6 +1,7 @@
 {{- /*
   Stimmen-Karussell auf Lila.
   Aufruf: partial "voices.html" (dict "items" $liste "title" "Was Kundinnen sagen" "id" "voices")
+  Optional: "more" (dict "url" … "label" …) zeigt unter dem Karussell einen Link, z. B. zu den Google-Bewertungen.
   Felder je Eintrag: Text (Pflicht; mehrzeilig = Markdown), Highlight (optional, wörtlicher Satz), Name (optional)
   Ohne JavaScript stehen alle Stimmen untereinander; assets/js/site.js macht daraus das Karussell.
 */ -}}
@@ -28,5 +29,6 @@
       <button type="button" class="fg-carousel-nav fg-carousel-next" aria-label="Nächste Stimme" hidden>{{ partial "icon-arrow.html" . }}</button>
       <div class="fg-carousel-dots" hidden></div>
     </div>
+    {{ with .more }}<p class="fg-voices-more"><a class="fg-link" href="{{ .url }}" target="_blank" rel="noopener">{{ .label }} {{ partial "icon-arrow.html" . }}</a></p>{{ end }}
   </div>
 </section>
