@@ -1,37 +1,61 @@
 +++
 draft = false
 title = "About Me"
-description = "Tamara Dörr: zertifizierte Personal Trainerin, ERPSE-Ernährungsexpertin und TRE®-Providerin mit über 20 Jahren Erfahrung – deine Coachin für Körper & Kopf."
-seoTitle = "Über mich – Tamara Dörr, Personal Trainerin & TRE®-Providerin"
-kicker = "Tamara Dörr, Personal Trainerin & TRE®-Providerin"
+description = "Tamara Dörr: zertifizierte Personal Trainerin, ERPSE-Ernährungsexpertin und TRE® Practitioner mit über 20 Jahren Erfahrung – deine Coachin für Körper & Kopf."
+seoTitle = "Über mich – Tamara Dörr, Personal Trainerin & TRE® Practitioner"
+kicker = "Tamara Dörr, Personal Trainerin & TRE® Practitioner"
 type = "aboutme"
-headline = "About me"
+headline = "About Me"
 subline = "deine Coachin für Körper & Kopf"
-imageUrl = "/images/About_me_header_2.webp"
-imagePosition = "50% 25%"
-imageAlt = "Tamara Dörr lächelt in die Kamera, im Hintergrund eine Holzwand mit Pflanzen"
+imageUrl = "/images/About_me_header_2026.webp"
+imagePosition = "50% 22%"
+imageAlt = "Tamara Dörr in schwarzem Top und petrolfarbenen Leggings, die Hände auf den Oberschenkeln, lächelt im Trainingsraum in die Kamera"
 lead = "Ich arbeite mit fundierten, ganzheitlichen Ansätzen, da für langfristige Fortschritte und Gesundheit mehr betrachtet werden muss als nur deine Bewegungsroutine."
 
-facts = [
-  "Zert. Fitness & Personal Trainerin",
-  "Zert. Instruktorin für Pilates, Mobilisation, Zumba®, u.v.m.",
-  "ERPSE Expertin für Sport- und Präventionsernährung",
-  "TRE® Providerin",
-  "Expertin für Entspannungsübungen",
-  "Zielgruppe: Frauen, auch Seniorinnen",
-  "über 20 Jahre Erfahrung als Coach im Sport",
-  "empathische, ehrliche, verständnisvolle Betreuung mit Weitblick und Wissen",
-  "aktuelle, laufende Ausbildungen: Mental Well-Being Trainer, Somatic Coach",
+funfacts = [
+  "geb. 1983",
+  "Seit 2021 wieder wohnhaft in Marchtrenk (OÖ), davor 7 Jahre in Wien, davor ca. 6 Jahre im Ausland (Spanien, Argentinien, Brasilien).",
+  "Was macht mich glücklich? Sonnenuntergänge, Skifahren, Tanzen, Krafttraining, gut schlafen, Reisen, tiefe Gespräche, Umarmungen von lieben Menschen,…",
+  "Was ich glaube, dass die Welt mehr bräuchte? Mehr Verständnis und Empathie für einen selbst und füreinander, plus mehr Willen zum emotionalen Wachstum.",
+  "Fun-Fact: Die Klopapier-Rolle muss „richtig“ hängen!",
 ]
 
-funfacts = [
-  "Ich bin ein „elder“ Millennial - geboren 1983.",
-  "Seit 2021 wohne ich wieder in OÖ. Davor war ich 7 Jahre in Wien und davor ca. 6 Jahre im Ausland (Spanien, Argentinien, Brasilien).",
-  "Ich war 6 Saisonen Skilehrerin und hab über 1.000 Personen das Skifahren beigebracht.",
-  "Was macht mich glücklich? Sonnenuntergänge, Bewegung (Krafttraining, Radfahren, Skifahren, Tanzen,…), Neues lernen, schlafen, reisen, tiefe Gespräche, Umarmungen von lieben Menschen,…",
-  "Was ich glaube, dass die Welt mehr bräuchte? Mehr Verständnis und Empathie für einen selbst und füreinander, plus mehr Willen zum persönlichen und emotionalen Wachstum.",
-  "Und: Die Klopapier-Rolle muss „richtig“ hängen!",
+# "Auf einen Blick", gruppiert (Texte laut Kundin 12/2026)
+[[factGroups]]
+title = "Fitness"
+items = [
+  "zert. Fitness & Personal Trainerin",
+  "Menopause Fitness Professional",
+  "GLP1 Fitness Professional",
+  "dipl. Gruppenfitness-Instruktorin: Mobility, Pilates, Zumba®, u.v.m.",
+  "Zusatzfokus: Faszien, Beckenboden",
+  "über 20 Jahre Erfahrung als Coach im Sport",
 ]
+
+[[factGroups]]
+title = "Ernährung"
+items = [
+  "ERPSE Expertin für Sport- und Präventionsernährung",
+  "Ernährungscoach",
+]
+
+[[factGroups]]
+title = "Entspannung & Recovery"
+items = [
+  "TRE® Practitioner",
+  "Expertin für Entspannungsübungen",
+  "Somatic Coach",
+  "Wissen zum Autonomen Nervensystem (Polyvagal Theory), Trauma-Entstehung und dessen Auswirkungen auf den menschlichen Körper",
+]
+
+[[factGroups]]
+title = "Sonstiges"
+items = [
+  "Ausbildung im Kinder-/Jugendskirennlauf",
+  "Skilehrerin",
+  "empathische, ehrliche, verständnisvolle Betreuung mit Weitblick und Wissen",
+]
+
 
 # My Story: Absätze in Reihenfolge. mark = Wegmarke am Rand (aus dem Text),
 # statement = groß hervorgehobener Satz direkt nach dem Absatz.

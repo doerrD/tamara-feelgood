@@ -1,7 +1,7 @@
 [
   {
     "Title": "Package Trainingsplan",
-    "Text": "Für dich, wenn du schon Trainingserfahrung hast und gezielten, ganzheitlichen Profi-Input möchtest.",
+    "Text": "Für dich, mit Trainingserfahrung: dein individueller Trainingsplan inkl. Potential-Guide.",
     "Image": "/images/DL_2024_01_Plan.webp",
     "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
@@ -10,7 +10,7 @@
   },
   {
     "Title": "Package Support",
-    "Text": "Regelmäßige Zwischengespräche, angepasste Fortschritte und WhatsApp-Support – für dich, wenn Austausch dich motiviert.",
+    "Text": "Wöchentliche Check-in-Calls, angepasste Trainingspläne und WhatsApp-Support – für 6 oder 12 Monate, wenn du langfristige Veränderung suchst.",
     "Image": "/images/DL_2024_02_Support.webp",
     "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
@@ -18,7 +18,7 @@
     "Link": "/personaltraining/#package-support"
   },
   {
-    "Title": "Package Bodycheck nach ERPSE",
+    "Title": "Ernährungsdiagnostik „Bodycheck“",
     "Text": "Wie geht es deinem Körper wirklich, und was braucht er gerade?",
     "Image": "/images/DL_2024_07_ERPSE.webp",
     "BgColor": "#BAB6EF",

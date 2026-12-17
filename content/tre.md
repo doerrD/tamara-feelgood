@@ -1,8 +1,8 @@
 +++
 draft = false
 title = "#feelgood TRE®"
-description = "TRE® (Trauma/Tension Release Exercises) lernen mit zertifizierter Providerin Tamara Dörr – online via Zoom oder in Präsenz. Kostenloses Erstgespräch."
-seoTitle = "TRE® online & in Präsenz lernen – zert. Providerin | Tamara Dörr"
+description = "TRE® (Trauma/Tension Release Exercises) lernen mit TRE® Practitioner Tamara Dörr – online via Zoom oder in Präsenz. Kostenloses Erstgespräch."
+seoTitle = "TRE® online & in Präsenz lernen – TRE® Practitioner | Tamara Dörr"
 kicker = "Trauma & Tension Release Exercises"
 type = "tre"
 headline = "TRE®"
@@ -12,7 +12,7 @@ imagePosition = "42% 40%"
 imageAlt = "Frau liegt entspannt mit geschlossenen Augen auf einer Decke, die Hände auf Brust und Bauch"
 
 lead = "**TRE®** steht für „Trauma/Tension Release Exercises“ und wurde von Dr. David Berceli (einem italo-amerikanischen Traumatherapeuten) erfunden. Er ist internationaler Experte auf den Gebieten Traumaintervention und Konfliktlösung, und beschäftigt sich seit über 25 Jahren mit den körperlichen Folgen von Trauma UND Stress."
-intro = "TRE® ist ein Selbsthilfe-Tool, das du jederzeit für das eigene Wohlbefinden einsetzen kannst. Ich, als zertifizierte TRE®-Providerin, stehe dir bei dem Lernprozess und natürlich auch danach zur Verfügung – virtuell oder in Präsenz."
+intro = "TRE® ist ein Selbsthilfe-Tool, das du jederzeit für das eigene Wohlbefinden einsetzen kannst. Ich, als zertifizierte TRE® Practitioner, stehe dir bei dem Lernprozess und natürlich auch danach zur Verfügung – virtuell oder in Präsenz."
 
 [[basics]]
 label = "Erstgespräch"

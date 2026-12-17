@@ -1,9 +1,9 @@
 +++
 draft = false
 title = "Gains & Growth Club"
-description = "Der Gains & Growth Club von #feelgood Tamara startet bald. Melde dich zum Newsletter an, damit du den Launch nicht verpasst."
-seoTitle = "Gains & Growth Club – bald da | Tamara Dörr"
-kicker = "Bald da"
+description = "Der Gains & Growth Club von #feelgood Tamara startet 2027. Melde dich zum Newsletter an, damit du den Launch nicht verpasst."
+seoTitle = "Gains & Growth Club – Launch 2027 | Tamara Dörr"
+kicker = "Launch 2027"
 type = "ggclub"
 headline = "Gains & Growth Club"
 subline = "stay tuned"

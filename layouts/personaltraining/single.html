@@ -53,6 +53,7 @@
   <div class="fg-wrap fg-package-grid">
     <div class="fg-package-main">
       <h2 id="{{ .id }}-title" class="fg-h2">{{ .title }}</h2>
+      {{ with .tagline }}<p class="fg-script fg-package-tagline">{{ . }}</p>{{ end }}
       <div class="fg-package-intro">{{ .intro | markdownify }}</div>
       {{ with .fit }}<p class="fg-package-fit">{{ . }}</p>{{ end }}
 

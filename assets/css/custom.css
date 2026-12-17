@@ -2930,3 +2930,26 @@ html.fg-menu-open body {
   margin: 32px 0 0;
   text-align: center;
 }
+
+/* About Me: "Auf einen Blick" in vier Themengruppen */
+.fg-factgroups {
+  margin-top: clamp(32px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 64px) clamp(32px, 5vw, 72px);
+}
+
+@media (max-width: 820px) {
+  .fg-factgroups {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fg-package-tagline {
+  margin-top: 0.4rem;
+}
+
+/* Kontrastregel: auf Helllila keine pinke Schrift */
+.fg-package--tint .fg-package-tagline {
+  color: var(--tf-ink);
+}
