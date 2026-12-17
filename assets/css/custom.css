@@ -2917,13 +2917,845 @@ html.fg-menu-open body {
   }
 }
 
-/* Gains & Growth Club – Platzhalter bis zum Launch */
-.fg-ggclub-copy {
-  max-width: 44rem;
+/* ================================================
+ * Gains & Growth Club – Landing-Page
+ * Farbwelt aus dem G&G-Logo: Pink-Flächen mit Helllila-Akzent,
+ * Helllila-Flächen mit --tf-ink. Helllila-Schrift auf Pink nur groß (Display).
+ * ================================================ */
+
+/* Offene Platzhalter aus content/gains-growth-club.md – bewusst laut, nur bis zum Livegang */
+.fg-ph {
+  background: #fff3a8;
+  color: var(--tf-ink);
+  outline: 2px dashed currentColor;
+  outline-offset: 1px;
+  border-radius: 3px;
+  padding: 0 4px;
+  font-weight: 700;
 }
 
-.fg-ggclub-actions {
+.fg-gg-accent {
+  display: block;
+  color: var(--tf-pink);
+}
+
+.fg-gg-small {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 24px 0 0;
+}
+
+/* Hero */
+.fg-gg-hero {
+  background: var(--tf-pink);
+  color: #fff;
+  padding: clamp(56px, 8vw, 120px) 0 clamp(72px, 9vw, 136px);
+  overflow: hidden;
+}
+
+.fg-gg-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.fg-gg-kicker {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.fg-gg-hero-script.fg-script {
+  color: #fff;
+  margin: 18px 0 10px;
+}
+
+.fg-gg-hero-title {
+  color: #fff;
+  font-size: clamp(2.8rem, 6.4vw, 5.75rem);
+}
+
+.fg-gg-hero-title .fg-gg-accent {
+  color: var(--tf-helllila);
+  margin-top: 0.08em;
+}
+
+.fg-gg-hero-lead {
+  max-width: 34em;
+}
+
+.fg-gg-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 8px;
+}
+
+.fg-gg-note {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.fg-gg-facts {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fg-gg-facts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 16px 8px 8px;
+  border-radius: 999px;
+  background: var(--tf-pink-deep); /* Weiß darauf 5,8:1 */
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.fg-gg-facts .fg-check,
+.fg-gg-after-list .fg-check {
+  --tone: var(--tf-helllila);
+  --tone-ink: var(--tf-ink);
+  flex: none;
+}
+
+.fg-gg-hero-logo img {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin-left: auto;
+  /* Der pinke Kreis des Logos verschmilzt mit der Fläche; der Lila-Ring hebt ihn ab */
+  border-radius: 50%;
+  box-shadow: 0 0 0 clamp(10px, 1.4vw, 18px) rgba(221, 205, 250, 0.22);
+}
+
+.fg-gg-hero a:focus-visible {
+  outline-color: #fff;
+}
+
+/* Wiedererkennung */
+.fg-gg-recognition-text {
+  max-width: 40em;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  line-height: 1.6;
+}
+
+.fg-gg-recognition-text p {
+  line-height: inherit;
+}
+
+.fg-gg-noise {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 clamp(48px, 6vw, 80px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* leicht schief: das Durcheinander, das der Club sortiert */
+.fg-gg-noise li {
+  margin: 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--tf-ink);
+  font-weight: 700;
+  transform: rotate(-3deg);
+}
+
+.fg-gg-noise li:nth-child(odd) {
+  background: var(--tf-helllila);
+  border-color: var(--tf-helllila);
+  transform: rotate(2.5deg) translateY(6px);
+}
+
+.fg-gg-noise li:nth-child(3n) {
+  transform: rotate(-1deg) translateY(-4px);
+}
+
+.fg-gg-punch {
+  font-size: clamp(2.8rem, 7vw, 6.25rem);
+}
+
+/* Wendepunkt */
+.fg-gg-turn-head {
+  max-width: 46rem;
+}
+
+.fg-gg-turn-head .fg-script {
+  margin-top: 14px;
+}
+
+/* Script-Zeilen auf Helllila: Pink-Deep statt Pink (3,9:1 statt 3,1:1) */
+.fg-gg .surface-helllila .fg-script {
+  color: var(--tf-pink-deep);
+}
+
+.fg-gg-turn-text {
+  max-width: var(--measure);
+  margin-top: clamp(28px, 3vw, 40px);
+  font-size: 1.1rem;
+}
+
+.fg-gg-turn-text p {
+  line-height: 1.7;
+}
+
+.fg-gg-pillars {
+  list-style: none;
+  padding: 0;
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 32px);
+}
+
+.fg-gg-pillars li {
+  margin: 0;
+  padding: 28px 28px 22px;
+  background: #fff;
+  border-radius: 28px;
+}
+
+/* Skalen-Segment als Marke statt Rahmen */
+.fg-gg-pillars li::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--tf-pink);
+  margin-bottom: 20px;
+}
+
+.fg-gg-pillar-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+
+.fg-gg-pillars p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Die 6 Phasen */
+.fg-gg-phases-head {
+  max-width: 40em;
+}
+
+.fg-gg-format {
+  margin: 24px 0 0;
+  font-size: 1.1rem;
+}
+
+.fg-gg-phase-list {
+  list-style: none;
+  padding: 0;
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  border-top: 2px solid var(--tf-ink);
+}
+
+.fg-gg-phase {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 5fr) minmax(0, 4fr) 132px;
+  gap: 8px clamp(20px, 3vw, 40px);
+  align-items: center;
+  margin: 0;
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(49, 57, 57, 0.2);
+}
+
+.fg-gg-phase-num {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 0.9;
+  color: var(--tf-pink);
+}
+
+.fg-gg-phase-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  line-height: 1.05;
+  margin: 0 0 6px;
+}
+
+.fg-gg-phase-topics {
+  margin: 0;
+  color: var(--tf-ink-muted);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.fg-gg-phase-outcome {
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Fortschritt als Skalen-Segmente: Phase n füllt n von 6 */
+.fg-gg-progress {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  height: 14px;
+}
+
+.fg-gg-progress i {
+  border-radius: 3px;
+  background: var(--tf-helllila);
+}
+
+.fg-gg-progress i.is-on {
+  background: var(--tf-pink);
+}
+
+.fg-gg-bonus {
   margin: 32px 0 0;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background: var(--tf-helllila);
+  max-width: 48em;
+}
+
+/* Danach kannst du */
+.fg-gg-after {
+  background: var(--tf-pink);
+  color: #fff;
+}
+
+.fg-gg-after-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: start;
+}
+
+.fg-gg-after-title {
+  color: var(--tf-helllila);
+  font-size: clamp(2.6rem, 5.6vw, 5rem);
+}
+
+.fg-gg-after-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 2px solid #fff;
+}
+
+.fg-gg-after-list li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 14px;
+  align-items: start;
+  margin: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.45;
+}
+
+/* Für wen */
+.fg-gg-audience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.fg-gg-audience-col {
+  border-radius: 28px;
+  padding: clamp(28px, 3vw, 40px);
+}
+
+.fg-gg-audience-col--yes {
+  background: var(--tf-helllila);
+  --tone: var(--tf-pink);
+  --tone-ink: #fff;
+}
+
+.fg-gg-audience-col--no {
+  border: 2px solid rgba(49, 57, 57, 0.25);
+  --tone: var(--tf-ink);
+  --tone-ink: #fff;
+}
+
+.fg-gg-audience-head {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.05;
+  margin: 0 0 18px;
+}
+
+.fg-gg-audience-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fg-gg-audience-col li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  align-items: start;
+  margin: 0;
+  padding: 10px 0;
+  line-height: 1.5;
+}
+
+/* Über Tamara */
+.fg-gg-about .fg-about-copy .fg-h2 {
+  margin-bottom: 1.5rem;
+}
+
+/* FAQ */
+.fg-gg-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 88px);
+  align-items: start;
+}
+
+.fg-gg-faq-list {
+  border-top: 2px solid var(--tf-ink);
+}
+
+.fg-gg-faq-item {
+  border-bottom: 1px solid rgba(49, 57, 57, 0.2);
+}
+
+.fg-gg-faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.fg-gg-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus aus zwei Balken statt Schriftzeichen: sitzt exakt mittig, gedreht wird es zum X */
+.fg-gg-faq-item summary::after {
+  content: "";
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--tf-ink);
+  background:
+    linear-gradient(currentColor, currentColor) center / 14px 2.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2.5px 14px no-repeat,
+    var(--tf-helllila);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+.fg-gg-faq-item[open] summary::after {
+  transform: rotate(45deg);
+  color: #fff;
+  background-color: var(--tf-pink);
+}
+
+.fg-gg-faq-item summary:hover {
+  color: var(--tf-pink-deep);
+}
+
+.fg-gg-faq-item summary:focus-visible {
+  outline: 2px solid var(--tf-pink);
+  outline-offset: 3px;
+}
+
+/* Abstand als padding, nicht margin: sonst ragt er aus dem aufklappenden Bereich und springt am Ende nach */
+.fg-gg-faq-item p {
+  margin: 0;
+  padding-bottom: 22px;
+  max-width: var(--measure);
+  line-height: 1.65;
+}
+
+/* Abschluss mit Warteliste (Helllila, damit er sich vom pinken Footer abhebt) */
+.fg-gg-close-title {
+  font-size: clamp(2.6rem, 6vw, 5.25rem);
+}
+
+.fg-gg-close-start {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--tf-pink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.fg-gg-form-card {
+  scroll-margin-top: 120px;
+}
+
+.fg-gg-form-bonus {
+  margin: -8px 0 20px;
+  padding-right: 110px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .fg-gg-phase {
+    grid-template-columns: 72px minmax(0, 1fr) 120px;
+  }
+
+  .fg-gg-phase-num {
+    grid-row: span 2;
+    align-self: start;
+  }
+
+  .fg-gg-phase-outcome {
+    grid-column: 2 / 4;
+  }
+
+  .fg-gg-progress {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .fg-gg-hero-grid,
+  .fg-gg-after-grid,
+  .fg-gg-faq-grid,
+  .fg-gg-pillars,
+  .fg-gg-audience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fg-gg-hero-logo {
+    order: -1;
+  }
+
+  .fg-gg-hero-logo img {
+    max-width: 220px;
+    margin: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .fg-gg-phase {
+    grid-template-columns: 52px minmax(0, 1fr);
+    padding: 22px 0;
+  }
+
+  .fg-gg-phase-outcome,
+  .fg-gg-progress {
+    grid-column: 2;
+  }
+
+  .fg-gg-progress {
+    grid-row: auto;
+    width: 120px;
+  }
+
+  .fg-gg-form-bonus {
+    padding-right: 0;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-gg-faq-item summary::after {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------
+ * Gains & Growth Club – Bewegung
+ * Leitidee: aus Chaos wird Ordnung. Scroll-Zustände hängen an .is-animated
+ * (setzt assets/js/ggclub.js nur ohne „weniger Bewegung“); ohne JS bleibt alles sichtbar.
+ * ------------------------------------------------ */
+.fg-gg {
+  --gg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gg-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Funkeln ums Logo */
+.fg-gg-hero-logo {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 560px;
+}
+
+.fg-gg-sparkle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  color: var(--tf-helllila);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.fg-gg-sparkle:nth-child(even) {
+  color: #fff;
+}
+
+.fg-gg-sparkle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero baut sich auf: Zeile für Zeile, das Logo dreht sich ein */
+  .fg-gg-hero-copy > * {
+    animation: ggUp 0.9s var(--gg-ease) both;
+  }
+
+  .fg-gg-hero-copy > :nth-child(2) { animation-delay: 0.08s; }
+  .fg-gg-hero-copy > :nth-child(3) { animation-delay: 0.16s; }
+  .fg-gg-hero-copy > :nth-child(4) { animation-delay: 0.55s; }
+  .fg-gg-hero-copy > :nth-child(5) { animation-delay: 0.65s; }
+  .fg-gg-hero-copy > :nth-child(6) { animation-delay: 0.75s; }
+
+  .fg-gg-hero-title .fg-gg-accent {
+    animation: ggFocus 1s var(--gg-ease) 0.4s both;
+  }
+
+  .fg-gg-hero-logo img {
+    animation: ggLogo 1.3s var(--gg-ease) 0.2s both;
+  }
+
+  .fg-gg-sparkle {
+    animation: ggTwinkle 3.6s ease-in-out var(--d) infinite both;
+  }
+
+  /* FAQ klappen weich auf (wo der Browser es kann) */
+  @supports selector(::details-content) {
+    .fg-gg {
+      interpolate-size: allow-keywords;
+    }
+
+    .fg-gg-faq-item::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 0.45s var(--gg-ease), content-visibility 0.45s allow-discrete;
+    }
+
+    .fg-gg-faq-item[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+@keyframes ggUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* „Struktur und Ordnung“ wird scharf */
+@keyframes ggFocus {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes ggLogo {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ggTwinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.45) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* Chaos wird Ordnung: verstreut herein, mit der Pointe in Reih und Glied */
+.fg-gg-recognition {
+  overflow: clip;
+}
+
+.fg-gg.is-animated .fg-gg-noise li {
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(0.8);
+  transition:
+    transform 0.9s var(--gg-spring) calc(var(--i) * 70ms),
+    opacity 0.4s ease calc(var(--i) * 70ms),
+    background-color 0.4s ease calc(var(--i) * 80ms + 0.2s),
+    border-color 0.4s ease calc(var(--i) * 80ms + 0.2s);
+}
+
+.fg-gg.is-animated .fg-gg-noise.is-in li {
+  opacity: 1;
+  transform: translate(calc(var(--dx) * 0.3), calc(var(--dy) * 0.3)) rotate(var(--r));
+}
+
+.fg-gg.is-animated .fg-gg-noise.is-sorted li {
+  transform: none;
+  background: var(--tf-helllila);
+  border-color: var(--tf-helllila);
+}
+
+.fg-gg.is-animated .fg-gg-punch {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.9s var(--gg-ease);
+}
+
+.fg-gg.is-animated .fg-gg-punch .fg-gg-accent {
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.8s ease 0.55s, filter 0.9s var(--gg-ease) 0.55s;
+}
+
+.fg-gg.is-animated .fg-gg-punch.is-in,
+.fg-gg.is-animated .fg-gg-punch.is-in .fg-gg-accent {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Einblenden beim Scrollen: Säulen, Für-wen-Spalten */
+.fg-gg.is-animated .fg-gg-pillars [data-reveal],
+.fg-gg.is-animated .fg-gg-audience-col[data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease calc(var(--i, 0) * 120ms), transform 0.8s var(--gg-ease) calc(var(--i, 0) * 120ms);
+}
+
+.fg-gg.is-animated [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Phasen gleiten herein, die Segmente füllen sich wie ein Ladebalken */
+.fg-gg.is-animated .fg-gg-phase {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity 0.6s ease, transform 0.8s var(--gg-ease);
+}
+
+.fg-gg.is-animated .fg-gg-phase .fg-gg-progress i.is-on {
+  background: var(--tf-helllila);
+  transition: background-color 0.25s ease calc(var(--k) * 110ms + 0.25s);
+}
+
+.fg-gg.is-animated .fg-gg-phase.is-in .fg-gg-progress i.is-on {
+  background: var(--tf-pink);
+}
+
+/* Danach kannst du: Zeilen nacheinander, Häkchen zeichnen sich */
+.fg-gg.is-animated .fg-gg-after-list li {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease calc(var(--i) * 110ms), transform 0.6s var(--gg-ease) calc(var(--i) * 110ms);
+}
+
+.fg-gg.is-animated .fg-gg-after-list .fg-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.45s ease calc(var(--i) * 110ms + 0.3s);
+}
+
+.fg-gg.is-animated .fg-gg-after-list.is-in li {
+  opacity: 1;
+  transform: none;
+}
+
+.fg-gg.is-animated .fg-gg-after-list.is-in .fg-check path {
+  stroke-dashoffset: 0;
+}
+
+/* Handy: Warteliste-Leiste unten, neben dem „Nach oben“-Knopf */
+.fg-gg-sticky {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .fg-gg-sticky:not([hidden]) {
+    position: fixed;
+    left: 16px;
+    right: 76px;
+    bottom: 18px;
+    z-index: 993;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    border-radius: 999px;
+    background: var(--tf-pink);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 12px 28px -10px rgba(122, 0, 63, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(140%);
+    transition: transform 0.45s var(--gg-ease), opacity 0.3s ease, visibility 0s linear 0.45s;
+  }
+
+  .fg-gg-sticky.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: transform 0.45s var(--gg-ease), opacity 0.3s ease, visibility 0s;
+  }
+
+  .fg-gg-sticky:focus-visible {
+    outline: 2px solid var(--tf-ink);
+    outline-offset: 3px;
+  }
+
+  .fg-gg-hero-logo {
+    justify-self: start;
+    max-width: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-gg-sticky:not([hidden]) {
+    transition: none;
+  }
 }
 
 .fg-voices-more {

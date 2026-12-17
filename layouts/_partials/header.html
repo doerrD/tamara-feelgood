@@ -1,10 +1,12 @@
 {{- /* Kopfzeile im CI 2026. Der Button springt zum Formular der aktuellen Seite, sonst zur Startseite. */ -}}
 {{- $cta := "/#kennenlernen" -}}
+{{- $ctaLabel := "Kennenlernen" -}}
+{{- $ctaLong := "Kennenlerngespräch anfragen" -}}
 {{- if .IsHome }}{{ $cta = "#kennenlernen" }}
 {{- else if in (slice "personaltraining" "tre" "aboutme") .Type }}{{ $cta = "#kennenlernen" }}
 {{- else if eq .Type "marchtrenk" }}{{ $cta = "#schnuppern" }}
 {{- else if eq .Type "kontakt" }}{{ $cta = "#formular" }}
-{{- else if eq .Type "ggclub" }}{{ $cta = "/#kennenlernen" }}
+{{- else if eq .Type "ggclub" }}{{ $cta = "#warteliste" }}{{ $ctaLabel = "Warteliste" }}{{ $ctaLong = "Auf die Warteliste" }}
 {{- end -}}
 {{- $items := slice
   (dict "label" "Personal Fitness Coaching" "url" "/personaltraining/")
@@ -29,7 +31,7 @@
       </ul>
     </nav>
 
-    <a class="fg-header-cta" href="{{ $cta }}">Kennenlernen</a>
+    <a class="fg-header-cta" href="{{ $cta }}">{{ $ctaLabel }}</a>
 
     <button class="fg-menu-toggle" type="button" aria-expanded="false" aria-controls="fg-menu">
       <span class="fg-sr">Menü öffnen</span>
@@ -47,7 +49,7 @@
       </ul>
     </nav>
     <div class="fg-menu-actions">
-      <a class="fg-button fg-button--light" href="{{ $cta }}">Kennenlerngespräch anfragen</a>
+      <a class="fg-button fg-button--light" href="{{ $cta }}">{{ $ctaLong }}</a>
       <a class="fg-menu-wa" href="https://wa.me/436502825968" target="_blank" rel="noopener">oder per WhatsApp schreiben</a>
     </div>
   </div>

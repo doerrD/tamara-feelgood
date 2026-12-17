@@ -1,0 +1,8 @@
+{{- /*
+  Text für die Gains-&-Growth-Club-Seite: Inline-Markdown (z. B. **fett**) und offene
+  Platzhalter in [eckigen Klammern] gelb markiert, damit sie vor dem Livegang auffallen.
+  Aufruf: partial "gg-text.html" "Text mit [Platzhalter]"
+*/ -}}
+{{- $html := string (. | markdownify) -}}
+{{- $html = replaceRE `\[([^\[\]]+)\]` `<mark class="fg-ph">[$1]</mark>` $html -}}
+{{- return ($html | safeHTML) -}}

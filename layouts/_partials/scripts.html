@@ -1,4 +1,6 @@
 {{ $site := resources.Get "js/site.js" | minify | fingerprint }}
 <script src="{{ $site.RelPermalink }}" integrity="{{ $site.Data.Integrity }}" defer></script>
 
-{{ if or .IsHome (eq .Type "ggclub") }}{{ partial "brevo-scripts.html" . }}{{ end }}
+{{ if .IsHome }}{{ partial "brevo-scripts.html" . }}{{ end }}
+{{ if eq .Type "ggclub" }}{{ $gg := resources.Get "js/ggclub.js" | minify | fingerprint }}
+<script src="{{ $gg.RelPermalink }}" integrity="{{ $gg.Data.Integrity }}" defer></script>{{ end }}
