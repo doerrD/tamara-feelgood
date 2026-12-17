@@ -107,7 +107,8 @@
   </div>
 </section>
 
-{{ with .Site.Data.fitness.references.data }}
+{{- /* Google-Bewertungen (Stand 12/2026, händisch übernommen). Die älteren Stimmen bleiben in references/data.json. */}}
+{{ with .Site.Data.fitness.references.google }}
 {{ partial "voices.html" (dict "items" . "title" "Was Kundinnen sagen" "id" "voices" "more" (dict "url" "https://share.google/VWfRtUWPfq1vFahjG" "label" "Alle Bewertungen auf Google")) }}
 {{ end }}
 
