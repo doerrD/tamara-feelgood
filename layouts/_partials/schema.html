@@ -17,9 +17,9 @@
   "name" "Tamara Dörr"
   "jobTitle" "Personal Trainerin & Coachin"
   "url" (absURL "aboutme/")
-  "image" (absURL "images/About_me_1.webp")
+  "image" (absURL "images/About_me_header_2026.webp")
   "knowsAbout" (slice "Personal Training" "Pilates" "Ernährung" "TRE®" "Entspannung" "Stressmanagement")
-  "sameAs" (slice "https://www.instagram.com/feelgood_tamara/" "https://www.youtube.com/channel/UCL77j3R6NB3UWLmDX-4txhQ")
+  "sameAs" (slice "https://www.instagram.com/tamara.feelgood/" "https://www.youtube.com/channel/UCL77j3R6NB3UWLmDX-4txhQ")
 -}}
 {{- $biz := dict
   "@type" "ProfessionalService"
@@ -34,7 +34,7 @@
   "address" (dict "@type" "PostalAddress" "addressLocality" "Marchtrenk" "addressRegion" "Oberösterreich" "addressCountry" "AT")
   "areaServed" (dict "@type" "Country" "name" "Österreich")
   "founder" (dict "@id" $personId)
-  "sameAs" (slice "https://www.instagram.com/feelgood_tamara/" "https://www.youtube.com/channel/UCL77j3R6NB3UWLmDX-4txhQ")
+  "sameAs" (slice "https://www.instagram.com/tamara.feelgood/" "https://www.youtube.com/channel/UCL77j3R6NB3UWLmDX-4txhQ")
 -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $biz $person) | jsonify | safeJS }}</script>
 {{- end -}}
@@ -67,7 +67,7 @@
           "eventStatus" "https://schema.org/EventScheduled"
           "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
           "location" $place
-          "image" (absURL "images/marchtrenk_header.webp")
+          "image" (absURL "images/marchtrenk_header_2027.webp")
           "organizer" (dict "@type" "Person" "name" "Tamara Dörr" "url" $home)
           "performer" (dict "@type" "Person" "name" "Tamara Dörr")
         -}}

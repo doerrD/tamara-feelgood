@@ -62,13 +62,22 @@
 
 <section class="fg-section fg-gg-turn surface-helllila" aria-labelledby="gg-turn-title">
   <div class="fg-wrap">
-    <div class="fg-gg-turn-head">
-      <h2 id="gg-turn-title" class="fg-h2">{{ $p.turn.title }}</h2>
-      <p class="fg-script">{{ $p.turn.script }}</p>
-    </div>
-    <div class="fg-gg-turn-text">
-      {{- range $p.turn.paragraphs }}
-      <p>{{ partial "gg-text.html" . }}</p>
+    <div class="fg-gg-turn-top">
+      <div>
+        <div class="fg-gg-turn-head">
+          <h2 id="gg-turn-title" class="fg-h2">{{ $p.turn.title }}</h2>
+          <p class="fg-script">{{ $p.turn.script }}</p>
+        </div>
+        <div class="fg-gg-turn-text">
+          {{- range $p.turn.paragraphs }}
+          <p>{{ partial "gg-text.html" . }}</p>
+          {{- end }}
+        </div>
+      </div>
+      {{- with $p.turn.image }}
+      <div class="fg-gg-turn-media" data-reveal>
+        {{ partial "img.html" (dict "src" . "alt" $p.turn.imageAlt "widths" (slice 360 480 720 1066) "sizes" "(max-width: 900px) 360px, 440px") }}
+      </div>
       {{- end }}
     </div>
     <ol class="fg-gg-pillars">
@@ -182,6 +191,20 @@
       <h2 id="gg-close-title" class="fg-display fg-gg-close-title">{{ $p.close.title }}</h2>
       <p class="fg-lead">{{ $p.close.lead }}</p>
       <p class="fg-gg-close-start">{{ partial "gg-text.html" $p.start }}{{ if $p.limited }} · begrenzte Plätze{{ end }}</p>
+      {{- with $p.close.price }}
+      <dl class="fg-basics fg-gg-price">
+        <div class="fg-basics-row">
+          <dt>{{ $p.close.priceLabel }}</dt>
+          <dd>{{ partial "gg-text.html" . }}</dd>
+        </div>
+        {{- with $p.close.earlyPrice }}
+        <div class="fg-basics-row fg-gg-price-early">
+          <dt>{{ $p.close.earlyLabel }}</dt>
+          <dd>{{ partial "gg-text.html" . }}</dd>
+        </div>
+        {{- end }}
+      </dl>
+      {{- end }}
       <p class="fg-gg-small">{{ $p.close.disclaimer }}</p>
     </div>
 

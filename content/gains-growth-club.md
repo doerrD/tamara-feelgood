@@ -14,7 +14,7 @@ ogImage = "/images/gains-growth-club-logo.png"
 # ---------------------------------------------------------------
 
 # Steht im Kopf, in der Pointe am Ende und im Formular.
-start = "Start [Monat] 2027"
+start = "Start Frühjahr 2027"
 # Nur auf true setzen, wenn die Plätze wirklich begrenzt sind.
 limited = false
 
@@ -25,7 +25,7 @@ headline = "Dir fehlt kein Wissen."
 headline2 = "Dir fehlt Struktur und Ordnung."
 lead = "Der 12-Wochen-Boost für Frauen ab 40, die verstehen wollen, was ihr Körper wirklich braucht. Bei Stress, Essen, Training, Hormonen und dem Blick in den Spiegel."
 button = "Auf die Warteliste"
-note = "Kostenlos & unverbindlich · Early-Bird-Preis für die ersten [X] Frauen"
+note = "Kostenlos & unverbindlich · Early-Bird-Preis für die ersten 10 Frauen"
 facts = ["6 Phasen · 6 Videos · 6 Live-Calls", "Boost-Material zum Behalten", "Community ohne Bewertung"]
 
 [recognition]
@@ -40,6 +40,8 @@ punch = "Dir fehlt nicht Wissen."
 punch2 = "Dir fehlt Ordnung."
 
 [turn]
+image = "/images/gains-growth-club-atmen.webp"
+imageAlt = "Frau in gelber Jacke mit Rucksack steht im herbstlichen Wald, Augen geschlossen, und atmet tief durch"
 title = "Du bist nicht kaputt. Dein Körper auch nicht."
 script = "du hattest nur nie die richtige Landkarte"
 paragraphs = [
@@ -150,6 +152,11 @@ title = "Sortieren wir das gemeinsam."
 lead = "12 Wochen, in denen du aufhörst, dich durch den Informationsdschungel zu kämpfen, und anfängst, deinem Körper wieder zu vertrauen."
 formTitle = "Auf die Warteliste"
 button = "Ja, ich will dabei sein"
-bonus = "**Bonus für die Warteliste:** [Early-Bird-Preis + Mini-Workbook „Stress-Check“]"
+bonus = "**Bonus für die Warteliste:** Early-Bird-Preis für die ersten 10 Frauen [+ Mini-Workbook „Stress-Check“]"
+# Preis-Kasten neben dem Formular
+priceLabel = "Preis"
+price = "[Preis]"
+earlyLabel = "Early Bird · die ersten 10 Frauen"
+earlyPrice = "[Early-Bird-Preis]"
 disclaimer = "Der Club dient der Bildung und dem Coaching und ersetzt keine ärztliche Diagnose oder Behandlung."
 +++

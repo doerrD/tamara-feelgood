@@ -64,7 +64,7 @@ items = [
   "1x virtuelles Erstgespräch (ca. 60 Min.)",
   "1x individueller Trainingsplan (Gym oder Hometraining)",
   "Plan in schriftlicher Form + Video (persönliches Video oder YouTube Links und je nach Wunsch für analoge oder digitale Nutzung)",
-  "12 bzw. 48 regelmäßige Check-in-Zoom-Calls (wöchentliche Calls, zw. 15 und 60 Min. inkl. Protokoll zum Nachlesen und für zusätzlichen Input)",
+  "24 (6 Monate) bzw. 48 (12 Monate) regelmäßige Check-in-Zoom-Calls (wöchentlich, zw. 15 und 60 Min. inkl. Protokoll zum Nachlesen und für zusätzlichen Input)",
   "regelmäßige, an dich angepasste Trainingsplanadaptionen",
   "Tipps zur Trainingsorganisation",
   "konkrete Ernährungstipps",

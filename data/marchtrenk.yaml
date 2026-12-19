@@ -6,13 +6,13 @@
 
 intro: "Gerne heiße ich dich in meinen Pilates-Einheiten in Marchtrenk willkommen. Als Marchtrenkerin freut es mich, nach viel nationaler und internationaler Erfahrung im Anleiten von Gruppen, nun endlich in meiner Heimat fixe Einheiten anzubieten. #feelgoodtamara"
 
-unitsTitle: "Die Einheiten/​Module ab 2026"
+unitsTitle: "Die Einheiten/​Module ab 2027"
 weekday: "montags"
 units:
   - time: "18 Uhr"
-    name: "Pilates"
+    name: "Pilates – Level Intermediate"
   - time: "19 Uhr"
-    name: "Pilates"
+    name: "Pilates – All Levels"
 
 place:
   label: "Studio Marchtrenk, Linzer Str. 35, 1. OG (Marktplatzcenter)"
@@ -20,16 +20,16 @@ place:
 duration: "ca. 50 Min."
 
 blocks:
-  - name: "Kursblock 03/2026"
-    dates: [2026-09-07, 2026-09-14, 2026-09-21, 2026-09-28, 2026-10-05, 2026-10-12, 2026-10-19]
   - name: "Kursblock 04/2026"
     dates: [2026-11-09, 2026-11-16, 2026-11-23, 2026-11-30, 2026-12-07, 2026-12-14, 2026-12-21]
+  - name: "Kursblock 01/2027"
+    dates: [2027-01-11, 2027-01-18, 2027-01-25, 2027-02-01, 2027-02-08, 2027-02-22, 2027-03-01, 2027-03-08, 2027-03-15]
 
 prices:
-  - label: "Kursblock"
-    value: "€ 92"
+  - label: "Fixer Kursblock"
+    value: "€ 120"
     unit: "pro Modul"
-    items: ["7 Einheiten"]
+    items: ["9 Einheiten"]
   - label: "Flexibler 10er Block"
     value: "€ 160"
     unit: ""
