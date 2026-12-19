@@ -23,7 +23,7 @@
     </div>
     <div class="fg-pt-hero-media">
       {{- /* sizes: Querformat-Bild füllt per object-fit: cover einen 4:5-Bogen (mobil 1:1), wird also ca. 1,9× so breit gerendert wie die Box */}}
-      {{ partial "img.html" (dict "src" .Params.imageUrl "alt" "Frau beim Dehnen des Nackens in einem hellen Wohnraum" "widths" (slice 480 720 960 1200 1500 1800) "sizes" "(max-width: 620px) 450px, (max-width: 900px) 540px, 900px" "priority" true) }}
+      {{ partial "img.html" (dict "src" .Params.imageUrl "alt" .Params.imageAlt "widths" (slice 480 720 960 1200 1500 1800) "sizes" "(max-width: 620px) 450px, (max-width: 900px) 540px, 900px" "style" (printf "object-position: %s" (.Params.imagePosition | default "50% 20%")) "priority" true) }}
     </div>
   </div>
 </section>
