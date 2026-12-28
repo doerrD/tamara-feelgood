@@ -12,3 +12,31 @@ command = "hugo --gc --minify"
 
 [context.branch-deploy]
     command = "hugo --baseURL $DEPLOY_URL"
+
+# Alte Seiten aus dem früheren Theme (2026-11 entfernt) – Inhalte liegen in der Git-Historie
+[[redirects]]
+    from = "/fitnesswelt"
+    to = "/"
+    status = 301
+
+[[redirects]]
+    from = "/fitnesswelt/*"
+    to = "/"
+    status = 301
+
+[[redirects]]
+    from = "/workshops"
+    to = "/"
+    status = 301
+
+[[redirects]]
+    from = "/workshops/*"
+    to = "/"
+    status = 301
+
+# Selbst gehostete Schriften: 30 Tage cachen (Dateinamen ohne Hash, daher nicht "immutable")
+[[headers]]
+    for = "/fonts/*"
+    [headers.values]
+        Cache-Control = "public, max-age=2592000"
+        Access-Control-Allow-Origin = "*"

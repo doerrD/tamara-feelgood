@@ -1,0 +1,89 @@
+{{- /* Kopfzeile im CI 2026. Der Button springt zum Formular der aktuellen Seite, sonst zur Startseite. */ -}}
+{{- $cta := "/#kennenlernen" -}}
+{{- $ctaLabel := "Kennenlernen" -}}
+{{- $ctaLong := "Kennenlerngespräch anfragen" -}}
+{{- if .IsHome }}{{ $cta = "#kennenlernen" }}
+{{- else if in (slice "personaltraining" "tre" "aboutme") .Type }}{{ $cta = "#kennenlernen" }}
+{{- else if eq .Type "marchtrenk" }}{{ $cta = "#schnuppern" }}
+{{- else if eq .Type "kontakt" }}{{ $cta = "#formular" }}
+{{- else if eq .Type "ggclub" }}{{ $cta = "#warteliste" }}{{ $ctaLabel = "Warteliste" }}{{ $ctaLong = "Auf die Warteliste" }}
+{{- end -}}
+{{- $items := slice
+  (dict "label" "Personal Fitness Coaching" "url" "/personaltraining/")
+  (dict "label" "Gains & Growth Club" "url" "/gains-growth-club/")
+  (dict "label" "Pilates Marchtrenk" "url" "/marchtrenk/")
+  (dict "label" "TRE®" "url" "/tre/")
+  (dict "label" "About Me" "url" "/aboutme/")
+  (dict "label" "Kontakt" "url" "/kontakt/")
+-}}
+{{- $current := .RelPermalink -}}
+<header id="home" class="fg-header">
+  <div class="fg-header-inner">
+    <a class="fg-header-logo" href="/" aria-label="Tamara feelgood – Startseite">
+      <img src="/img/logo_2026_white_small.png" alt="" width="164" height="56" />
+    </a>
+
+    <nav class="fg-header-nav" aria-label="Hauptnavigation">
+      <ul>
+        {{- range $items }}
+        <li><a href="{{ .url }}"{{ if eq $current .url }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+
+    <a class="fg-header-cta" href="{{ $cta }}">{{ $ctaLabel }}</a>
+
+    <button class="fg-menu-toggle" type="button" aria-expanded="false" aria-controls="fg-menu">
+      <span class="fg-sr">Menü öffnen</span>
+      <span class="fg-menu-lines" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="fg-menu" id="fg-menu" hidden>
+    <nav aria-label="Hauptnavigation (mobil)">
+      <ul class="fg-menu-list">
+        <li><a href="/"{{ if eq $current "/" }} aria-current="page"{{ end }}>Startseite</a></li>
+        {{- range $items }}
+        <li><a href="{{ .url }}"{{ if eq $current .url }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <div class="fg-menu-actions">
+      <a class="fg-button fg-button--light" href="{{ $cta }}">{{ $ctaLong }}</a>
+      <a class="fg-menu-wa" href="https://wa.me/436502825968" target="_blank" rel="noopener">oder per WhatsApp schreiben</a>
+    </div>
+  </div>
+</header>
+<script>
+  (function () {
+    var btn = document.querySelector(".fg-menu-toggle");
+    var menu = document.getElementById("fg-menu");
+    if (!btn || !menu) return;
+    var label = btn.querySelector(".fg-sr");
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      label.textContent = open ? "Menü schließen" : "Menü öffnen";
+      menu.hidden = !open;
+      document.documentElement.classList.toggle("fg-menu-open", open);
+      if (open) {
+        var first = menu.querySelector("a");
+        if (first) first.focus();
+      }
+    }
+    btn.addEventListener("click", function () {
+      setOpen(btn.getAttribute("aria-expanded") !== "true");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1200 && !menu.hidden) setOpen(false);
+    });
+  })();
+</script>

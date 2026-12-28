@@ -1,0 +1,10 @@
+# Zeitgesteuertes Event-Band auf der Startseite.
+# Das Band verschwindet automatisch ab "end" (ISO-Datum mit Zeitzone).
+# Für kein Event: show: false
+show: true
+title: Move & Transform
+date: 14.11.2026
+place: Linz
+link: /move-and-transform/MT-Linz.pdf
+linkText: Mehr Infos zum Event
+end: "2026-11-15T00:00:00+01:00"

@@ -1,0 +1,29 @@
+{{- /*
+  Warteliste Gains & Growth Club (Netlify Forms). Eintragungen kommen per Mail und im
+  Netlify-Dashboard an; später ggf. auf eine eigene Brevo-Liste umstellen.
+  Aufruf: partial "gg-waitlist-form.html" "Button-Text"
+*/ -}}
+<form
+  class="fg-form"
+  name="gg-warteliste"
+  method="POST"
+  action="/gains-growth-club/danke/"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+>
+  <input type="hidden" name="form-name" value="gg-warteliste" />
+  <p class="fg-hidden" aria-hidden="true"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+  <label class="fg-field">
+    <span>Vorname</span>
+    <input type="text" name="Vorname" autocomplete="given-name" required />
+  </label>
+  <label class="fg-field">
+    <span>E-Mail</span>
+    <input type="email" name="E-Mail" autocomplete="email" required />
+  </label>
+  <label class="fg-consent">
+    <input type="checkbox" name="Datenschutz" value="akzeptiert" required />
+    <span>Ich möchte auf die Warteliste und Infos zum Gains &amp; Growth Club per E-Mail bekommen. Die <a href="{{ "privacy/" | relURL }}">Datenschutzerklärung</a> habe ich gelesen. Abmelden geht jederzeit.</span>
+  </label>
+  <button type="submit" class="fg-button">{{ . }}</button>
+</form>

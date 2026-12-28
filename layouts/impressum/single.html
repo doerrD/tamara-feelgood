@@ -1,20 +1,11 @@
 {{ define "main" }}
-<div class="section-lg">
-	<div class="bg-white-08">
-		<div class="container">
-			<div class="margin-bottom-70">
-				<div class="row text-center">
-					<div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
-						<h2 class="font-weight-light">{{ .Page.Title }}</h2>
-						<div class="divider-width-50px">
-							<hr class="bg-black-05">
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="impressum">
-				<div class="row">
-					<div class="col-6">
+<div class="fg-home fg-legal-page">
+{{ partial "page-head.html" (dict "title" .Page.Title) }}
+<section class="fg-section fg-legal-section">
+  <div class="fg-wrap">
+    <div class="fg-prose fg-legal fg-legal--wide">
+				<div class="fg-legal-cols">
+					<div>
 						<p>
 							<strong>Tamara Dörr</strong><br />
 							Moserbachstraße 5b/5<br />
@@ -25,13 +16,13 @@
 							info@tamara-feelgood.at
 						</p>
 					</div>
-					<div class="col-6">
+					<div>
 						<p>
 							Rechtsform: EPU (Freies Gewerbe)<br />
 							Firmensitz: OÖ, Österreich<br />
 						</p>
 						<p>
-							Kammerzugehörigkeit: Wirtschaftskammer OÖ<br />
+							Kammerzugehörigkeit: Wirtschaftskammer&nbsp;OÖ<br />
 							Gewerbeordnung: <a href="https://www.ris.bka.gv.at">www.ris.bka.gv.at</a><br />
 						</p>
 						<p>
@@ -44,8 +35,8 @@
 					<strong>Cookies</strong><br />
 					Es werden keine Cookies verwendet bzw. Daten darin gespeichert.
 				</div>
-			</div>
-		</div><!-- end container -->
-	</div>
+    </div>
+  </div>
+</section>
 </div>
 {{ end }}

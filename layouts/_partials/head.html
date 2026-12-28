@@ -1,0 +1,124 @@
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+  <title>{{ with .Params.seoTitle }}{{ . }}{{ else }}{{ .Title }} | Tamara Dörr{{ end }}</title>
+  <meta name="author" content="Tamara Dörr" />
+  <meta name="publisher" content="Tamara Dörr" />
+  <meta name="copyright" content="Tamara Dörr" />
+  <meta name="page-topic" content="Dienstleistung" />
+  <meta name="audience" content="Alle" />
+  <meta http-equiv="content-language" content="de" />
+  {{- /* Standard ist index, follow. Seiten wie /danke setzen noindex = true im Front Matter. */}}
+  {{ if .Params.noindex }}<meta name="robots" content="noindex, follow" />{{ end }}
+  {{ with .Description }}<meta name="description" content="{{ . }}" />{{ end }}
+  <link
+    rel="apple-touch-icon"
+    sizes="57x57"
+    href="{{ "img/apple-icon-57x57.png" | relURL }}"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="60x60"
+    href="{{ "img/apple-icon-60x60.png" | relURL }}"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="72x72"
+    href="{{ "img/apple-icon-72x72.png" | relURL }}"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="76x76"
+    href="{{ "img/apple-icon-76x76.png" | relURL }}"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="114x114"
+    href="{{ "img/apple-icon-114x114.png" | relURL }}"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="120x120"
+    href="{{ "img/apple-icon-120x120.png" | relURL }}"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="144x144"
+    href="{{ "img/apple-icon-144x144.png" | relURL }}"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="152x152"
+    href="{{ "img/apple-icon-152x152.png" | relURL }}"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="{{ "img/apple-icon-180x180.png" | relURL }}"
+  />
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="192x192"
+    href="{{ "img/android-icon-192x192.png" | relURL }}"
+  />
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="32x32"
+    href="{{ "img/favicon-32x32.png" | relURL }}"
+  />
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="96x96"
+    href="{{ "img/favicon-96x96.png" | relURL }}"
+  />
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="16x16"
+    href="{{ "img/favicon-16x16.png" | relURL }}"
+  />
+  <link
+    rel="shortcut icon"
+    href="{{ "img/favicon.ico" | relURL }}"
+    type="image/x-icon"
+  />
+  <link rel="manifest" href="{{ "manifest.json" | relURL }}" />
+  <meta name="msapplication-TileColor" content="#ffffff" />
+  <meta name="msapplication-TileImage" content="{{ "img/ms-icon-144x144.png" | relURL }}" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="{{ .Permalink }}" />
+
+  {{- /* Vorschau für geteilte Links (WhatsApp, Instagram, Facebook) */}}
+  {{- $ogSrc := .Params.ogImage | default .Params.imageUrl | default "/images/About_me_header_2026.webp" }}
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_AT" />
+  <meta property="og:site_name" content="#feelgood Tamara" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+  <meta property="og:title" content="{{ .Params.seoTitle | default .Title }}" />
+  {{ with .Description }}<meta property="og:description" content="{{ . }}" />{{ end }}
+  {{ with resources.Get (strings.TrimPrefix "/" $ogSrc) }}
+    {{- $og := .Fill "1200x630 Smart jpg q80" }}
+  <meta property="og:image" content="{{ $og.Permalink }}" />
+  <meta property="og:image:width" content="{{ $og.Width }}" />
+  <meta property="og:image:height" content="{{ $og.Height }}" />
+  {{ end }}
+  <meta name="twitter:card" content="summary_large_image" />
+  {{ partial "schema.html" . }}
+
+  {{- /* Ein CSS-Bundle: Schriften (selbst gehostet) + Seitenstile */}}
+  {{ $fonts := resources.Get "css/brand-fonts.css" | resources.ExecuteAsTemplate "css/brand-fonts.css" . }}
+  {{ $css := slice $fonts (resources.Get "css/custom.css") | resources.Concat "css/bundle.css" | minify | fingerprint }}
+
+  {{- /* Schriften des ersten Bildschirms früh laden */}}
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link href="{{ $css.RelPermalink }}" rel="stylesheet" integrity="{{ $css.Data.Integrity }}" />
+  {{ if .IsHome }}{{ partial "brevo-head.html" . }}{{ end }}
+</head>

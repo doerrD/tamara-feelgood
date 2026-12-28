@@ -1,0 +1,65 @@
+{{- /*
+  Kennenlern-Formular (Netlify Forms).
+  Aufruf: partial "kennenlernen-form.html" (dict "ctx" . "name" "kennenlernen" "pakete" $liste)
+  - name:   Netlify-Formularname; jede Variante mit eigenen Feldern braucht einen eigenen Namen.
+  - pakete: optional, Liste von Paketnamen. Dann wird statt der Themen eine Paket-Auswahl gezeigt.
+  - legend: optional, Frage über der Paket-Auswahl.
+  - title:  optional, Kartentitel (Standard „Lass uns kennenlernen“).
+  - button: optional, Button-Text (Standard „Kennenlerngespräch anfragen“).
+  - id:     optional, Sprungziel (z. B. „kennenlernen“) – sitzt auf der Karte, nicht auf dem Abschnitt.
+*/ -}}
+{{- $ctx := .ctx -}}
+{{- $name := .name | default "kennenlernen" -}}
+<div class="fg-form-card"{{ with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "img.html" (dict "src" "/images/About_me_portrait_2026.webp" "alt" "Tamara Dörr" "px" 132 "class" "fg-form-portrait" "eager" true) }}
+  <h2 class="fg-form-title">{{ .title | default "Lass uns kennenlernen" }}</h2>
+  <form
+    class="fg-form"
+    name="{{ $name }}"
+    method="POST"
+    action="/danke/"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+  >
+    <input type="hidden" name="form-name" value="{{ $name }}" />
+    <p class="fg-hidden" aria-hidden="true"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+    <label class="fg-field">
+      <span>Dein Name</span>
+      <input type="text" name="Name" autocomplete="name" required />
+    </label>
+    <label class="fg-field">
+      <span>E-Mail oder Telefonnummer</span>
+      <input type="text" name="Kontakt" required />
+    </label>
+
+    {{- with .pakete }}
+    <fieldset class="fg-chips">
+      <legend>{{ $.legend | default "Welches Paket interessiert dich?" }} <small>(optional)</small></legend>
+      {{- range . }}
+      <label><input type="radio" name="Paket" value="{{ . }}" /><span>{{ . }}</span></label>
+      {{- end }}
+      <label><input type="radio" name="Paket" value="Weiß ich noch nicht" /><span>Weiß ich noch nicht</span></label>
+    </fieldset>
+    {{- else }}
+    <fieldset class="fg-chips">
+      <legend>Worum geht’s dir? <small>(optional)</small></legend>
+      <label><input type="checkbox" name="Thema" value="Kraft & Training" /><span>Kraft &amp; Training</span></label>
+      <label><input type="checkbox" name="Thema" value="Ernährung" /><span>Ernährung</span></label>
+      <label><input type="checkbox" name="Thema" value="Stress & TRE" /><span>Stress &amp; TRE®</span></label>
+      <label><input type="checkbox" name="Thema" value="Pilates Marchtrenk" /><span>Pilates</span></label>
+      <label><input type="checkbox" name="Thema" value="Weiß ich noch nicht" /><span>Weiß ich noch nicht</span></label>
+    </fieldset>
+    {{- end }}
+
+    <label class="fg-consent">
+      <input type="checkbox" name="Datenschutz" value="akzeptiert" required />
+      <span>Ich habe die <a href="{{ "privacy/" | relURL }}">Datenschutzerklärung</a> gelesen und bin einverstanden, dass du mich kontaktierst.</span>
+    </label>
+
+    <button type="submit" class="fg-button">{{ .button | default "Kennenlerngespräch anfragen" }}</button>
+    <p class="fg-form-alt">
+      Lieber direkt? <a href="https://wa.me/436502825968" target="_blank" rel="noopener">Schreib mir auf WhatsApp</a>
+    </p>
+  </form>
+</div>

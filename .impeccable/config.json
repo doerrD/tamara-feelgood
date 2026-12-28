@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "roboto",
+        "createdAt": "2026-11-21T19:43:20.347Z",
+        "reason": "Brevo-Newsletterformular-Embed in head.html; PRODUCT.md: Drittanbieter-Formulare nur kosmetisch ändern"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "helvetica",
+        "createdAt": "2026-11-21T19:43:20.588Z",
+        "reason": "Brevo-Newsletterformular-Embed in head.html; PRODUCT.md: Drittanbieter-Formulare nur kosmetisch ändern"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/gains-growth-club/index.html"
+        ],
+        "createdAt": "2026-12-17T20:14:29.708Z",
+        "reason": "Claude: border-top der FAQ-Liste ist eine Trennlinie, kein Container; summary hat 20px Abstand nach oben"
+      }
+    ]
+  }
+}

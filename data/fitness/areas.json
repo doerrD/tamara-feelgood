@@ -1,56 +1,47 @@
 [
   {
-    "Title": "Package Basic",
-    "Text": "",
+    "Title": "Package Trainingsplan",
+    "Text": "Für dich, mit Trainingserfahrung: dein individueller Trainingsplan inkl. Potential-Guide.",
     "Image": "/images/DL_2024_01_Plan.webp",
-    "BgColor": "#004AAD",
+    "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
-    "TitleColor": "#004AAD",
-    "Link": "personaltraining#package-basic"
+    "TitleColor": "#E50076",
+    "Link": "/personaltraining/#package-trainingsplan"
   },
   {
     "Title": "Package Support",
-    "Text": "",
+    "Text": "Wöchentliche Check-in-Calls, angepasste Trainingspläne und WhatsApp-Support – für 6 oder 12 Monate, wenn du langfristige Veränderung suchst.",
     "Image": "/images/DL_2024_02_Support.webp",
-    "BgColor": "#004AAD",
+    "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
-    "TitleColor": "#004AAD",
-    "Link": "personaltraining#package-support"
-  },
-  {
-    "Title": "Package ERPSE",
-    "Text": "",
-    "Image": "/images/DL_2024_07_ERPSE.webp",
-    "BgColor": "#004AAD",
-    "FeelgoodColor": "#E50076",
-    "TitleColor": "#004AAD",
-    "Link": "personaltraining#package-erpse"
-  },
-  {
-    "Title": "Fitness Welt",
-    "Text": "",
-    "Image": "/images/DL_2024_04_Welt.webp",
-    "BgColor": "#F4CB1F",
-    "FeelgoodColor": "#E50076",
-    "TitleColor": "#F4CB1F",
-    "Link": "fitnesswelt"
-  },
-  {
-    "Title": "Workshops",
-    "Text": "",
-    "Image": "/images/DL_2024_05_Workshops_2.webp",
-    "BgColor": "#E50076",
-    "FeelgoodColor": "#004AAD",
     "TitleColor": "#E50076",
-    "Link": "workshops"
+    "Link": "/personaltraining/#package-support"
+  },
+  {
+    "Title": "Ernährungsdiagnostik „Bodycheck“",
+    "Text": "Wie geht es deinem Körper wirklich, und was braucht er gerade?",
+    "Image": "/images/DL_2024_07_ERPSE.webp",
+    "BgColor": "#BAB6EF",
+    "FeelgoodColor": "#E50076",
+    "TitleColor": "#E50076",
+    "Link": "/personaltraining/#package-bodycheck"
+  },
+  {
+    "Title": "Pilates Marchtrenk",
+    "Text": "Zwei Einheiten am Abend im Studio Marchtrenk – die Schnupperstunde ist jederzeit kostenlos.",
+    "Image": "/images/DL_2027_Pilates.webp",
+    "BgColor": "#FA8357",
+    "FeelgoodColor": "#E50076",
+    "TitleColor": "#E50076",
+    "Link": "/marchtrenk/"
   },
   {
     "Title": "TRE®",
-    "Text": "",
+    "Text": "Übungen zum Lösen von Stress und Spannung – virtuell oder in Präsenz, Erstgespräch kostenlos.",
     "Image": "/images/DL_2024_06_TRE.webp",
-    "BgColor": "#8E069F",
+    "BgColor": "#BAB6EF",
     "FeelgoodColor": "#E50076",
-    "TitleColor": "#8E069F",
-    "Link": "tre"
+    "TitleColor": "#E50076",
+    "Link": "/tre/"
   }
 ]

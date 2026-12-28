@@ -1,0 +1,46 @@
+{
+  "title": "Startseite – Aufbau wählen",
+  "question": "Farben, Schriften und Fotos stehen durch die CI fest. Hier geht es um den Aufbau der neuen Startseite: Welcher Weg soll Frauen am besten zum kostenlosen Kennenlerngespräch führen?",
+  "options": [
+    {
+      "id": "posting-sequenz",
+      "kind": "assigned",
+      "label": "Die Seite als Posting-Serie",
+      "kicker": "THE ROLL",
+      "lineage": "Tamaras CI-Postings: Ashford groß, Biro-Subline, Farbfläche",
+      "thesis": "Jeder Abschnitt ist ein großes CI-Posting – die Website spricht dieselbe Sprache wie Instagram.",
+      "palette": ["#E50076", "#BAB6EF", "#FD83D2", "#FA8357", "#313939"],
+      "materials": ["vollflächige CI-Farbfelder", "Schwarz-Weiß-Porträts", "Ashford groß + Biro-Script"],
+      "viewport": "Ein riesiges pinkes Posting mit Tamara, Headline und Script-Subline; die Bildunterschrift ist der Button zum Kennenlerngespräch, das nächste Posting (Lila) schaut rechts herein.",
+      "risk": "Kann wie ein Feed-Abklatsch wirken, wenn die Abschnitte nicht unterschiedlich genug komponiert sind.",
+      "html": ".impeccable/mocks/decision/posting-sequenz.html"
+    },
+    {
+      "id": "ein-tag",
+      "kind": "dealt",
+      "label": "Ein Tag mit #feelgood",
+      "lineage": "Tagesablauf als Zeitleiste",
+      "thesis": "Ganzheitlich wird sichtbar: Bewegung am Morgen, Energie mittags, Pilates abends, Runterkommen in der Nacht.",
+      "palette": ["#BAB6EF", "#FA8357", "#E50076", "#FD83D2", "#313939"],
+      "materials": ["Zeitleiste über die volle Breite", "Farbe wechselt mit der Tageszeit", "Porträt als Anker"],
+      "viewport": "Headline ‚Gesund ist mehr als Training.‘ über einer Tageslinie 07:00 bis 21:30; jeder Zeitpunkt ist ein Angebot, rechts Tamara und der Button zum Gespräch.",
+      "risk": "Die Tageslinie erklärt eher, als dass sie berührt – Wärme muss über Foto und Text kommen.",
+      "html": ".impeccable/mocks/decision/ein-tag.html"
+    },
+    {
+      "id": "fuenfzehn-minuten",
+      "kind": "dealt",
+      "label": "15 Minuten, die nichts kosten",
+      "lineage": "Das Kennenlerngespräch selbst als Bühne",
+      "thesis": "Die Hürde wird zur Hauptsache: Die Seite zeigt, was in den 15 Minuten passiert, und das Anfrageformular steht gleich daneben.",
+      "palette": ["#FD83D2", "#E50076", "#DDCDFA", "#313939"],
+      "materials": ["15-Minuten-Skala als Grafik", "Anfrageformular im ersten Blick", "Porträt"],
+      "viewport": "Links eine große 15-Minuten-Skala (Du erzählst – Ich frage nach – Wir schauen, was passt), rechts Tamara und ein kurzes Anfrageformular mit Themen zum Antippen.",
+      "risk": "Sehr direkt: Frauen, die erst Vertrauen fassen wollen, landen sofort bei einem Formular.",
+      "html": ".impeccable/mocks/decision/fuenfzehn-minuten.html"
+    }
+  ],
+  "reroll": true,
+  "steer": true,
+  "buildPath": { "value": "code" }
+}

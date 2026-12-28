@@ -1,0 +1,49 @@
+{{- /*
+  Responsives Bild aus static/images (als Asset gemountet, siehe config/_default/config.toml).
+
+  Fließendes Bild:  partial "img.html" (dict "src" "/images/x.webp" "alt" "…" "widths" (slice 400 800 1200) "sizes" "(max-width: 900px) 360px, 480px")
+  Festes Bild (px): partial "img.html" (dict "src" "/images/x.webp" "alt" "…" "px" 132)   → quadratisch, 1x/2x/3x
+
+  Optional: "anchor" für den Zuschnitt bei "px" (Center, Top, Smart …; Standard Center),
+            "class", "style" (z. B. "object-position: 50% 30%"),
+            "priority" true (Bild im ersten Bildschirm: kein Lazy-Loading, fetchpriority=high),
+            "eager" true (kein Lazy-Loading, ohne Priorität).
+*/ -}}
+{{- $img := resources.Get (strings.TrimPrefix "/" .src) -}}
+{{- if not $img }}{{ errorf "img.html: Bild %q nicht gefunden" .src }}{{ end -}}
+{{- $srcset := slice -}}
+{{- $fallback := "" -}}
+{{- $w := $img.Width -}}
+{{- $h := $img.Height -}}
+{{- if .px -}}
+  {{- $px := int .px -}}
+  {{- $anchor := .anchor | default "Center" -}}
+  {{- range $x := slice 1 2 3 -}}
+    {{- $s := mul $px $x -}}
+    {{- if and (le $s $img.Width) (le $s $img.Height) -}}
+      {{- $r := $img.Fill (printf "%dx%d %s webp q75" $s $s $anchor) -}}
+      {{- $srcset = $srcset | append (printf "%s %dx" $r.RelPermalink $x) -}}
+      {{- if eq $x 1 }}{{ $fallback = $r.RelPermalink }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $w = $px }}{{ $h = $px -}}
+{{- else -}}
+  {{- range .widths -}}
+    {{- if le . $img.Width -}}
+      {{- $r := $img.Resize (printf "%dx webp q75" .) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink .) -}}
+      {{- $fallback = $r.RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $fallback }}{{ $fallback = $img.RelPermalink }}{{ end -}}
+<img
+  {{- with .class }} class="{{ . }}"{{ end }}
+  src="{{ $fallback }}"
+  {{- with $srcset }} srcset="{{ delimit . ", " }}"{{ end }}
+  {{- with .sizes }} sizes="{{ . }}"{{ end }}
+  width="{{ $w }}" height="{{ $h }}"
+  alt="{{ .alt }}"
+  {{- with .style }} style="{{ . | safeCSS }}"{{ end }}
+  {{- if .priority }} fetchpriority="high"{{ else if not .eager }} loading="lazy" decoding="async"{{ end }}
+/>
