@@ -1,0 +1,54 @@
+{{- /*
+  Teaser Gains & Growth Club vor dem Start: Hero und Warteliste, „mehr folgt 2027“.
+  Aktiv, solange site.Params.ggTeaser gesetzt ist. Texte in content/gains-growth-club.md unter [teaser].
+*/ -}}
+{{- $p := .Params -}}
+{{- $t := $p.teaser -}}
+{{- $sparkle := `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c.9 7.2 4.8 11.1 12 12-7.2.9-11.1 4.8-12 12-.9-7.2-4.8-11.1-12-12C7.2 11.1 11.1 7.2 12 0z" fill="currentColor"/></svg>` | safeHTML -}}
+<div class="fg-home fg-gg fg-gg--teaser">
+
+<section class="fg-gg-hero" aria-labelledby="gg-title">
+  <div class="fg-wrap fg-gg-hero-grid">
+    <div class="fg-gg-hero-copy">
+      <p class="fg-gg-kicker">{{ $t.kicker }} · {{ partial "gg-text.html" $p.start }}</p>
+      <p class="fg-script fg-gg-hero-script">{{ $t.script }}</p>
+      <h1 id="gg-title" class="fg-display fg-gg-hero-title">
+        <span class="fg-sr">Gains &amp; Growth Club: </span>{{ $t.headline }}
+        <span class="fg-gg-accent">{{ $t.headline2 }}</span>
+      </h1>
+      <p class="fg-lead fg-gg-hero-lead">{{ $t.lead }}</p>
+      <div class="fg-gg-hero-actions">
+        <a class="fg-button fg-button--light" href="#warteliste">{{ $t.button }}</a>
+        <p class="fg-gg-note">{{ partial "gg-text.html" $t.note }}</p>
+      </div>
+    </div>
+    <div class="fg-gg-hero-logo">
+      <span class="fg-gg-sparkle" style="--x: 4%; --y: 18%; --s: 26px; --d: 0s" aria-hidden="true">{{ $sparkle }}</span>
+      <span class="fg-gg-sparkle" style="--x: 88%; --y: 8%; --s: 18px; --d: 1.1s" aria-hidden="true">{{ $sparkle }}</span>
+      <span class="fg-gg-sparkle" style="--x: 96%; --y: 62%; --s: 30px; --d: 2.3s" aria-hidden="true">{{ $sparkle }}</span>
+      <span class="fg-gg-sparkle" style="--x: 12%; --y: 86%; --s: 18px; --d: 1.7s" aria-hidden="true">{{ $sparkle }}</span>
+      <span class="fg-gg-sparkle" style="--x: 62%; --y: -2%; --s: 14px; --d: 2.9s" aria-hidden="true">{{ $sparkle }}</span>
+      {{ partial "img.html" (dict "src" "/images/gains-growth-club-logo.png" "alt" "Logo #feelgood Gains & Growth Club" "widths" (slice 320 480 640 960 1280) "sizes" "(max-width: 900px) 320px, 560px" "priority" true) }}
+    </div>
+  </div>
+</section>
+
+<section class="fg-section fg-gg-close surface-helllila" aria-labelledby="gg-close-title">
+  <div class="fg-wrap fg-hero-grid">
+    <div class="fg-gg-close-copy">
+      <h2 id="gg-close-title" class="fg-display fg-gg-close-title">{{ $t.title }}</h2>
+      {{- range $t.paragraphs }}
+      <p class="fg-lead">{{ partial "gg-text.html" . }}</p>
+      {{- end }}
+      <p class="fg-gg-close-start">{{ partial "gg-text.html" $p.start }}</p>
+    </div>
+
+    <div class="fg-form-card fg-gg-form-card" id="warteliste">
+      {{ partial "img.html" (dict "src" "/images/gains-growth-club-logo.png" "alt" "" "px" 132 "class" "fg-form-portrait") }}
+      <h2 class="fg-form-title">{{ $t.formTitle }}</h2>
+      {{ partial "gg-waitlist-form.html" $p.close.button }}
+    </div>
+  </div>
+</section>
+
+</div>

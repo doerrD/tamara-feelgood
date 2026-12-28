@@ -159,4 +159,23 @@ price = "[Preis]"
 earlyLabel = "Early Bird · die ersten 10 Frauen"
 earlyPrice = "[Early-Bird-Preis]"
 disclaimer = "Der Club dient der Bildung und dem Coaching und ersetzt keine ärztliche Diagnose oder Behandlung."
+
+# ---------------------------------------------------------------
+# Teaser vor dem Start: wird statt der ganzen Seite gezeigt, solange
+# ggTeaser = true in config/_default/config.toml steht.
+# ---------------------------------------------------------------
+[teaser]
+kicker = "Gains & Growth Club"
+script = "es entsteht gerade etwas"
+headline = "Dir fehlt kein Wissen."
+headline2 = "Dir fehlt Struktur und Ordnung."
+lead = "Bald gibt es den Gains & Growth Club: 12 Wochen für Frauen ab 40, die verstehen wollen, was ihr Körper wirklich braucht. Bei Stress, Essen, Training, Hormonen und dem Blick in den Spiegel."
+button = "Auf die Warteliste"
+note = "Kostenlos & unverbindlich"
+title = "Mehr dazu folgt 2027."
+paragraphs = [
+  "Gerade baue ich den Club für dich auf. Alle Details zu Inhalten, Ablauf und Preis gibt es 2027 hier.",
+  "Wenn du schon jetzt dabei sein willst: Trag dich auf die Warteliste ein. Dann erfährst du als Erste, wann es losgeht, und bekommst als eine der ersten 10 Frauen den **Early-Bird-Preis**.",
+]
+formTitle = "Auf die Warteliste"
 +++

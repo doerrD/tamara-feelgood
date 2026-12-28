@@ -1,9 +1,13 @@
 {{- /*
-  Landing-Page Gains & Growth Club: eigene Farbwelt aus dem G&G-Logo (Pink + Helllila),
+  Landing-Page Gains & Growth Club (oder nur Teaser, solange site.Params.ggTeaser gesetzt ist): eigene Farbwelt aus dem G&G-Logo (Pink + Helllila),
   ein einziges Ziel – die Warteliste. Texte in content/gains-growth-club.md.
 */ -}}
 {{ define "main" }}
 {{- $p := .Params -}}
+{{- /* Vor dem Start nur ein Teaser (Schalter ggTeaser in config/_default/config.toml) */ -}}
+{{- if site.Params.ggTeaser }}
+{{ partial "gg-teaser.html" . }}
+{{- else }}
 {{- with findRE `\[[^\[\]"{}]+\]` (jsonify $p) }}
   {{- warnf "Gains & Growth Club: %d offene Platzhalter: %s" (len (uniq .)) (delimit (uniq .) ", ") }}
 {{- end }}
@@ -212,31 +216,7 @@
       {{ partial "img.html" (dict "src" "/images/gains-growth-club-logo.png" "alt" "" "px" 132 "class" "fg-form-portrait") }}
       <h2 class="fg-form-title">{{ $p.close.formTitle }}</h2>
       <p class="fg-gg-form-bonus">{{ partial "gg-text.html" $p.close.bonus }}</p>
-      {{- /* Netlify Forms. Eintragungen kommen per Mail und im Netlify-Dashboard an; später ggf. auf eine eigene Brevo-Liste umstellen. */}}
-      <form
-        class="fg-form"
-        name="gg-warteliste"
-        method="POST"
-        action="/gains-growth-club/danke/"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-      >
-        <input type="hidden" name="form-name" value="gg-warteliste" />
-        <p class="fg-hidden" aria-hidden="true"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-        <label class="fg-field">
-          <span>Vorname</span>
-          <input type="text" name="Vorname" autocomplete="given-name" required />
-        </label>
-        <label class="fg-field">
-          <span>E-Mail</span>
-          <input type="email" name="E-Mail" autocomplete="email" required />
-        </label>
-        <label class="fg-consent">
-          <input type="checkbox" name="Datenschutz" value="akzeptiert" required />
-          <span>Ich möchte auf die Warteliste und Infos zum Gains &amp; Growth Club per E-Mail bekommen. Die <a href="{{ "privacy/" | relURL }}">Datenschutzerklärung</a> habe ich gelesen. Abmelden geht jederzeit.</span>
-        </label>
-        <button type="submit" class="fg-button">{{ $p.close.button }}</button>
-      </form>
+      {{ partial "gg-waitlist-form.html" $p.close.button }}
     </div>
   </div>
 </section>
@@ -245,4 +225,5 @@
 <a class="fg-gg-sticky" href="#warteliste" hidden>{{ $p.hero.button }}</a>
 
 </div>
+{{- end }}
 {{ end }}

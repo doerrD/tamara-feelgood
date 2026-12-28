@@ -13,3 +13,7 @@ disableKinds = ["taxonomy", "term"]
 [[module.mounts]]
   source = "static/images"
   target = "assets/images"
+
+[params]
+  # Gains & Growth Club: true = nur Teaser („mehr folgt 2027“), false = volle Landing-Page
+  ggTeaser = true
