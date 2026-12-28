@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G&amp;G Club</title>
+<meta name="description" content="Klickbarer Prototyp der App zum Gains &amp; Growth Club von Tamara Dörr.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E50076">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="G&amp;G Club">
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <a class="bar-logo" href="#/heute" aria-label="Zur Startseite"><img src="img/logo.png" alt="" width="40" height="40"></a>
+    <div class="bar-title" id="bar-title">Gains &amp; Growth Club</div>
+    <button type="button" class="demo-btn" id="demo-open" aria-haspopup="dialog">Demo</button>
+  </header>
+  <main class="screen" id="screen" tabindex="-1"></main>
+  <nav class="tabs" id="tabs" aria-label="Hauptnavigation"></nav>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-inner" id="sheet-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
